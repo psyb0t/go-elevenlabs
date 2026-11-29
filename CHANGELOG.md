@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.23.0, 2026-11-29
+
+- Changes `Type` on `ProcedureAtVersionResponseModel`, `ProcedureDraftResponseModel`, `ProcedureListItemResponseModel` and `ProcedureRefResponseModel` from `*ProcedureType` to `ProcedureType`. The field is now required in JSON (no `omitempty`). Code that sets or dereferences the pointer must change.
+
 ## v0.22.2, 2026-11-28
 
 - Adds `AddCampaignLeads` and `AddCampaignLeadsWithBody` on `Client`, and `AddCampaignLeadsWithResponse` and `AddCampaignLeadsWithBodyWithResponse` on `ClientWithResponses`, for POST /v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads. Adds `AddCampaignLeadsParams`, `AddCampaignLeadsJSONRequestBody`, `AddCampaignLeadsResponse`, `NewAddCampaignLeadsRequest`, `NewAddCampaignLeadsRequestWithBody` and `ParseAddCampaignLeadsResponse`.

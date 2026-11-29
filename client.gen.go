@@ -43683,7 +43683,7 @@ type ProcedureAtVersionResponseModel struct {
 	Trigger *string `json:"trigger,omitempty"`
 
 	// Type Procedure type
-	Type *ProcedureType `json:"type,omitempty"`
+	Type ProcedureType `json:"type"`
 
 	// VersionId Version ID of a version of the procedure. None for a procedure never versioned.
 	VersionId *string `json:"version_id,omitempty"`
@@ -43717,7 +43717,7 @@ type ProcedureDraftResponseModel struct {
 	Trigger *string `json:"trigger,omitempty"`
 
 	// Type Procedure type
-	Type *ProcedureType `json:"type,omitempty"`
+	Type ProcedureType `json:"type"`
 
 	// Visibility The condition that controls if the procedure is visible to the agent in its procedure menu. None means always visible.
 	Visibility *ProcedureVisibilityOutput `json:"visibility,omitempty"`
@@ -43753,7 +43753,7 @@ type ProcedureListItemResponseModel struct {
 	Trigger *string `json:"trigger,omitempty"`
 
 	// Type Procedure type
-	Type *ProcedureType `json:"type,omitempty"`
+	Type ProcedureType `json:"type"`
 
 	// VersionId Version ID of a version of the procedure. None for a procedure never versioned.
 	VersionId *string `json:"version_id,omitempty"`
@@ -43792,7 +43792,7 @@ type ProcedureRefResponseModel struct {
 	Trigger *string `json:"trigger,omitempty"`
 
 	// Type Procedure type
-	Type *ProcedureType `json:"type,omitempty"`
+	Type ProcedureType `json:"type"`
 
 	// VersionId Version ID of a version of the procedure. None for a procedure never versioned.
 	VersionId *string `json:"version_id,omitempty"`
