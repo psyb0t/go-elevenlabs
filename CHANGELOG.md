@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.23.1, 2026-12-01
+
+- Adds `BaseBranchId` to `AgentBranchSummary`.
+- Adds `InferSpeakerNames` to `BodySpeechToTextV1SpeechToTextPost` and `SpeakerNames` to `SpeechToTextChunkResponseModel`.
+- Adds `MaxDurationWarningSeconds` to `ConversationConfigInput` and `ConversationConfigOutput`.
+- Adds `Background` to `GPTImage25FlareRequest` and `GPTImage25SunburstRequest`, with the `GPTImage25FlareRequestBackground` and `GPTImage25SunburstRequestBackground` enums (`Auto`, `Opaque` and `Transparent` values).
+- Adds the `CampaignStatusDraft` enum value.
+- Adds the `SlackPlatformMetadata` type, the `SlackPlatformMetadataConversationInitiationSource` enum and its `SlackPlatformMetadataConversationInitiationSourceSlackIntegration` value.
+- Updates doc comments for the agent branch sync fields, the area codes field and the add campaign leads operation.
+
 ## v0.23.0, 2026-11-29
 
 - Changes `Type` on `ProcedureAtVersionResponseModel`, `ProcedureDraftResponseModel`, `ProcedureListItemResponseModel` and `ProcedureRefResponseModel` from `*ProcedureType` to `ProcedureType`. The field is now required in JSON (no `omitempty`). Code that sets or dereferences the pointer must change.

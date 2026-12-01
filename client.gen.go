@@ -4401,6 +4401,7 @@ const (
 	CampaignStatusActive    CampaignStatus = "active"
 	CampaignStatusAttention CampaignStatus = "attention"
 	CampaignStatusCompleted CampaignStatus = "completed"
+	CampaignStatusDraft     CampaignStatus = "draft"
 	CampaignStatusFailed    CampaignStatus = "failed"
 	CampaignStatusPaused    CampaignStatus = "paused"
 	CampaignStatusStopped   CampaignStatus = "stopped"
@@ -4415,6 +4416,8 @@ func (e CampaignStatus) Valid() bool {
 	case CampaignStatusAttention:
 		return true
 	case CampaignStatusCompleted:
+		return true
+	case CampaignStatusDraft:
 		return true
 	case CampaignStatusFailed:
 		return true
@@ -9178,6 +9181,27 @@ func (e GPTImage25FlareRequestAspectRatio) Valid() bool {
 	}
 }
 
+// Defines values for GPTImage25FlareRequestBackground.
+const (
+	GPTImage25FlareRequestBackgroundAuto        GPTImage25FlareRequestBackground = "auto"
+	GPTImage25FlareRequestBackgroundOpaque      GPTImage25FlareRequestBackground = "opaque"
+	GPTImage25FlareRequestBackgroundTransparent GPTImage25FlareRequestBackground = "transparent"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage25FlareRequestBackground enum.
+func (e GPTImage25FlareRequestBackground) Valid() bool {
+	switch e {
+	case GPTImage25FlareRequestBackgroundAuto:
+		return true
+	case GPTImage25FlareRequestBackgroundOpaque:
+		return true
+	case GPTImage25FlareRequestBackgroundTransparent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GPTImage25FlareRequestModelId.
 const (
 	GPTImage25FlareRequestModelIdGptImage25Flare GPTImage25FlareRequestModelId = "gpt-image-2.5-flare"
@@ -9292,6 +9316,27 @@ func (e GPTImage25SunburstRequestAspectRatio) Valid() bool {
 	case GPTImage25SunburstRequestAspectRatioN54:
 		return true
 	case GPTImage25SunburstRequestAspectRatioN916:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage25SunburstRequestBackground.
+const (
+	GPTImage25SunburstRequestBackgroundAuto        GPTImage25SunburstRequestBackground = "auto"
+	GPTImage25SunburstRequestBackgroundOpaque      GPTImage25SunburstRequestBackground = "opaque"
+	GPTImage25SunburstRequestBackgroundTransparent GPTImage25SunburstRequestBackground = "transparent"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage25SunburstRequestBackground enum.
+func (e GPTImage25SunburstRequestBackground) Valid() bool {
+	switch e {
+	case GPTImage25SunburstRequestBackgroundAuto:
+		return true
+	case GPTImage25SunburstRequestBackgroundOpaque:
+		return true
+	case GPTImage25SunburstRequestBackgroundTransparent:
 		return true
 	default:
 		return false
@@ -17086,6 +17131,21 @@ const (
 func (e SlackBotAuthResponseProvider) Valid() bool {
 	switch e {
 	case SlackBotAuthResponseProviderSlack:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SlackPlatformMetadataConversationInitiationSource.
+const (
+	SlackPlatformMetadataConversationInitiationSourceSlackIntegration SlackPlatformMetadataConversationInitiationSource = "slack_integration"
+)
+
+// Valid indicates whether the value is a known member of the SlackPlatformMetadataConversationInitiationSource enum.
+func (e SlackPlatformMetadataConversationInitiationSource) Valid() bool {
+	switch e {
+	case SlackPlatformMetadataConversationInitiationSourceSlackIntegration:
 		return true
 	default:
 		return false
@@ -25442,13 +25502,16 @@ type AgentBranchSummary struct {
 	AgentId    string              `json:"agent_id"`
 	AutoRebase *bool               `json:"auto_rebase,omitempty"`
 
+	// BaseBranchId ID of the branch `commits_ahead` and `commits_behind` compare against: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Null for main itself.
+	BaseBranchId *string `json:"base_branch_id,omitempty"`
+
 	// Calls7d Number of calls in the last 7 days
 	Calls7d *int `json:"calls_7d,omitempty"`
 
-	// CommitsAhead Number of commits on this branch not yet on main, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+	// CommitsAhead Number of commits on this branch not yet on its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
 	CommitsAhead *int `json:"commits_ahead,omitempty"`
 
-	// CommitsBehind Number of commits on main not yet incorporated into this branch, relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
+	// CommitsBehind Number of commits on its base branch not yet incorporated into this branch. The base branch is the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (main when that branch is archived). Relative to their common ancestor. Null if it could not be computed (e.g. no common ancestor, or the branch history exceeds the comparison budget).
 	CommitsBehind *int `json:"commits_behind,omitempty"`
 	CreatedAt     int  `json:"created_at"`
 
@@ -29808,6 +29871,9 @@ type BodySpeechToTextV1SpeechToTextPost struct {
 	// Examples: pcm_s16le_16, other
 	FileFormat *BodySpeechToTextV1SpeechToTextPostFileFormat `json:"file_format,omitempty"`
 
+	// InferSpeakerNames Whether to infer the names of diarized speakers from the conversation (introductions, greetings, people addressed by name). Requires diarize=true. Cannot be used with detect_speaker_roles, use_speaker_library or entity_redaction. Not available in data residency environments. When enabled, speaker_names maps each named speaker_id to the inferred name, and additional_formats exports label named speakers by name.
+	InferSpeakerNames *bool `json:"infer_speaker_names,omitempty"`
+
 	// Keyterms A list of keyterms to bias the transcription towards.           The keyterms are words or phrases you want the model to recognise more accurately.           The number of keyterms cannot exceed 1000.           The length of each keyterm must be at most 50 characters.           Keyterms can contain at most 5 words (after normalisation).           For example ["hello", "world", "technical term"].           The following characters are not supported: `<`, `>`, `{`, `}`, `[`, `]`, `\`.           Usage of this parameter will incur an additional 20% surcharge on the base transcription cost.           When more than 100 keyterms are provided, a minimum billable duration of 20 seconds applies per request.
 	Keyterms *[]string `json:"keyterms,omitempty"`
 
@@ -30339,7 +30405,7 @@ type BodyUpdateAgentBranchV1ConvaiAgentsAgentIdBranchesBranchIdPatch struct {
 	// ProtectionStatus The protection level for the branch
 	ProtectionStatus *BranchProtectionStatus `json:"protection_status,omitempty"`
 
-	// SyncBranchId ID of the branch to keep this branch in sync with: its new versions are pulled in automatically while `auto_rebase` is on. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
+	// SyncBranchId ID of the branch to keep this branch in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. Pass the main branch's ID to sync with main again. Must be the main branch or the active branch this branch was created from (`parent_branch_id`). At most 10 branches can be kept in sync with one another in a row. Cannot be set on the main branch.
 	SyncBranchId *string `json:"sync_branch_id,omitempty"`
 }
 
@@ -31296,7 +31362,7 @@ type BranchProtectionStatus string
 
 // BranchSyncStatus defines model for BranchSyncStatus.
 type BranchSyncStatus struct {
-	// BranchId ID of the branch this branch is kept in sync with: its new versions are pulled in automatically while `auto_rebase` is on. The main branch unless another was chosen. While the chosen branch is archived this still names it, and main is used in its place.
+	// BranchId ID of the branch this branch is kept in sync with: while `auto_rebase` is on, its new versions are pulled in automatically and commit counts compare against it. The main branch unless another was chosen. While the chosen branch is archived this still names it, and main is used in its place.
 	BranchId string `json:"branch_id"`
 
 	// LastAttempt Latest automatic attempt to pull the synced branch's new versions in, run after each of them. Null when none has run since sync was turned on.
@@ -32938,6 +33004,9 @@ type ConversationConfigInput struct {
 	// MaxDurationSeconds The maximum duration of a conversation in seconds
 	MaxDurationSeconds *int `json:"max_duration_seconds,omitempty"`
 
+	// MaxDurationWarningSeconds How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.
+	MaxDurationWarningSeconds *int `json:"max_duration_warning_seconds,omitempty"`
+
 	// MonitoringEnabled Enable real-time monitoring of conversations via WebSocket
 	MonitoringEnabled *bool `json:"monitoring_enabled,omitempty"`
 
@@ -32967,6 +33036,9 @@ type ConversationConfigOutput struct {
 
 	// MaxDurationSeconds The maximum duration of a conversation in seconds
 	MaxDurationSeconds *int `json:"max_duration_seconds,omitempty"`
+
+	// MaxDurationWarningSeconds How many seconds before the maximum duration the agent tells the user the conversation is about to end. Must be less than max_duration_seconds. Null disables the warning.
+	MaxDurationWarningSeconds *int `json:"max_duration_warning_seconds,omitempty"`
 
 	// MonitoringEnabled Enable real-time monitoring of conversations via WebSocket
 	MonitoringEnabled *bool `json:"monitoring_enabled,omitempty"`
@@ -34563,7 +34635,7 @@ type CreateOrderResponse struct {
 
 // CreatePhoneAssignmentRequest Body for giving a receptionist a phone number.
 type CreatePhoneAssignmentRequest struct {
-	// AreaCodes Preferred US or Canadian area codes, e.g. `["415", "628"]`. Codes outside the business's country are ignored, and any number is given when none of these is available.
+	// AreaCodes Preferred area codes, e.g. `["415", "628"]`. In the US and Canada, codes outside the business's country are ignored, and any number is given when none of these is available. For a local number in a country that requires paperwork, give the code as dialed in that country, e.g. `["020"]` for London, and only a number in one of the first five of these areas is issued. Ignored where a local number has to be in the business address's own area, or where numbers have no area.
 	//
 	// Examples: ["415","628"]
 	AreaCodes *[]string `json:"area_codes,omitempty"`
@@ -37627,6 +37699,9 @@ type GPTImage25FlareRequest struct {
 	// AspectRatio The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
 	AspectRatio *GPTImage25FlareRequestAspectRatio `json:"aspect_ratio,omitempty"`
 
+	// Background The background of the output image. With `auto`, the model picks the background that suits the image.
+	Background *GPTImage25FlareRequestBackground `json:"background,omitempty"`
+
 	// Images Up to 10 reference images to edit or draw from.
 	Images *[]ImageReference `json:"images,omitempty"`
 
@@ -37656,6 +37731,9 @@ type GPTImage25FlareRequest struct {
 // GPTImage25FlareRequestAspectRatio The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
 type GPTImage25FlareRequestAspectRatio string
 
+// GPTImage25FlareRequestBackground The background of the output image. With `auto`, the model picks the background that suits the image.
+type GPTImage25FlareRequestBackground string
+
 // GPTImage25FlareRequestModelId The model to use for the generation.
 type GPTImage25FlareRequestModelId string
 
@@ -37669,6 +37747,9 @@ type GPTImage25FlareRequestResolution string
 type GPTImage25SunburstRequest struct {
 	// AspectRatio The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
 	AspectRatio *GPTImage25SunburstRequestAspectRatio `json:"aspect_ratio,omitempty"`
+
+	// Background The background of the output image. With `auto`, the model picks the background that suits the image.
+	Background *GPTImage25SunburstRequestBackground `json:"background,omitempty"`
 
 	// Images Up to 10 reference images to edit or draw from.
 	Images *[]ImageReference `json:"images,omitempty"`
@@ -37698,6 +37779,9 @@ type GPTImage25SunburstRequest struct {
 
 // GPTImage25SunburstRequestAspectRatio The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
 type GPTImage25SunburstRequestAspectRatio string
+
+// GPTImage25SunburstRequestBackground The background of the output image. With `auto`, the model picks the background that suits the image.
+type GPTImage25SunburstRequestBackground string
 
 // GPTImage25SunburstRequestModelId The model to use for the generation.
 type GPTImage25SunburstRequestModelId string
@@ -48824,6 +48908,20 @@ type SlackBotAuthResponseAuthType string
 // SlackBotAuthResponseProvider defines model for SlackBotAuthResponse.Provider.
 type SlackBotAuthResponseProvider string
 
+// SlackPlatformMetadata defines model for SlackPlatformMetadata.
+type SlackPlatformMetadata struct {
+	ChannelId                    string                                             `json:"channel_id"`
+	ChannelType                  *string                                            `json:"channel_type"`
+	ConversationInitiationSource *SlackPlatformMetadataConversationInitiationSource `json:"conversation_initiation_source,omitempty"`
+	SlackUserId                  string                                             `json:"slack_user_id"`
+	TeamId                       string                                             `json:"team_id"`
+	ThreadTs                     string                                             `json:"thread_ts"`
+	TriggerMessageTs             string                                             `json:"trigger_message_ts"`
+}
+
+// SlackPlatformMetadataConversationInitiationSource defines model for SlackPlatformMetadata.ConversationInitiationSource.
+type SlackPlatformMetadataConversationInitiationSource string
+
 // SoftTimeoutConfig Configuration for soft timeout functionality during LLM response generation.
 type SoftTimeoutConfig struct {
 	// AdditionalSoftTimeoutMessages Extra static filler messages for subsequent soft timeouts in the same LLM generation. The first timeout uses `message`. If fewer messages are configured than `max_soft_timeouts_per_generation`, the last configured message is repeated; otherwise a built-in filler is used.
@@ -49231,6 +49329,9 @@ type SpeechToTextChunkResponseModel struct {
 
 	// LanguageProbability The confidence score of the language detection (0 to 1).
 	LanguageProbability float32 `json:"language_probability"`
+
+	// SpeakerNames Names inferred for diarized speakers, keyed by speaker_id. Only set when infer_speaker_names is true. If several speakers get the same name, later ones get a ' (2)', ' (3)', ... suffix.
+	SpeakerNames *map[string]string `json:"speaker_names,omitempty"`
 
 	// Text The raw text of the transcription.
 	Text string `json:"text"`
@@ -57318,7 +57419,7 @@ type GetBranchesRouteParams struct {
 	// Page Page number, starting at 1. Each page holds up to `limit` branches, and `meta.total` in the response is the number of branches across all pages.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
-	// IncludeCommitStatus Whether to compute how far each branch has diverged from main (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
+	// IncludeCommitStatus Whether to compute how far each branch has diverged from its base branch: the branch it was created from, or the branch it is kept in sync with while `auto_rebase` is on (commits_ahead/commits_behind). This walks the version DAG of every branch, so it is slow on agents with long histories and is off by default, leaving those fields null.
 	IncludeCommitStatus *bool `form:"include_commit_status,omitempty" json:"include_commit_status,omitempty"`
 
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
@@ -104257,7 +104358,7 @@ type ClientInterface interface {
 
 	// AddCampaignLeadsWithBody Add Leads To An Outbound Campaign
 	//
-	// Add recipients to an outbound campaign that isn't stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+	// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -104266,7 +104367,7 @@ type ClientInterface interface {
 
 	// AddCampaignLeads Add Leads To An Outbound Campaign
 	//
-	// Add recipients to an outbound campaign that isn't stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+	// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -113553,7 +113654,7 @@ func (c *Client) ListCampaignLeads(ctx context.Context, campaignId string, param
 
 // AddCampaignLeadsWithBody Add Leads To An Outbound Campaign
 //
-// Add recipients to an outbound campaign that isn't stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
 //
 // Takes any type of body and a specified content type.
 //
@@ -113572,7 +113673,7 @@ func (c *Client) AddCampaignLeadsWithBody(ctx context.Context, campaignId string
 
 // AddCampaignLeads Add Leads To An Outbound Campaign
 //
-// Add recipients to an outbound campaign that isn't stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -165868,7 +165969,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddCampaignLeadsWithBodyWithResponse Add Leads To An Outbound Campaign
 	//
-	// Add recipients to an outbound campaign that isn't stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+	// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -165877,7 +165978,7 @@ type ClientWithResponsesInterface interface {
 
 	// AddCampaignLeadsWithResponse Add Leads To An Outbound Campaign
 	//
-	// Add recipients to an outbound campaign that isn't stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+	// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -201954,7 +202055,7 @@ func (c *ClientWithResponses) ListCampaignLeadsWithResponse(ctx context.Context,
 
 // AddCampaignLeadsWithBodyWithResponse Add Leads To An Outbound Campaign
 //
-// Add recipients to an outbound campaign that isn't stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -201969,7 +202070,7 @@ func (c *ClientWithResponses) AddCampaignLeadsWithBodyWithResponse(ctx context.C
 
 // AddCampaignLeadsWithResponse Add Leads To An Outbound Campaign
 //
-// Add recipients to an outbound campaign that isn't stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
+// Add recipients to an outbound campaign that isn't a draft, stopping, stopped or failed. Recipients whose `id` the campaign already has are skipped, and a `completed` campaign becomes `active` again.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
