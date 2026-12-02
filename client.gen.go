@@ -6115,18 +6115,24 @@ const (
 	ConversationInitiationSourceAndroidSdk            ConversationInitiationSource = "android_sdk"
 	ConversationInitiationSourceAudiocodes            ConversationInitiationSource = "audiocodes"
 	ConversationInitiationSourceAvaya                 ConversationInitiationSource = "avaya"
+	ConversationInitiationSourceDotnetSdk             ConversationInitiationSource = "dotnet_sdk"
 	ConversationInitiationSourceExotel                ConversationInitiationSource = "exotel"
 	ConversationInitiationSourceFlutterSdk            ConversationInitiationSource = "flutter_sdk"
 	ConversationInitiationSourceFreshdeskIntegration  ConversationInitiationSource = "freshdesk_integration"
 	ConversationInitiationSourceGenesys               ConversationInitiationSource = "genesys"
 	ConversationInitiationSourceGenesysBotConnector   ConversationInitiationSource = "genesys_bot_connector"
+	ConversationInitiationSourceGoSdk                 ConversationInitiationSource = "go_sdk"
 	ConversationInitiationSourceIntercomIntegration   ConversationInitiationSource = "intercom_integration"
+	ConversationInitiationSourceJavaSdk               ConversationInitiationSource = "java_sdk"
 	ConversationInitiationSourceJsSdk                 ConversationInitiationSource = "js_sdk"
 	ConversationInitiationSourceNodeJsSdk             ConversationInitiationSource = "node_js_sdk"
+	ConversationInitiationSourcePhpSdk                ConversationInitiationSource = "php_sdk"
 	ConversationInitiationSourcePlainIntegration      ConversationInitiationSource = "plain_integration"
 	ConversationInitiationSourcePythonSdk             ConversationInitiationSource = "python_sdk"
 	ConversationInitiationSourceReactNativeSdk        ConversationInitiationSource = "react_native_sdk"
 	ConversationInitiationSourceReactSdk              ConversationInitiationSource = "react_sdk"
+	ConversationInitiationSourceRubySdk               ConversationInitiationSource = "ruby_sdk"
+	ConversationInitiationSourceRustSdk               ConversationInitiationSource = "rust_sdk"
 	ConversationInitiationSourceSalesforceIntegration ConversationInitiationSource = "salesforce_integration"
 	ConversationInitiationSourceSipTrunk              ConversationInitiationSource = "sip_trunk"
 	ConversationInitiationSourceSlackIntegration      ConversationInitiationSource = "slack_integration"
@@ -6155,6 +6161,8 @@ func (e ConversationInitiationSource) Valid() bool {
 		return true
 	case ConversationInitiationSourceAvaya:
 		return true
+	case ConversationInitiationSourceDotnetSdk:
+		return true
 	case ConversationInitiationSourceExotel:
 		return true
 	case ConversationInitiationSourceFlutterSdk:
@@ -6165,11 +6173,17 @@ func (e ConversationInitiationSource) Valid() bool {
 		return true
 	case ConversationInitiationSourceGenesysBotConnector:
 		return true
+	case ConversationInitiationSourceGoSdk:
+		return true
 	case ConversationInitiationSourceIntercomIntegration:
+		return true
+	case ConversationInitiationSourceJavaSdk:
 		return true
 	case ConversationInitiationSourceJsSdk:
 		return true
 	case ConversationInitiationSourceNodeJsSdk:
+		return true
+	case ConversationInitiationSourcePhpSdk:
 		return true
 	case ConversationInitiationSourcePlainIntegration:
 		return true
@@ -6178,6 +6192,10 @@ func (e ConversationInitiationSource) Valid() bool {
 	case ConversationInitiationSourceReactNativeSdk:
 		return true
 	case ConversationInitiationSourceReactSdk:
+		return true
+	case ConversationInitiationSourceRubySdk:
+		return true
+	case ConversationInitiationSourceRustSdk:
 		return true
 	case ConversationInitiationSourceSalesforceIntegration:
 		return true
@@ -9400,6 +9418,288 @@ func (e GPTImage25SunburstRequestResolution) Valid() bool {
 	case GPTImage25SunburstRequestResolutionN2K:
 		return true
 	case GPTImage25SunburstRequestResolutionN4K:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26FlareRequestAspectRatio.
+const (
+	GPTImage26FlareRequestAspectRatioAuto GPTImage26FlareRequestAspectRatio = "auto"
+	GPTImage26FlareRequestAspectRatioN11  GPTImage26FlareRequestAspectRatio = "1:1"
+	GPTImage26FlareRequestAspectRatioN12  GPTImage26FlareRequestAspectRatio = "1:2"
+	GPTImage26FlareRequestAspectRatioN13  GPTImage26FlareRequestAspectRatio = "1:3"
+	GPTImage26FlareRequestAspectRatioN169 GPTImage26FlareRequestAspectRatio = "16:9"
+	GPTImage26FlareRequestAspectRatioN21  GPTImage26FlareRequestAspectRatio = "2:1"
+	GPTImage26FlareRequestAspectRatioN219 GPTImage26FlareRequestAspectRatio = "21:9"
+	GPTImage26FlareRequestAspectRatioN23  GPTImage26FlareRequestAspectRatio = "2:3"
+	GPTImage26FlareRequestAspectRatioN31  GPTImage26FlareRequestAspectRatio = "3:1"
+	GPTImage26FlareRequestAspectRatioN32  GPTImage26FlareRequestAspectRatio = "3:2"
+	GPTImage26FlareRequestAspectRatioN34  GPTImage26FlareRequestAspectRatio = "3:4"
+	GPTImage26FlareRequestAspectRatioN43  GPTImage26FlareRequestAspectRatio = "4:3"
+	GPTImage26FlareRequestAspectRatioN45  GPTImage26FlareRequestAspectRatio = "4:5"
+	GPTImage26FlareRequestAspectRatioN54  GPTImage26FlareRequestAspectRatio = "5:4"
+	GPTImage26FlareRequestAspectRatioN916 GPTImage26FlareRequestAspectRatio = "9:16"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26FlareRequestAspectRatio enum.
+func (e GPTImage26FlareRequestAspectRatio) Valid() bool {
+	switch e {
+	case GPTImage26FlareRequestAspectRatioAuto:
+		return true
+	case GPTImage26FlareRequestAspectRatioN11:
+		return true
+	case GPTImage26FlareRequestAspectRatioN12:
+		return true
+	case GPTImage26FlareRequestAspectRatioN13:
+		return true
+	case GPTImage26FlareRequestAspectRatioN169:
+		return true
+	case GPTImage26FlareRequestAspectRatioN21:
+		return true
+	case GPTImage26FlareRequestAspectRatioN219:
+		return true
+	case GPTImage26FlareRequestAspectRatioN23:
+		return true
+	case GPTImage26FlareRequestAspectRatioN31:
+		return true
+	case GPTImage26FlareRequestAspectRatioN32:
+		return true
+	case GPTImage26FlareRequestAspectRatioN34:
+		return true
+	case GPTImage26FlareRequestAspectRatioN43:
+		return true
+	case GPTImage26FlareRequestAspectRatioN45:
+		return true
+	case GPTImage26FlareRequestAspectRatioN54:
+		return true
+	case GPTImage26FlareRequestAspectRatioN916:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26FlareRequestBackground.
+const (
+	GPTImage26FlareRequestBackgroundAuto        GPTImage26FlareRequestBackground = "auto"
+	GPTImage26FlareRequestBackgroundOpaque      GPTImage26FlareRequestBackground = "opaque"
+	GPTImage26FlareRequestBackgroundTransparent GPTImage26FlareRequestBackground = "transparent"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26FlareRequestBackground enum.
+func (e GPTImage26FlareRequestBackground) Valid() bool {
+	switch e {
+	case GPTImage26FlareRequestBackgroundAuto:
+		return true
+	case GPTImage26FlareRequestBackgroundOpaque:
+		return true
+	case GPTImage26FlareRequestBackgroundTransparent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26FlareRequestModelId.
+const (
+	GPTImage26FlareRequestModelIdGptImage26Flare GPTImage26FlareRequestModelId = "gpt-image-2.6-flare"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26FlareRequestModelId enum.
+func (e GPTImage26FlareRequestModelId) Valid() bool {
+	switch e {
+	case GPTImage26FlareRequestModelIdGptImage26Flare:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26FlareRequestQuality.
+const (
+	GPTImage26FlareRequestQualityHigh   GPTImage26FlareRequestQuality = "high"
+	GPTImage26FlareRequestQualityLow    GPTImage26FlareRequestQuality = "low"
+	GPTImage26FlareRequestQualityMax    GPTImage26FlareRequestQuality = "max"
+	GPTImage26FlareRequestQualityMedium GPTImage26FlareRequestQuality = "medium"
+	GPTImage26FlareRequestQualityXhigh  GPTImage26FlareRequestQuality = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26FlareRequestQuality enum.
+func (e GPTImage26FlareRequestQuality) Valid() bool {
+	switch e {
+	case GPTImage26FlareRequestQualityHigh:
+		return true
+	case GPTImage26FlareRequestQualityLow:
+		return true
+	case GPTImage26FlareRequestQualityMax:
+		return true
+	case GPTImage26FlareRequestQualityMedium:
+		return true
+	case GPTImage26FlareRequestQualityXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26FlareRequestResolution.
+const (
+	GPTImage26FlareRequestResolutionN1K GPTImage26FlareRequestResolution = "1K"
+	GPTImage26FlareRequestResolutionN2K GPTImage26FlareRequestResolution = "2K"
+	GPTImage26FlareRequestResolutionN4K GPTImage26FlareRequestResolution = "4K"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26FlareRequestResolution enum.
+func (e GPTImage26FlareRequestResolution) Valid() bool {
+	switch e {
+	case GPTImage26FlareRequestResolutionN1K:
+		return true
+	case GPTImage26FlareRequestResolutionN2K:
+		return true
+	case GPTImage26FlareRequestResolutionN4K:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26SunburstRequestAspectRatio.
+const (
+	GPTImage26SunburstRequestAspectRatioAuto GPTImage26SunburstRequestAspectRatio = "auto"
+	GPTImage26SunburstRequestAspectRatioN11  GPTImage26SunburstRequestAspectRatio = "1:1"
+	GPTImage26SunburstRequestAspectRatioN12  GPTImage26SunburstRequestAspectRatio = "1:2"
+	GPTImage26SunburstRequestAspectRatioN13  GPTImage26SunburstRequestAspectRatio = "1:3"
+	GPTImage26SunburstRequestAspectRatioN169 GPTImage26SunburstRequestAspectRatio = "16:9"
+	GPTImage26SunburstRequestAspectRatioN21  GPTImage26SunburstRequestAspectRatio = "2:1"
+	GPTImage26SunburstRequestAspectRatioN219 GPTImage26SunburstRequestAspectRatio = "21:9"
+	GPTImage26SunburstRequestAspectRatioN23  GPTImage26SunburstRequestAspectRatio = "2:3"
+	GPTImage26SunburstRequestAspectRatioN31  GPTImage26SunburstRequestAspectRatio = "3:1"
+	GPTImage26SunburstRequestAspectRatioN32  GPTImage26SunburstRequestAspectRatio = "3:2"
+	GPTImage26SunburstRequestAspectRatioN34  GPTImage26SunburstRequestAspectRatio = "3:4"
+	GPTImage26SunburstRequestAspectRatioN43  GPTImage26SunburstRequestAspectRatio = "4:3"
+	GPTImage26SunburstRequestAspectRatioN45  GPTImage26SunburstRequestAspectRatio = "4:5"
+	GPTImage26SunburstRequestAspectRatioN54  GPTImage26SunburstRequestAspectRatio = "5:4"
+	GPTImage26SunburstRequestAspectRatioN916 GPTImage26SunburstRequestAspectRatio = "9:16"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26SunburstRequestAspectRatio enum.
+func (e GPTImage26SunburstRequestAspectRatio) Valid() bool {
+	switch e {
+	case GPTImage26SunburstRequestAspectRatioAuto:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN11:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN12:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN13:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN169:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN21:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN219:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN23:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN31:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN32:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN34:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN43:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN45:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN54:
+		return true
+	case GPTImage26SunburstRequestAspectRatioN916:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26SunburstRequestBackground.
+const (
+	GPTImage26SunburstRequestBackgroundAuto        GPTImage26SunburstRequestBackground = "auto"
+	GPTImage26SunburstRequestBackgroundOpaque      GPTImage26SunburstRequestBackground = "opaque"
+	GPTImage26SunburstRequestBackgroundTransparent GPTImage26SunburstRequestBackground = "transparent"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26SunburstRequestBackground enum.
+func (e GPTImage26SunburstRequestBackground) Valid() bool {
+	switch e {
+	case GPTImage26SunburstRequestBackgroundAuto:
+		return true
+	case GPTImage26SunburstRequestBackgroundOpaque:
+		return true
+	case GPTImage26SunburstRequestBackgroundTransparent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26SunburstRequestModelId.
+const (
+	GPTImage26SunburstRequestModelIdGptImage26Sunburst GPTImage26SunburstRequestModelId = "gpt-image-2.6-sunburst"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26SunburstRequestModelId enum.
+func (e GPTImage26SunburstRequestModelId) Valid() bool {
+	switch e {
+	case GPTImage26SunburstRequestModelIdGptImage26Sunburst:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26SunburstRequestQuality.
+const (
+	GPTImage26SunburstRequestQualityHigh   GPTImage26SunburstRequestQuality = "high"
+	GPTImage26SunburstRequestQualityLow    GPTImage26SunburstRequestQuality = "low"
+	GPTImage26SunburstRequestQualityMax    GPTImage26SunburstRequestQuality = "max"
+	GPTImage26SunburstRequestQualityMedium GPTImage26SunburstRequestQuality = "medium"
+	GPTImage26SunburstRequestQualityXhigh  GPTImage26SunburstRequestQuality = "xhigh"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26SunburstRequestQuality enum.
+func (e GPTImage26SunburstRequestQuality) Valid() bool {
+	switch e {
+	case GPTImage26SunburstRequestQualityHigh:
+		return true
+	case GPTImage26SunburstRequestQualityLow:
+		return true
+	case GPTImage26SunburstRequestQualityMax:
+		return true
+	case GPTImage26SunburstRequestQualityMedium:
+		return true
+	case GPTImage26SunburstRequestQualityXhigh:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GPTImage26SunburstRequestResolution.
+const (
+	GPTImage26SunburstRequestResolutionN1K GPTImage26SunburstRequestResolution = "1K"
+	GPTImage26SunburstRequestResolutionN2K GPTImage26SunburstRequestResolution = "2K"
+	GPTImage26SunburstRequestResolutionN4K GPTImage26SunburstRequestResolution = "4K"
+)
+
+// Valid indicates whether the value is a known member of the GPTImage26SunburstRequestResolution enum.
+func (e GPTImage26SunburstRequestResolution) Valid() bool {
+	switch e {
+	case GPTImage26SunburstRequestResolutionN1K:
+		return true
+	case GPTImage26SunburstRequestResolutionN2K:
+		return true
+	case GPTImage26SunburstRequestResolutionN4K:
 		return true
 	default:
 		return false
@@ -20710,6 +21010,21 @@ func (e UpdateTransferRuleParamsSmbToolType) Valid() bool {
 	}
 }
 
+// Defines values for UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1.
+const (
+	UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1Unlimited UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1 = "unlimited"
+)
+
+// Valid indicates whether the value is a known member of the UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1 enum.
+func (e UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1) Valid() bool {
+	switch e {
+	case UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1Unlimited:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UrlSecretAuthResponseAuthType.
 const (
 	UrlSecretAuthResponseAuthTypeUrlSecret UrlSecretAuthResponseAuthType = "url_secret"
@@ -22918,6 +23233,7 @@ const (
 	WorkspaceGroupPermissionTemplates                       WorkspaceGroupPermission = "templates"
 	WorkspaceGroupPermissionTermsOfServiceAccept            WorkspaceGroupPermission = "terms_of_service_accept"
 	WorkspaceGroupPermissionTextToSpeech                    WorkspaceGroupPermission = "text_to_speech"
+	WorkspaceGroupPermissionUsageLimitsManage               WorkspaceGroupPermission = "usage_limits_manage"
 	WorkspaceGroupPermissionViewFiatBalance                 WorkspaceGroupPermission = "view_fiat_balance"
 	WorkspaceGroupPermissionVoiceDesign                     WorkspaceGroupPermission = "voice_design"
 	WorkspaceGroupPermissionVoiceIsolator                   WorkspaceGroupPermission = "voice_isolator"
@@ -22994,6 +23310,8 @@ func (e WorkspaceGroupPermission) Valid() bool {
 	case WorkspaceGroupPermissionTermsOfServiceAccept:
 		return true
 	case WorkspaceGroupPermissionTextToSpeech:
+		return true
+	case WorkspaceGroupPermissionUsageLimitsManage:
 		return true
 	case WorkspaceGroupPermissionViewFiatBalance:
 		return true
@@ -35225,8 +35543,11 @@ type CustomGuardrailConfig struct {
 	HistoryIncludeToolCalls *bool `json:"history_include_tool_calls,omitempty"`
 
 	// HistoryMessageCount How much recent history the guardrail sees before the reply it evaluates, counted in user messages (the agent replies between them are included too). The guardrail always gets a single <conversation_history> transcript ending in the evaluated reply, marked 'AGENT [current reply]:'. 0 (default) adds no prior history (just that line); 1 adds the latest user message onward.
-	HistoryMessageCount *int  `json:"history_message_count,omitempty"`
-	IsEnabled           *bool `json:"is_enabled,omitempty"`
+	HistoryMessageCount *int `json:"history_message_count,omitempty"`
+
+	// IncludeRationale Have the LLM write a rationale before each decision. This improves accuracy and records why the guardrail triggered, but adds latency and token cost. Disabling is recommended only for simple rules or models with adaptive reasoning.
+	IncludeRationale *bool `json:"include_rationale,omitempty"`
+	IsEnabled        *bool `json:"is_enabled,omitempty"`
 
 	// Model LLM model to use for custom guardrail evaluation
 	Model *CustomGuardrailConfigModel `json:"model,omitempty"`
@@ -37608,7 +37929,11 @@ type FrustratedConversationRef struct {
 // FrustratedConversationRefOverallLabel defines model for FrustratedConversationRef.OverallLabel.
 type FrustratedConversationRefOverallLabel string
 
-// GPTImage1Request Request body for the OpenAI GPT Image 1 model.
+// GPTImage1Request Request body for the OpenAI GPT Image 1 model. This model was retired on
+// October 23, 2026, and requests that name it are refused. Use
+// `gpt-image-2.5-sunburst` instead.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type GPTImage1Request struct {
 	// AspectRatio The aspect ratio of the output image.
 	AspectRatio *GPTImage1RequestAspectRatio `json:"aspect_ratio,omitempty"`
@@ -37651,7 +37976,11 @@ type GPTImage1RequestModelId string
 // GPTImage1RequestQuality The quality of the output image.
 type GPTImage1RequestQuality string
 
-// GPTImage15Request Request body for the OpenAI GPT Image 1.5 model.
+// GPTImage15Request Request body for the OpenAI GPT Image 1.5 model. This model was retired on
+// December 1, 2026, and requests that name it fail with a `410`
+// `model_retired` error. Use `gpt-image-2.5-sunburst` instead.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type GPTImage15Request struct {
 	// AspectRatio The aspect ratio of the output image.
 	AspectRatio *GPTImage15RequestAspectRatio `json:"aspect_ratio,omitempty"`
@@ -37791,6 +38120,104 @@ type GPTImage25SunburstRequestQuality string
 
 // GPTImage25SunburstRequestResolution The resolution of the output image.
 type GPTImage25SunburstRequestResolution string
+
+// GPTImage26FlareRequest Request body for the OpenAI GPT Image 2.6 Flare model.
+type GPTImage26FlareRequest struct {
+	// AspectRatio The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
+	AspectRatio *GPTImage26FlareRequestAspectRatio `json:"aspect_ratio,omitempty"`
+
+	// Background The background of the output image. With `auto`, the model picks the background that suits the image.
+	Background *GPTImage26FlareRequestBackground `json:"background,omitempty"`
+
+	// Images Up to 10 reference images to edit or draw from.
+	Images *[]ImageReference `json:"images,omitempty"`
+
+	// Mask An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.
+	Mask *ImageReference `json:"mask,omitempty"`
+
+	// ModelId The model to use for the generation.
+	ModelId GPTImage26FlareRequestModelId `json:"model_id"`
+
+	// Prompt A text description of the image to generate.
+	//
+	// Examples: A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic
+	Prompt string `json:"prompt"`
+
+	// Quality The quality of the output image.
+	Quality *GPTImage26FlareRequestQuality `json:"quality,omitempty"`
+
+	// Resolution The resolution of the output image.
+	Resolution *GPTImage26FlareRequestResolution `json:"resolution,omitempty"`
+
+	// Webhook Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.
+	//
+	// Examples: {"type":"all"}, {"ids":["Q8mVr2LpXcT4nB6yJdKw"],"type":"ids"}
+	Webhook *WebhookTarget `json:"webhook,omitempty"`
+}
+
+// GPTImage26FlareRequestAspectRatio The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
+type GPTImage26FlareRequestAspectRatio string
+
+// GPTImage26FlareRequestBackground The background of the output image. With `auto`, the model picks the background that suits the image.
+type GPTImage26FlareRequestBackground string
+
+// GPTImage26FlareRequestModelId The model to use for the generation.
+type GPTImage26FlareRequestModelId string
+
+// GPTImage26FlareRequestQuality The quality of the output image.
+type GPTImage26FlareRequestQuality string
+
+// GPTImage26FlareRequestResolution The resolution of the output image.
+type GPTImage26FlareRequestResolution string
+
+// GPTImage26SunburstRequest Request body for the OpenAI GPT Image 2.6 Sunburst model.
+type GPTImage26SunburstRequest struct {
+	// AspectRatio The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
+	AspectRatio *GPTImage26SunburstRequestAspectRatio `json:"aspect_ratio,omitempty"`
+
+	// Background The background of the output image. With `auto`, the model picks the background that suits the image.
+	Background *GPTImage26SunburstRequestBackground `json:"background,omitempty"`
+
+	// Images Up to 10 reference images to edit or draw from.
+	Images *[]ImageReference `json:"images,omitempty"`
+
+	// Mask An image whose fully transparent areas mark where the first reference image may be edited; requires `images`.
+	Mask *ImageReference `json:"mask,omitempty"`
+
+	// ModelId The model to use for the generation.
+	ModelId GPTImage26SunburstRequestModelId `json:"model_id"`
+
+	// Prompt A text description of the image to generate.
+	//
+	// Examples: A corgi in a tiny lifeguard chair on a sunlit beach at golden hour, photorealistic
+	Prompt string `json:"prompt"`
+
+	// Quality The quality of the output image.
+	Quality *GPTImage26SunburstRequestQuality `json:"quality,omitempty"`
+
+	// Resolution The resolution of the output image.
+	Resolution *GPTImage26SunburstRequestResolution `json:"resolution,omitempty"`
+
+	// Webhook Include to send the generation's result to the workspace's configured flows webhooks once it completes or fails. The webhook payload matches the terminal response of the corresponding GET endpoint.
+	//
+	// Examples: {"type":"all"}, {"ids":["Q8mVr2LpXcT4nB6yJdKw"],"type":"ids"}
+	Webhook *WebhookTarget `json:"webhook,omitempty"`
+}
+
+// GPTImage26SunburstRequestAspectRatio The aspect ratio of the output image. With `auto`, the model picks an aspect ratio based on the inputs.
+type GPTImage26SunburstRequestAspectRatio string
+
+// GPTImage26SunburstRequestBackground The background of the output image. With `auto`, the model picks the background that suits the image.
+type GPTImage26SunburstRequestBackground string
+
+// GPTImage26SunburstRequestModelId The model to use for the generation.
+type GPTImage26SunburstRequestModelId string
+
+// GPTImage26SunburstRequestQuality The quality of the output image.
+type GPTImage26SunburstRequestQuality string
+
+// GPTImage26SunburstRequestResolution The resolution of the output image.
+type GPTImage26SunburstRequestResolution string
 
 // GPTImage2Request Request body for the OpenAI GPT Image 2 model.
 type GPTImage2Request struct {
@@ -38731,6 +39158,12 @@ type GetLibraryVoicesResponseModel struct {
 type GetLiveCountResponse struct {
 	// Count The number of active ongoing conversations.
 	Count int `json:"count"`
+}
+
+// GetMemberUsageLimitResponseModel defines model for GetMemberUsageLimitResponseModel.
+type GetMemberUsageLimitResponseModel struct {
+	// UsageLimit Monthly credit usage limit of the member or service account. Null when no limit is set.
+	UsageLimit *int `json:"usage_limit"`
 }
 
 // GetOrCreateRAGIndexRequestModel defines model for GetOrCreateRAGIndexRequestModel.
@@ -45033,6 +45466,9 @@ type ProvisionResellerWorkspaceResponse struct {
 	BusinessName    string  `json:"business_name"`
 	CallsLast30Days int     `json:"calls_last_30_days"`
 
+	// CanDelete Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.
+	CanDelete *bool `json:"can_delete,omitempty"`
+
 	// ChargeCustomer The workspace pays for its own subscription, so its tier can't be assigned or changed here.
 	ChargeCustomer *bool `json:"charge_customer,omitempty"`
 	CreatedAtUnix  int   `json:"created_at_unix"`
@@ -47848,6 +48284,9 @@ type ResellerWorkspaceSummary struct {
 	BusinessName    string  `json:"business_name"`
 	CallsLast30Days int     `json:"calls_last_30_days"`
 
+	// CanDelete Whether this workspace can be soft-deleted. Standard billing requires it to have no paid plan or ongoing Stripe subscription.
+	CanDelete *bool `json:"can_delete,omitempty"`
+
 	// ChargeCustomer The workspace pays for its own subscription, so its tier can't be assigned or changed here.
 	ChargeCustomer *bool `json:"charge_customer,omitempty"`
 	CreatedAtUnix  int   `json:"created_at_unix"`
@@ -50414,12 +50853,13 @@ type TelephonyDirection string
 // TelephonyProvider defines model for TelephonyProvider.
 type TelephonyProvider string
 
-// TemplateArrayOutput An `array` output, delivered as `content` once completed: one output per
-// element, each an output in its own right with its own `status`. A list can
+// TemplateArrayOutput An `array` output, delivered as `content` once the list exists: one output
+// per element, each an output in its own right with its own `status`, and
+// the array's `status` the roll-up of theirs. A list can
 // be arbitrarily long, so `content` is its first page; when `has_more` is
 // true, `next_cursor` leads to the rest.
 type TemplateArrayOutput struct {
-	// Content The first elements of the list, in order, each following the shape of the schema's `items`. Present only when `status` is `completed`. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
+	// Content The first elements of the list, in order, each following the shape of the schema's `items`. Present once the list exists, possibly before `status` is `completed`; its length and element ids never change after. When `has_more` is true this is not the whole list. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
 	Content *[]TemplateOutput `json:"content,omitempty"`
 
 	// ErrorMessage A human-readable description of the failure. Present only when `status` is `failed`. Failed generations are not charged.
@@ -50438,7 +50878,7 @@ type TemplateArrayOutput struct {
 	// Examples: JWr5N6X9ZTqf8jD2LmQb
 	Id string `json:"id"`
 
-	// NextCursor Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the output completes. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
+	// NextCursor Pass as `cursor` to a later endpoint to fetch the elements after `content`. `null` when `content` holds the whole list, or before the list exists. Reserved: no template produces this kind of output yet; it is published so that templates which do can be run with the same client.
 	NextCursor *string `json:"next_cursor,omitempty"`
 
 	// Status The lifecycle status of the output. It ends at `completed`, when the output's content fields are set, or `failed`, when `failure_reason` and `error_message` are set.
@@ -53233,6 +53673,29 @@ type UpdateWhatsAppAccountRequest struct {
 	EnableAudioMessageResponse *bool   `json:"enable_audio_message_response,omitempty"`
 	EnableMessaging            *bool   `json:"enable_messaging,omitempty"`
 	EnableTypingIndicator      *bool   `json:"enable_typing_indicator,omitempty"`
+}
+
+// UpdateWorkspaceGroupUsageLimitRequestModel defines model for UpdateWorkspaceGroupUsageLimitRequestModel.
+type UpdateWorkspaceGroupUsageLimitRequestModel struct {
+	// UsageLimit Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
+	UsageLimit UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit `json:"usage_limit"`
+}
+
+// UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0 defines model for UpdateWorkspaceGroupUsageLimitRequestModel.UsageLimit.0.
+type UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0 = int
+
+// UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1 defines model for UpdateWorkspaceGroupUsageLimitRequestModel.UsageLimit.1.
+type UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1 string
+
+// UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit Monthly credit usage limit shared by the billing group. Use `unlimited` to remove the limit.
+type UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit struct {
+	union json.RawMessage
+}
+
+// UpdateWorkspaceGroupUsageLimitResponseModel defines model for UpdateWorkspaceGroupUsageLimitResponseModel.
+type UpdateWorkspaceGroupUsageLimitResponseModel struct {
+	// Status The status of the workspace group usage limit update request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
+	Status string `json:"status"`
 }
 
 // UpdateWorkspaceMemberResponseModel defines model for UpdateWorkspaceMemberResponseModel.
@@ -62560,6 +63023,12 @@ type RemoveMemberParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// UpdateWorkspaceGroupUsageLimitParams defines parameters for UpdateWorkspaceGroupUsageLimit.
+type UpdateWorkspaceGroupUsageLimitParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // DeleteInviteParams defines parameters for DeleteInvite.
 type DeleteInviteParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
@@ -62586,6 +63055,12 @@ type GetWorkspaceMembersParams struct {
 
 // UpdateWorkspaceMemberParams defines parameters for UpdateWorkspaceMember.
 type UpdateWorkspaceMemberParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// GetWorkspaceMemberUsageLimitParams defines parameters for GetWorkspaceMemberUsageLimit.
+type GetWorkspaceMemberUsageLimitParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
@@ -63518,6 +63993,9 @@ type AddMemberJSONRequestBody = BodyAddMemberToUserGroupV1WorkspaceGroupsGroupId
 
 // RemoveMemberJSONRequestBody defines body for RemoveMember for application/json ContentType.
 type RemoveMemberJSONRequestBody = BodyDeleteMemberFromUserGroupV1WorkspaceGroupsGroupIdMembersRemovePost
+
+// UpdateWorkspaceGroupUsageLimitJSONRequestBody defines body for UpdateWorkspaceGroupUsageLimit for application/json ContentType.
+type UpdateWorkspaceGroupUsageLimitJSONRequestBody = UpdateWorkspaceGroupUsageLimitRequestModel
 
 // DeleteInviteJSONRequestBody defines body for DeleteInvite for application/json ContentType.
 type DeleteInviteJSONRequestBody = BodyDeleteExistingInvitationV1WorkspaceInvitesDelete
@@ -75754,6 +76232,74 @@ func (t *ImageGenerationRequest) MergeGPTImage25FlareRequest(v GPTImage25FlareRe
 	return err
 }
 
+// AsGPTImage26SunburstRequest returns the union data inside the ImageGenerationRequest as a GPTImage26SunburstRequest
+func (t ImageGenerationRequest) AsGPTImage26SunburstRequest() (GPTImage26SunburstRequest, error) {
+	var body GPTImage26SunburstRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGPTImage26SunburstRequest overwrites any union data inside the ImageGenerationRequest as the provided GPTImage26SunburstRequest
+func (t *ImageGenerationRequest) FromGPTImage26SunburstRequest(v GPTImage26SunburstRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"model_id":"gpt-image-2.6-sunburst"}`))
+	t.union = b
+	return err
+}
+
+// MergeGPTImage26SunburstRequest performs a merge with any union data inside the ImageGenerationRequest, using the provided GPTImage26SunburstRequest
+func (t *ImageGenerationRequest) MergeGPTImage26SunburstRequest(v GPTImage26SunburstRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"model_id":"gpt-image-2.6-sunburst"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGPTImage26FlareRequest returns the union data inside the ImageGenerationRequest as a GPTImage26FlareRequest
+func (t ImageGenerationRequest) AsGPTImage26FlareRequest() (GPTImage26FlareRequest, error) {
+	var body GPTImage26FlareRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGPTImage26FlareRequest overwrites any union data inside the ImageGenerationRequest as the provided GPTImage26FlareRequest
+func (t *ImageGenerationRequest) FromGPTImage26FlareRequest(v GPTImage26FlareRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"model_id":"gpt-image-2.6-flare"}`))
+	t.union = b
+	return err
+}
+
+// MergeGPTImage26FlareRequest performs a merge with any union data inside the ImageGenerationRequest, using the provided GPTImage26FlareRequest
+func (t *ImageGenerationRequest) MergeGPTImage26FlareRequest(v GPTImage26FlareRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"model_id":"gpt-image-2.6-flare"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsGemini25FlashImageRequest returns the union data inside the ImageGenerationRequest as a Gemini25FlashImageRequest
 func (t ImageGenerationRequest) AsGemini25FlashImageRequest() (Gemini25FlashImageRequest, error) {
 	var body Gemini25FlashImageRequest
@@ -75994,6 +76540,10 @@ func (t ImageGenerationRequest) ValueByDiscriminator() (interface{}, error) {
 		return t.AsGPTImage25FlareRequest()
 	case "gpt-image-2.5-sunburst":
 		return t.AsGPTImage25SunburstRequest()
+	case "gpt-image-2.6-flare":
+		return t.AsGPTImage26FlareRequest()
+	case "gpt-image-2.6-sunburst":
+		return t.AsGPTImage26SunburstRequest()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -94260,6 +94810,68 @@ func (t *UpdateEnvironmentVariableRequest_Values_AdditionalProperties) Unmarshal
 	return err
 }
 
+// AsUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0 returns the union data inside the UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit as a UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0
+func (t UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit) AsUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0() (UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0, error) {
+	var body UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0 overwrites any union data inside the UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit as the provided UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0
+func (t *UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit) FromUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0(v UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0 performs a merge with any union data inside the UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit, using the provided UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0
+func (t *UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit) MergeUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0(v UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1 returns the union data inside the UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit as a UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1
+func (t UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit) AsUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1() (UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1, error) {
+	var body UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1 overwrites any union data inside the UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit as the provided UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1
+func (t *UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit) FromUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1(v UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1 performs a merge with any union data inside the UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit, using the provided UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1
+func (t *UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit) MergeUpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1(v UpdateWorkspaceGroupUsageLimitRequestModelUsageLimit1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *UpdateWorkspaceGroupUsageLimitRequestModel_UsageLimit) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsBinaryScoring returns the union data inside the UserEvaluationAnalysisItem_Scoring as a BinaryScoring
 func (t UserEvaluationAnalysisItem_Scoring) AsBinaryScoring() (BinaryScoring, error) {
 	var body BinaryScoring
@@ -108648,6 +109260,24 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/workspace/groups/{group_id}/members/remove (the `RemoveMember` operationId).
 	RemoveMember(ctx context.Context, groupId string, params *RemoveMemberParams, body RemoveMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UpdateWorkspaceGroupUsageLimitWithBody Update Billing Group Usage Limit
+	//
+	// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/workspace/groups/{group_id}/usage-limit (the `UpdateWorkspaceGroupUsageLimit` operationId).
+	UpdateWorkspaceGroupUsageLimitWithBody(ctx context.Context, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateWorkspaceGroupUsageLimit Update Billing Group Usage Limit
+	//
+	// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/workspace/groups/{group_id}/usage-limit (the `UpdateWorkspaceGroupUsageLimit` operationId).
+	UpdateWorkspaceGroupUsageLimit(ctx context.Context, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, body UpdateWorkspaceGroupUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteInviteWithBody Delete Existing Invitation
 	//
 	// Invalidates an existing email invitation. The invitation will still show up in the inbox it has been delivered to, but activating it to join the workspace won't work. This endpoint may only be called by workspace members with the WORKSPACE_MEMBERS_INVITE permission.
@@ -108727,9 +109357,16 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/workspace/members (the `UpdateWorkspaceMember` operationId).
 	UpdateWorkspaceMember(ctx context.Context, params *UpdateWorkspaceMemberParams, body UpdateWorkspaceMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetWorkspaceMemberUsageLimit Get Member Usage Limit
+	//
+	// Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+	//
+	// Corresponds with GET /v1/workspace/members/{user_id}/usage-limit (the `GetWorkspaceMemberUsageLimit` operationId).
+	GetWorkspaceMemberUsageLimit(ctx context.Context, userId string, params *GetWorkspaceMemberUsageLimitParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// UpdateWorkspaceMemberUsageLimitWithBody Update Member Usage Limit
 	//
-	// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+	// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -108738,7 +109375,7 @@ type ClientInterface interface {
 
 	// UpdateWorkspaceMemberUsageLimit Update Member Usage Limit
 	//
-	// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+	// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -123011,6 +123648,44 @@ func (c *Client) RemoveMember(ctx context.Context, groupId string, params *Remov
 	return c.Client.Do(req)
 }
 
+// UpdateWorkspaceGroupUsageLimitWithBody Update Billing Group Usage Limit
+//
+// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/workspace/groups/{group_id}/usage-limit (the `UpdateWorkspaceGroupUsageLimit` operationId).
+func (c *Client) UpdateWorkspaceGroupUsageLimitWithBody(ctx context.Context, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkspaceGroupUsageLimitRequestWithBody(c.Server, groupId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateWorkspaceGroupUsageLimit Update Billing Group Usage Limit
+//
+// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/workspace/groups/{group_id}/usage-limit (the `UpdateWorkspaceGroupUsageLimit` operationId).
+func (c *Client) UpdateWorkspaceGroupUsageLimit(ctx context.Context, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, body UpdateWorkspaceGroupUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateWorkspaceGroupUsageLimitRequest(c.Server, groupId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DeleteInviteWithBody Delete Existing Invitation
 //
 // Invalidates an existing email invitation. The invitation will still show up in the inbox it has been delivered to, but activating it to join the workspace won't work. This endpoint may only be called by workspace members with the WORKSPACE_MEMBERS_INVITE permission.
@@ -123180,9 +123855,26 @@ func (c *Client) UpdateWorkspaceMember(ctx context.Context, params *UpdateWorksp
 	return c.Client.Do(req)
 }
 
+// GetWorkspaceMemberUsageLimit Get Member Usage Limit
+//
+// Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+//
+// Corresponds with GET /v1/workspace/members/{user_id}/usage-limit (the `GetWorkspaceMemberUsageLimit` operationId).
+func (c *Client) GetWorkspaceMemberUsageLimit(ctx context.Context, userId string, params *GetWorkspaceMemberUsageLimitParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetWorkspaceMemberUsageLimitRequest(c.Server, userId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // UpdateWorkspaceMemberUsageLimitWithBody Update Member Usage Limit
 //
-// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 //
 // Takes any type of body and a specified content type.
 //
@@ -123201,7 +123893,7 @@ func (c *Client) UpdateWorkspaceMemberUsageLimitWithBody(ctx context.Context, us
 
 // UpdateWorkspaceMemberUsageLimit Update Member Usage Limit
 //
-// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -162261,6 +162953,68 @@ func NewRemoveMemberRequestWithBody(server string, groupId string, params *Remov
 	return req, nil
 }
 
+// NewUpdateWorkspaceGroupUsageLimitRequest calls the generic UpdateWorkspaceGroupUsageLimit builder with application/json body
+func NewUpdateWorkspaceGroupUsageLimitRequest(server string, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, body UpdateWorkspaceGroupUsageLimitJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateWorkspaceGroupUsageLimitRequestWithBody(server, groupId, params, "application/json", bodyReader)
+}
+
+// NewUpdateWorkspaceGroupUsageLimitRequestWithBody constructs an http.Request for the UpdateWorkspaceGroupUsageLimit method, with any body, and a specified content type
+func NewUpdateWorkspaceGroupUsageLimitRequestWithBody(server string, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "group_id", groupId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/workspace/groups/%s/usage-limit", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewDeleteInviteRequest calls the generic DeleteInvite builder with application/json body
 func NewDeleteInviteRequest(server string, params *DeleteInviteParams, body DeleteInviteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -162504,6 +163258,55 @@ func NewUpdateWorkspaceMemberRequestWithBody(server string, params *UpdateWorksp
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetWorkspaceMemberUsageLimitRequest constructs an http.Request for the GetWorkspaceMemberUsageLimit method
+func NewGetWorkspaceMemberUsageLimitRequest(server string, userId string, params *GetWorkspaceMemberUsageLimitParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "user_id", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/workspace/members/%s/usage-limit", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -170641,6 +171444,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/workspace/groups/{group_id}/members/remove (the `RemoveMember` operationId).
 	RemoveMemberWithResponse(ctx context.Context, groupId string, params *RemoveMemberParams, body RemoveMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*RemoveMemberResponse, error)
 
+	// UpdateWorkspaceGroupUsageLimitWithBodyWithResponse Update Billing Group Usage Limit
+	//
+	// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/workspace/groups/{group_id}/usage-limit (the `UpdateWorkspaceGroupUsageLimit` operationId).
+	UpdateWorkspaceGroupUsageLimitWithBodyWithResponse(ctx context.Context, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceGroupUsageLimitResponse, error)
+
+	// UpdateWorkspaceGroupUsageLimitWithResponse Update Billing Group Usage Limit
+	//
+	// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/workspace/groups/{group_id}/usage-limit (the `UpdateWorkspaceGroupUsageLimit` operationId).
+	UpdateWorkspaceGroupUsageLimitWithResponse(ctx context.Context, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, body UpdateWorkspaceGroupUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceGroupUsageLimitResponse, error)
+
 	// DeleteInviteWithBodyWithResponse Delete Existing Invitation
 	//
 	// Invalidates an existing email invitation. The invitation will still show up in the inbox it has been delivered to, but activating it to join the workspace won't work. This endpoint may only be called by workspace members with the WORKSPACE_MEMBERS_INVITE permission.
@@ -170722,9 +171543,18 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/workspace/members (the `UpdateWorkspaceMember` operationId).
 	UpdateWorkspaceMemberWithResponse(ctx context.Context, params *UpdateWorkspaceMemberParams, body UpdateWorkspaceMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceMemberResponse, error)
 
+	// GetWorkspaceMemberUsageLimitWithResponse Get Member Usage Limit
+	//
+	// Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/workspace/members/{user_id}/usage-limit (the `GetWorkspaceMemberUsageLimit` operationId).
+	GetWorkspaceMemberUsageLimitWithResponse(ctx context.Context, userId string, params *GetWorkspaceMemberUsageLimitParams, reqEditors ...RequestEditorFn) (*GetWorkspaceMemberUsageLimitResponse, error)
+
 	// UpdateWorkspaceMemberUsageLimitWithBodyWithResponse Update Member Usage Limit
 	//
-	// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+	// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -170733,7 +171563,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateWorkspaceMemberUsageLimitWithResponse Update Member Usage Limit
 	//
-	// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+	// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -197248,6 +198078,54 @@ func (r RemoveMemberResponse) ContentType() string {
 	return ""
 }
 
+type UpdateWorkspaceGroupUsageLimitResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *UpdateWorkspaceGroupUsageLimitResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateWorkspaceGroupUsageLimitResponse) GetJSON200() *UpdateWorkspaceGroupUsageLimitResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateWorkspaceGroupUsageLimitResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateWorkspaceGroupUsageLimitResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateWorkspaceGroupUsageLimitResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateWorkspaceGroupUsageLimitResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateWorkspaceGroupUsageLimitResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteInviteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -197482,6 +198360,54 @@ func (r UpdateWorkspaceMemberResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateWorkspaceMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetWorkspaceMemberUsageLimitResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetMemberUsageLimitResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetWorkspaceMemberUsageLimitResponse) GetJSON200() *GetMemberUsageLimitResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetWorkspaceMemberUsageLimitResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetWorkspaceMemberUsageLimitResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetWorkspaceMemberUsageLimitResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetWorkspaceMemberUsageLimitResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetWorkspaceMemberUsageLimitResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -209776,6 +210702,36 @@ func (c *ClientWithResponses) RemoveMemberWithResponse(ctx context.Context, grou
 	return ParseRemoveMemberResponse(rsp)
 }
 
+// UpdateWorkspaceGroupUsageLimitWithBodyWithResponse Update Billing Group Usage Limit
+//
+// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/workspace/groups/{group_id}/usage-limit (the `UpdateWorkspaceGroupUsageLimit` operationId).
+func (c *ClientWithResponses) UpdateWorkspaceGroupUsageLimitWithBodyWithResponse(ctx context.Context, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateWorkspaceGroupUsageLimitResponse, error) {
+	rsp, err := c.UpdateWorkspaceGroupUsageLimitWithBody(ctx, groupId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkspaceGroupUsageLimitResponse(rsp)
+}
+
+// UpdateWorkspaceGroupUsageLimitWithResponse Update Billing Group Usage Limit
+//
+// Sets the monthly credit usage limit of a billing group, or removes it with `unlimited`. Requires admin access.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/workspace/groups/{group_id}/usage-limit (the `UpdateWorkspaceGroupUsageLimit` operationId).
+func (c *ClientWithResponses) UpdateWorkspaceGroupUsageLimitWithResponse(ctx context.Context, groupId string, params *UpdateWorkspaceGroupUsageLimitParams, body UpdateWorkspaceGroupUsageLimitJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateWorkspaceGroupUsageLimitResponse, error) {
+	rsp, err := c.UpdateWorkspaceGroupUsageLimit(ctx, groupId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateWorkspaceGroupUsageLimitResponse(rsp)
+}
+
 // DeleteInviteWithBodyWithResponse Delete Existing Invitation
 //
 // Invalidates an existing email invitation. The invitation will still show up in the inbox it has been delivered to, but activating it to join the workspace won't work. This endpoint may only be called by workspace members with the WORKSPACE_MEMBERS_INVITE permission.
@@ -209911,9 +210867,24 @@ func (c *ClientWithResponses) UpdateWorkspaceMemberWithResponse(ctx context.Cont
 	return ParseUpdateWorkspaceMemberResponse(rsp)
 }
 
+// GetWorkspaceMemberUsageLimitWithResponse Get Member Usage Limit
+//
+// Returns the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/workspace/members/{user_id}/usage-limit (the `GetWorkspaceMemberUsageLimit` operationId).
+func (c *ClientWithResponses) GetWorkspaceMemberUsageLimitWithResponse(ctx context.Context, userId string, params *GetWorkspaceMemberUsageLimitParams, reqEditors ...RequestEditorFn) (*GetWorkspaceMemberUsageLimitResponse, error) {
+	rsp, err := c.GetWorkspaceMemberUsageLimit(ctx, userId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetWorkspaceMemberUsageLimitResponse(rsp)
+}
+
 // UpdateWorkspaceMemberUsageLimitWithBodyWithResponse Update Member Usage Limit
 //
-// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -209928,7 +210899,7 @@ func (c *ClientWithResponses) UpdateWorkspaceMemberUsageLimitWithBodyWithRespons
 
 // UpdateWorkspaceMemberUsageLimitWithResponse Update Member Usage Limit
 //
-// Sets or clears the monthly credit usage limit of a workspace member or service account. This endpoint may only be called by workspace administrators.
+// Sets or clears the monthly credit usage limit of a workspace member or service account. Limited to workspace administrators and to service accounts with the `usage_limits_manage` workspace permission.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -228453,6 +229424,39 @@ func ParseRemoveMemberResponse(rsp *http.Response) (*RemoveMemberResponse, error
 	return response, nil
 }
 
+// ParseUpdateWorkspaceGroupUsageLimitResponse parses an HTTP response from a UpdateWorkspaceGroupUsageLimitWithResponse call
+func ParseUpdateWorkspaceGroupUsageLimitResponse(rsp *http.Response) (*UpdateWorkspaceGroupUsageLimitResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateWorkspaceGroupUsageLimitResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest UpdateWorkspaceGroupUsageLimitResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDeleteInviteResponse parses an HTTP response from a DeleteInviteWithResponse call
 func ParseDeleteInviteResponse(rsp *http.Response) (*DeleteInviteResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -228601,6 +229605,39 @@ func ParseUpdateWorkspaceMemberResponse(rsp *http.Response) (*UpdateWorkspaceMem
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest UpdateWorkspaceMemberResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetWorkspaceMemberUsageLimitResponse parses an HTTP response from a GetWorkspaceMemberUsageLimitWithResponse call
+func ParseGetWorkspaceMemberUsageLimitResponse(rsp *http.Response) (*GetWorkspaceMemberUsageLimitResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetWorkspaceMemberUsageLimitResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetMemberUsageLimitResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.23.2, 2026-12-02
+
+- Adds `GetWorkspaceMemberUsageLimit` and `UpdateWorkspaceGroupUsageLimit` on `Client`, with `UpdateWorkspaceGroupUsageLimitWithBody`. Adds `GetWorkspaceMemberUsageLimitWithResponse`, `UpdateWorkspaceGroupUsageLimitWithResponse` and `UpdateWorkspaceGroupUsageLimitWithBodyWithResponse` on `ClientWithResponses`.
+- Adds the params, request, response and parse types for the new operations, including `GetWorkspaceMemberUsageLimitParams`, `UpdateWorkspaceGroupUsageLimitParams`, `UpdateWorkspaceGroupUsageLimitJSONRequestBody`, `GetMemberUsageLimitResponseModel`, `UpdateWorkspaceGroupUsageLimitRequestModel` and `UpdateWorkspaceGroupUsageLimitResponseModel`.
+- Adds the `WorkspaceGroupPermissionUsageLimitsManage` enum value.
+- Adds `GPTImage26FlareRequest` and `GPTImage26SunburstRequest`, with their aspect ratio, background, model ID, quality and resolution enums, and the `As`, `From` and `Merge` methods for both on `ImageGenerationRequest`.
+- Adds `ConversationInitiationSourceDotnetSdk`, `ConversationInitiationSourceGoSdk`, `ConversationInitiationSourceJavaSdk`, `ConversationInitiationSourcePhpSdk`, `ConversationInitiationSourceRubySdk` and `ConversationInitiationSourceRustSdk`, accepted by `Valid`.
+- Adds `IncludeRationale` to `CustomGuardrailConfig` and `CanDelete` to `ProvisionResellerWorkspaceResponse` and `ResellerWorkspaceSummary`.
+- Adds the new methods to the `ClientInterface` and `ClientWithResponsesInterface` interfaces. Custom implementations of these interfaces, such as mocks, must add them.
+- Updates doc comments for the workspace member usage limit operation and the template array output fields.
+
 ## v0.23.1, 2026-12-01
 
 - Adds `BaseBranchId` to `AgentBranchSummary`.
