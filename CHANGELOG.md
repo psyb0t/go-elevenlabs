@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.24.0, 2026-12-03
+
+- Breaking: `DubbingTargetTranscriptRegenerate` now takes a JSON body. `Client.DubbingTargetTranscriptRegenerate`, `ClientWithResponses.DubbingTargetTranscriptRegenerateWithResponse` and `NewDubbingTargetTranscriptRegenerateRequest` gain a `DubbingTargetTranscriptRegenerateJSONRequestBody` argument, and the matching `ClientInterface` and `ClientWithResponsesInterface` methods change the same way. Callers must pass the body.
+- Adds `DubbingTargetTranscriptRegenerateWithBody` on `Client`, `DubbingTargetTranscriptRegenerateWithBodyWithResponse` on `ClientWithResponses` and `NewDubbingTargetTranscriptRegenerateRequestWithBody`. Adds the `BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost` body type. Custom implementations of the client interfaces, such as mocks, must update.
+- Adds `AgentResponseMetadataStreamedEvent`, `AgentToolResponseFullPayloadStreamedEvent`, `ContextUsageClientEvent` and `MCPToolCallClientEvent`, with their data, type and state enums, and the `As`, `From` and `Merge` methods for each on `StreamEnvelope_Event`.
+- Adds the `update_state` system tool: `UpdateStateToolConfigInput`, `UpdateStateToolConfigOutput`, the success and error result models, and an `UpdateState` field on `BuiltInToolsInput`, `BuiltInToolsOutput`, `BuiltInToolsWorkflowOverrideInput` and `BuiltInToolsWorkflowOverrideOutput`. Adds `As`, `From` and `Merge` methods on `SystemToolConfigInput_Params` and `SystemToolConfigOutput_Params`.
+- Adds `Async` to `BodyHandleAnOutboundCallViaSIPTrunkV1ConvaiSipTrunkOutboundCallPost` and `ConversationId` to `ListWorkspaceConversationTicketsRouteParams`.
+
 ## v0.23.2, 2026-12-02
 
 - Adds `GetWorkspaceMemberUsageLimit` and `UpdateWorkspaceGroupUsageLimit` on `Client`, with `UpdateWorkspaceGroupUsageLimitWithBody`. Adds `GetWorkspaceMemberUsageLimitWithResponse`, `UpdateWorkspaceGroupUsageLimitWithResponse` and `UpdateWorkspaceGroupUsageLimitWithBodyWithResponse` on `ClientWithResponses`.

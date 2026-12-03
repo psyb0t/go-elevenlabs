@@ -1045,6 +1045,21 @@ func (e AgentResponseClientEventType) Valid() bool {
 	}
 }
 
+// Defines values for AgentResponseMetadataStreamedEventType.
+const (
+	AgentResponseMetadataStreamedEventTypeAgentResponseMetadata AgentResponseMetadataStreamedEventType = "agent_response_metadata"
+)
+
+// Valid indicates whether the value is a known member of the AgentResponseMetadataStreamedEventType enum.
+func (e AgentResponseMetadataStreamedEventType) Valid() bool {
+	switch e {
+	case AgentResponseMetadataStreamedEventTypeAgentResponseMetadata:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AgentResponseType.
 const (
 	AgentResponseTypeText  AgentResponseType = "text"
@@ -1144,6 +1159,21 @@ const (
 func (e AgentToolRequestStreamedEventType) Valid() bool {
 	switch e {
 	case AgentToolRequestStreamedEventTypeAgentToolRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentToolResponseFullPayloadStreamedEventType.
+const (
+	AgentToolResponseFullPayloadStreamedEventTypeAgentToolResponseFullPayload AgentToolResponseFullPayloadStreamedEventType = "agent_tool_response_full_payload"
+)
+
+// Valid indicates whether the value is a known member of the AgentToolResponseFullPayloadStreamedEventType enum.
+func (e AgentToolResponseFullPayloadStreamedEventType) Valid() bool {
+	switch e {
+	case AgentToolResponseFullPayloadStreamedEventTypeAgentToolResponseFullPayload:
 		return true
 	default:
 		return false
@@ -5749,6 +5779,21 @@ func (e ContentThresholdGuardrailThreshold1) Valid() bool {
 	case ContentThresholdGuardrailThreshold1Low:
 		return true
 	case ContentThresholdGuardrailThreshold1Medium:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ContextUsageClientEventType.
+const (
+	ContextUsageClientEventTypeContextUsage ContextUsageClientEventType = "context_usage"
+)
+
+// Valid indicates whether the value is a known member of the ContextUsageClientEventType enum.
+func (e ContextUsageClientEventType) Valid() bool {
+	switch e {
+	case ContextUsageClientEventTypeContextUsage:
 		return true
 	default:
 		return false
@@ -12547,6 +12592,81 @@ func (e MCPToolApprovalState) Valid() bool {
 	case MCPToolApprovalStateNotApproved:
 		return true
 	case MCPToolApprovalStateUpToDate:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MCPToolCallClientEventType.
+const (
+	MCPToolCallClientEventTypeMcpToolCall MCPToolCallClientEventType = "mcp_tool_call"
+)
+
+// Valid indicates whether the value is a known member of the MCPToolCallClientEventType enum.
+func (e MCPToolCallClientEventType) Valid() bool {
+	switch e {
+	case MCPToolCallClientEventTypeMcpToolCall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MCPToolCallClientEventAwaitingApprovalDataState.
+const (
+	MCPToolCallClientEventAwaitingApprovalDataStateAwaitingApproval MCPToolCallClientEventAwaitingApprovalDataState = "awaiting_approval"
+)
+
+// Valid indicates whether the value is a known member of the MCPToolCallClientEventAwaitingApprovalDataState enum.
+func (e MCPToolCallClientEventAwaitingApprovalDataState) Valid() bool {
+	switch e {
+	case MCPToolCallClientEventAwaitingApprovalDataStateAwaitingApproval:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MCPToolCallClientEventFailureDataState.
+const (
+	MCPToolCallClientEventFailureDataStateFailure MCPToolCallClientEventFailureDataState = "failure"
+)
+
+// Valid indicates whether the value is a known member of the MCPToolCallClientEventFailureDataState enum.
+func (e MCPToolCallClientEventFailureDataState) Valid() bool {
+	switch e {
+	case MCPToolCallClientEventFailureDataStateFailure:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MCPToolCallClientEventLoadingDataState.
+const (
+	MCPToolCallClientEventLoadingDataStateLoading MCPToolCallClientEventLoadingDataState = "loading"
+)
+
+// Valid indicates whether the value is a known member of the MCPToolCallClientEventLoadingDataState enum.
+func (e MCPToolCallClientEventLoadingDataState) Valid() bool {
+	switch e {
+	case MCPToolCallClientEventLoadingDataStateLoading:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MCPToolCallClientEventSuccessDataState.
+const (
+	MCPToolCallClientEventSuccessDataStateSuccess MCPToolCallClientEventSuccessDataState = "success"
+)
+
+// Valid indicates whether the value is a known member of the MCPToolCallClientEventSuccessDataState enum.
+func (e MCPToolCallClientEventSuccessDataState) Valid() bool {
+	switch e {
+	case MCPToolCallClientEventSuccessDataStateSuccess:
 		return true
 	default:
 		return false
@@ -20980,6 +21100,156 @@ func (e UpdateStaffParamsSmbToolType) Valid() bool {
 	}
 }
 
+// Defines values for UpdateStateToolConfigInputSystemToolType.
+const (
+	UpdateStateToolConfigInputSystemToolTypeUpdateState UpdateStateToolConfigInputSystemToolType = "update_state"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolConfigInputSystemToolType enum.
+func (e UpdateStateToolConfigInputSystemToolType) Valid() bool {
+	switch e {
+	case UpdateStateToolConfigInputSystemToolTypeUpdateState:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateStateToolConfigOutputSystemToolType.
+const (
+	UpdateStateToolConfigOutputSystemToolTypeUpdateState UpdateStateToolConfigOutputSystemToolType = "update_state"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolConfigOutputSystemToolType enum.
+func (e UpdateStateToolConfigOutputSystemToolType) Valid() bool {
+	switch e {
+	case UpdateStateToolConfigOutputSystemToolTypeUpdateState:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateStateToolErrorModelInputResultType.
+const (
+	UpdateStateToolErrorModelInputResultTypeUpdateStateError UpdateStateToolErrorModelInputResultType = "update_state_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolErrorModelInputResultType enum.
+func (e UpdateStateToolErrorModelInputResultType) Valid() bool {
+	switch e {
+	case UpdateStateToolErrorModelInputResultTypeUpdateStateError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateStateToolErrorModelInputStatus.
+const (
+	UpdateStateToolErrorModelInputStatusError UpdateStateToolErrorModelInputStatus = "error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolErrorModelInputStatus enum.
+func (e UpdateStateToolErrorModelInputStatus) Valid() bool {
+	switch e {
+	case UpdateStateToolErrorModelInputStatusError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateStateToolErrorModelOutputResultType.
+const (
+	UpdateStateToolErrorModelOutputResultTypeUpdateStateError UpdateStateToolErrorModelOutputResultType = "update_state_error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolErrorModelOutputResultType enum.
+func (e UpdateStateToolErrorModelOutputResultType) Valid() bool {
+	switch e {
+	case UpdateStateToolErrorModelOutputResultTypeUpdateStateError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateStateToolErrorModelOutputStatus.
+const (
+	UpdateStateToolErrorModelOutputStatusError UpdateStateToolErrorModelOutputStatus = "error"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolErrorModelOutputStatus enum.
+func (e UpdateStateToolErrorModelOutputStatus) Valid() bool {
+	switch e {
+	case UpdateStateToolErrorModelOutputStatusError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateStateToolSuccessModelInputResultType.
+const (
+	UpdateStateToolSuccessModelInputResultTypeUpdateStateSuccess UpdateStateToolSuccessModelInputResultType = "update_state_success"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolSuccessModelInputResultType enum.
+func (e UpdateStateToolSuccessModelInputResultType) Valid() bool {
+	switch e {
+	case UpdateStateToolSuccessModelInputResultTypeUpdateStateSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateStateToolSuccessModelInputStatus.
+const (
+	UpdateStateToolSuccessModelInputStatusSuccess UpdateStateToolSuccessModelInputStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolSuccessModelInputStatus enum.
+func (e UpdateStateToolSuccessModelInputStatus) Valid() bool {
+	switch e {
+	case UpdateStateToolSuccessModelInputStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateStateToolSuccessModelOutputResultType.
+const (
+	UpdateStateToolSuccessModelOutputResultTypeUpdateStateSuccess UpdateStateToolSuccessModelOutputResultType = "update_state_success"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolSuccessModelOutputResultType enum.
+func (e UpdateStateToolSuccessModelOutputResultType) Valid() bool {
+	switch e {
+	case UpdateStateToolSuccessModelOutputResultTypeUpdateStateSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateStateToolSuccessModelOutputStatus.
+const (
+	UpdateStateToolSuccessModelOutputStatusSuccess UpdateStateToolSuccessModelOutputStatus = "success"
+)
+
+// Valid indicates whether the value is a known member of the UpdateStateToolSuccessModelOutputStatus enum.
+func (e UpdateStateToolSuccessModelOutputStatus) Valid() bool {
+	switch e {
+	case UpdateStateToolSuccessModelOutputStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for UpdateToolCallUnitTestRequestType.
 const (
 	UpdateToolCallUnitTestRequestTypeTool UpdateToolCallUnitTestRequestType = "tool"
@@ -26627,6 +26897,21 @@ type AgentResponseClientEventData struct {
 	ResponseType    *AgentResponseType         `json:"response_type,omitempty"`
 }
 
+// AgentResponseMetadataClientEventData defines model for AgentResponseMetadataClientEventData.
+type AgentResponseMetadataClientEventData struct {
+	EventId  int                    `json:"event_id"`
+	Metadata map[string]interface{} `json:"metadata"`
+}
+
+// AgentResponseMetadataStreamedEvent defines model for AgentResponseMetadataStreamedEvent.
+type AgentResponseMetadataStreamedEvent struct {
+	AgentResponseMetadataEvent AgentResponseMetadataClientEventData    `json:"agent_response_metadata_event"`
+	Type                       *AgentResponseMetadataStreamedEventType `json:"type,omitempty"`
+}
+
+// AgentResponseMetadataStreamedEventType defines model for AgentResponseMetadataStreamedEvent.Type.
+type AgentResponseMetadataStreamedEventType string
+
 // AgentResponseType defines model for AgentResponseType.
 type AgentResponseType string
 
@@ -26758,6 +27043,31 @@ type AgentToolResponseClientEventData struct {
 	ToolName   string                   `json:"tool_name"`
 	ToolType   string                   `json:"tool_type"`
 }
+
+// AgentToolResponseFullPayloadClientEventData defines model for AgentToolResponseFullPayloadClientEventData.
+type AgentToolResponseFullPayloadClientEventData struct {
+	EventId        int    `json:"event_id"`
+	FullToolResult string `json:"full_tool_result"`
+	IsBlocked      *bool  `json:"is_blocked,omitempty"`
+	IsCalled       bool   `json:"is_called"`
+	IsError        bool   `json:"is_error"`
+
+	// Status Tool call status derived from execution flags.
+	Status     *AgentToolResponseStatus `json:"status,omitempty"`
+	ToolCallId string                   `json:"tool_call_id"`
+	ToolName   string                   `json:"tool_name"`
+	ToolType   string                   `json:"tool_type"`
+	Truncated  *bool                    `json:"truncated,omitempty"`
+}
+
+// AgentToolResponseFullPayloadStreamedEvent defines model for AgentToolResponseFullPayloadStreamedEvent.
+type AgentToolResponseFullPayloadStreamedEvent struct {
+	AgentToolResponseFullPayload AgentToolResponseFullPayloadClientEventData    `json:"agent_tool_response_full_payload"`
+	Type                         *AgentToolResponseFullPayloadStreamedEventType `json:"type,omitempty"`
+}
+
+// AgentToolResponseFullPayloadStreamedEventType defines model for AgentToolResponseFullPayloadStreamedEvent.Type.
+type AgentToolResponseFullPayloadStreamedEventType string
 
 // AgentToolResponseStatus defines model for AgentToolResponseStatus.
 type AgentToolResponseStatus string
@@ -29764,8 +30074,11 @@ type BodyHandleAnOutboundCallViaExotelV1ConvaiExotelOutboundCallPost struct {
 
 // BodyHandleAnOutboundCallViaSIPTrunkV1ConvaiSipTrunkOutboundCallPost defines model for Body_Handle_an_outbound_call_via_SIP_trunk_v1_convai_sip_trunk_outbound_call_post.
 type BodyHandleAnOutboundCallViaSIPTrunkV1ConvaiSipTrunkOutboundCallPost struct {
-	AgentId                          string                                        `json:"agent_id"`
-	AgentPhoneNumberId               string                                        `json:"agent_phone_number_id"`
+	AgentId            string `json:"agent_id"`
+	AgentPhoneNumberId string `json:"agent_phone_number_id"`
+
+	// Async Return as soon as the call is dispatched, without waiting for it to be answered. The response then carries the `conversation_id` and `sip_call_id`; busy, no-answer and errors are reported on the conversation and through the `call_initiation_failure` webhook.
+	Async                            *bool                                         `json:"async,omitempty"`
 	ConversationInitiationClientData *ConversationInitiationClientDataRequestInput `json:"conversation_initiation_client_data,omitempty"`
 	TelephonyCallConfig              *TelephonyCallConfigInput                     `json:"telephony_call_config,omitempty"`
 	ToNumber                         string                                        `json:"to_number"`
@@ -29965,6 +30278,9 @@ type BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost st
 	// Examples: agtvrsn_0901k4aafjxxfxt93gd841r7tv5t
 	SourceTipId *string `json:"source_tip_id,omitempty"`
 }
+
+// BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost defines model for Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post.
+type BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost = map[string]interface{}
 
 // BodyRegisterATwilioCallAndReturnTwiMLV1ConvaiTwilioRegisterCallPost defines model for Body_Register_a_Twilio_call_and_return_TwiML_v1_convai_twilio_register_call_post.
 type BodyRegisterATwilioCallAndReturnTwiMLV1ConvaiTwilioRegisterCallPost struct {
@@ -31716,6 +32032,9 @@ type BuiltInToolsInput struct {
 	// TransferToNumber The transfer to number tool
 	TransferToNumber *SystemToolConfigInput `json:"transfer_to_number,omitempty"`
 
+	// UpdateState The update state tool
+	UpdateState *SystemToolConfigInput `json:"update_state,omitempty"`
+
 	// VoicemailDetection The voicemail detection tool
 	VoicemailDetection *SystemToolConfigInput `json:"voicemail_detection,omitempty"`
 }
@@ -31743,6 +32062,9 @@ type BuiltInToolsOutput struct {
 	// TransferToNumber The transfer to number tool
 	TransferToNumber *SystemToolConfigOutput `json:"transfer_to_number,omitempty"`
 
+	// UpdateState The update state tool
+	UpdateState *SystemToolConfigOutput `json:"update_state,omitempty"`
+
 	// VoicemailDetection The voicemail detection tool
 	VoicemailDetection *SystemToolConfigOutput `json:"voicemail_detection,omitempty"`
 }
@@ -31767,6 +32089,9 @@ type BuiltInToolsWorkflowOverrideInput struct {
 	// TransferToNumber The transfer to number tool
 	TransferToNumber *SystemToolConfigInput `json:"transfer_to_number,omitempty"`
 
+	// UpdateState The update state tool
+	UpdateState *SystemToolConfigInput `json:"update_state,omitempty"`
+
 	// VoicemailDetection The voicemail detection tool
 	VoicemailDetection *SystemToolConfigInput `json:"voicemail_detection,omitempty"`
 }
@@ -31790,6 +32115,9 @@ type BuiltInToolsWorkflowOverrideOutput struct {
 
 	// TransferToNumber The transfer to number tool
 	TransferToNumber *SystemToolConfigOutput `json:"transfer_to_number,omitempty"`
+
+	// UpdateState The update state tool
+	UpdateState *SystemToolConfigOutput `json:"update_state,omitempty"`
 
 	// VoicemailDetection The voicemail detection tool
 	VoicemailDetection *SystemToolConfigOutput `json:"voicemail_detection,omitempty"`
@@ -33141,6 +33469,28 @@ type ContentThresholdGuardrailThreshold1 string
 // ContentThresholdGuardrail_Threshold defines model for ContentThresholdGuardrail.Threshold.
 type ContentThresholdGuardrail_Threshold struct {
 	union json.RawMessage
+}
+
+// ContextUsageClientEvent defines model for ContextUsageClientEvent.
+type ContextUsageClientEvent struct {
+	ContextUsageEvent ContextUsageClientEventData  `json:"context_usage_event"`
+	Type              *ContextUsageClientEventType `json:"type,omitempty"`
+}
+
+// ContextUsageClientEventType defines model for ContextUsageClientEvent.Type.
+type ContextUsageClientEventType string
+
+// ContextUsageClientEventData defines model for ContextUsageClientEventData.
+type ContextUsageClientEventData struct {
+	// ContextLimitTokens The model's maximum context window size in tokens.
+	ContextLimitTokens int `json:"context_limit_tokens"`
+
+	// ContextTokens Prompt size of the turn's last LLM generation in provider tokens (uncached input plus cache reads and writes).
+	ContextTokens int `json:"context_tokens"`
+	EventId       int `json:"event_id"`
+
+	// Model Identifier of the LLM whose context window is reported.
+	Model string `json:"model"`
 }
 
 // ContextualUpdateInfo defines model for ContextualUpdateInfo.
@@ -41725,6 +42075,80 @@ type MCPToolApprovalStatus struct {
 	// ToolId Canonical MCP tool identifier in the form mcp:<server_id>:<tool_name>
 	ToolId string `json:"tool_id"`
 }
+
+// MCPToolCallClientEvent defines model for MCPToolCallClientEvent.
+type MCPToolCallClientEvent struct {
+	McpToolCall MCPToolCallClientEvent_McpToolCall `json:"mcp_tool_call"`
+	Type        *MCPToolCallClientEventType        `json:"type,omitempty"`
+}
+
+// MCPToolCallClientEvent_McpToolCall defines model for MCPToolCallClientEvent.McpToolCall.
+type MCPToolCallClientEvent_McpToolCall struct {
+	union json.RawMessage
+}
+
+// MCPToolCallClientEventType defines model for MCPToolCallClientEvent.Type.
+type MCPToolCallClientEventType string
+
+// MCPToolCallClientEventAwaitingApprovalData defines model for MCPToolCallClientEventAwaitingApprovalData.
+type MCPToolCallClientEventAwaitingApprovalData struct {
+	// ApprovalTimeoutSecs Timeout in seconds for user approval
+	ApprovalTimeoutSecs *int                                            `json:"approval_timeout_secs,omitempty"`
+	Parameters          map[string]interface{}                          `json:"parameters"`
+	ServiceId           string                                          `json:"service_id"`
+	State               MCPToolCallClientEventAwaitingApprovalDataState `json:"state"`
+	Timestamp           *string                                         `json:"timestamp,omitempty"`
+	ToolCallId          string                                          `json:"tool_call_id"`
+	ToolDescription     *string                                         `json:"tool_description,omitempty"`
+	ToolName            string                                          `json:"tool_name"`
+}
+
+// MCPToolCallClientEventAwaitingApprovalDataState defines model for MCPToolCallClientEventAwaitingApprovalData.State.
+type MCPToolCallClientEventAwaitingApprovalDataState string
+
+// MCPToolCallClientEventFailureData defines model for MCPToolCallClientEventFailureData.
+type MCPToolCallClientEventFailureData struct {
+	ErrorMessage    string                                 `json:"error_message"`
+	Parameters      map[string]interface{}                 `json:"parameters"`
+	ServiceId       string                                 `json:"service_id"`
+	State           MCPToolCallClientEventFailureDataState `json:"state"`
+	Timestamp       *string                                `json:"timestamp,omitempty"`
+	ToolCallId      string                                 `json:"tool_call_id"`
+	ToolDescription *string                                `json:"tool_description,omitempty"`
+	ToolName        string                                 `json:"tool_name"`
+}
+
+// MCPToolCallClientEventFailureDataState defines model for MCPToolCallClientEventFailureData.State.
+type MCPToolCallClientEventFailureDataState string
+
+// MCPToolCallClientEventLoadingData defines model for MCPToolCallClientEventLoadingData.
+type MCPToolCallClientEventLoadingData struct {
+	Parameters      map[string]interface{}                 `json:"parameters"`
+	ServiceId       string                                 `json:"service_id"`
+	State           MCPToolCallClientEventLoadingDataState `json:"state"`
+	Timestamp       *string                                `json:"timestamp,omitempty"`
+	ToolCallId      string                                 `json:"tool_call_id"`
+	ToolDescription *string                                `json:"tool_description,omitempty"`
+	ToolName        string                                 `json:"tool_name"`
+}
+
+// MCPToolCallClientEventLoadingDataState defines model for MCPToolCallClientEventLoadingData.State.
+type MCPToolCallClientEventLoadingDataState string
+
+// MCPToolCallClientEventSuccessData defines model for MCPToolCallClientEventSuccessData.
+type MCPToolCallClientEventSuccessData struct {
+	Parameters      map[string]interface{}                 `json:"parameters"`
+	Result          []map[string]interface{}               `json:"result"`
+	ServiceId       string                                 `json:"service_id"`
+	State           MCPToolCallClientEventSuccessDataState `json:"state"`
+	Timestamp       *string                                `json:"timestamp,omitempty"`
+	ToolCallId      string                                 `json:"tool_call_id"`
+	ToolDescription *string                                `json:"tool_description,omitempty"`
+	ToolName        string                                 `json:"tool_name"`
+}
+
+// MCPToolCallClientEventSuccessDataState defines model for MCPToolCallClientEventSuccessData.State.
+type MCPToolCallClientEventSuccessDataState string
 
 // MCPToolConfigInput An MCP tool configuration that can be used to call MCP servers
 type MCPToolConfigInput struct {
@@ -53590,6 +54014,82 @@ type UpdateStaffParams struct {
 // UpdateStaffParamsSmbToolType defines model for UpdateStaffParams.SmbToolType.
 type UpdateStaffParamsSmbToolType string
 
+// UpdateStateToolConfigInput Allows the agent to update the conversation state (e.g. dynamic variables)
+// using user-defined expressions.
+type UpdateStateToolConfigInput struct {
+	SystemToolType *UpdateStateToolConfigInputSystemToolType `json:"system_tool_type,omitempty"`
+
+	// Updates List of state updates to apply.
+	Updates []StateUpdateInput `json:"updates"`
+}
+
+// UpdateStateToolConfigInputSystemToolType defines model for UpdateStateToolConfigInput.SystemToolType.
+type UpdateStateToolConfigInputSystemToolType string
+
+// UpdateStateToolConfigOutput Allows the agent to update the conversation state (e.g. dynamic variables)
+// using user-defined expressions.
+type UpdateStateToolConfigOutput struct {
+	SystemToolType UpdateStateToolConfigOutputSystemToolType `json:"system_tool_type"`
+
+	// Updates List of state updates to apply.
+	Updates []StateUpdateOutput `json:"updates"`
+}
+
+// UpdateStateToolConfigOutputSystemToolType defines model for UpdateStateToolConfigOutput.SystemToolType.
+type UpdateStateToolConfigOutputSystemToolType string
+
+// UpdateStateToolErrorModelInput defines model for UpdateStateToolErrorModel-Input.
+type UpdateStateToolErrorModelInput struct {
+	Error      string                                    `json:"error"`
+	ResultType *UpdateStateToolErrorModelInputResultType `json:"result_type,omitempty"`
+	Status     *UpdateStateToolErrorModelInputStatus     `json:"status,omitempty"`
+}
+
+// UpdateStateToolErrorModelInputResultType defines model for UpdateStateToolErrorModelInput.ResultType.
+type UpdateStateToolErrorModelInputResultType string
+
+// UpdateStateToolErrorModelInputStatus defines model for UpdateStateToolErrorModelInput.Status.
+type UpdateStateToolErrorModelInputStatus string
+
+// UpdateStateToolErrorModelOutput defines model for UpdateStateToolErrorModel-Output.
+type UpdateStateToolErrorModelOutput struct {
+	Error      string                                    `json:"error"`
+	ResultType UpdateStateToolErrorModelOutputResultType `json:"result_type"`
+	Status     UpdateStateToolErrorModelOutputStatus     `json:"status"`
+}
+
+// UpdateStateToolErrorModelOutputResultType defines model for UpdateStateToolErrorModelOutput.ResultType.
+type UpdateStateToolErrorModelOutputResultType string
+
+// UpdateStateToolErrorModelOutputStatus defines model for UpdateStateToolErrorModelOutput.Status.
+type UpdateStateToolErrorModelOutputStatus string
+
+// UpdateStateToolSuccessModelInput defines model for UpdateStateToolSuccessModel-Input.
+type UpdateStateToolSuccessModelInput struct {
+	ResultType *UpdateStateToolSuccessModelInputResultType `json:"result_type,omitempty"`
+	Status     *UpdateStateToolSuccessModelInputStatus     `json:"status,omitempty"`
+	Updates    *map[string]interface{}                     `json:"updates,omitempty"`
+}
+
+// UpdateStateToolSuccessModelInputResultType defines model for UpdateStateToolSuccessModelInput.ResultType.
+type UpdateStateToolSuccessModelInputResultType string
+
+// UpdateStateToolSuccessModelInputStatus defines model for UpdateStateToolSuccessModelInput.Status.
+type UpdateStateToolSuccessModelInputStatus string
+
+// UpdateStateToolSuccessModelOutput defines model for UpdateStateToolSuccessModel-Output.
+type UpdateStateToolSuccessModelOutput struct {
+	ResultType UpdateStateToolSuccessModelOutputResultType `json:"result_type"`
+	Status     UpdateStateToolSuccessModelOutputStatus     `json:"status"`
+	Updates    map[string]interface{}                      `json:"updates"`
+}
+
+// UpdateStateToolSuccessModelOutputResultType defines model for UpdateStateToolSuccessModelOutput.ResultType.
+type UpdateStateToolSuccessModelOutputResultType string
+
+// UpdateStateToolSuccessModelOutputStatus defines model for UpdateStateToolSuccessModelOutput.Status.
+type UpdateStateToolSuccessModelOutputStatus string
+
 // UpdateTestSuiteInvocationRequestModel defines model for UpdateTestSuiteInvocationRequestModel.
 type UpdateTestSuiteInvocationRequestModel struct {
 	// Name New name for the test invocation. Set to null to restore the generated title.
@@ -60096,6 +60596,9 @@ type ListWorkspaceConversationTicketsRouteParams struct {
 	// AgentId Only issues for this agent.
 	AgentId *string `form:"agent_id,omitempty" json:"agent_id,omitempty"`
 
+	// ConversationId Filter agent issues by conversation id.
+	ConversationId *string `form:"conversation_id,omitempty" json:"conversation_id,omitempty"`
+
 	// Status Filter agent issues by status.
 	Status *AgentConversationTicketStatus `form:"status,omitempty" json:"status,omitempty"`
 
@@ -63560,6 +64063,9 @@ type DubbingProjectCreateMultipartRequestBody = BodyCreateDubbingProjectV1Dubbin
 
 // DubbingLanguageCreateJSONRequestBody defines body for DubbingLanguageCreate for application/json ContentType.
 type DubbingLanguageCreateJSONRequestBody = BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost
+
+// DubbingTargetTranscriptRegenerateJSONRequestBody defines body for DubbingTargetTranscriptRegenerate for application/json ContentType.
+type DubbingTargetTranscriptRegenerateJSONRequestBody = BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
 
 // DubbingTargetTranscriptSegmentUpdateJSONRequestBody defines body for DubbingTargetTranscriptSegmentUpdate for application/json ContentType.
 type DubbingTargetTranscriptSegmentUpdateJSONRequestBody = DubbingTargetSegmentUpdateRequest
@@ -79331,6 +79837,120 @@ func (t *MCPServerResponseModel_DependentAgents_Item) UnmarshalJSON(b []byte) er
 	return err
 }
 
+// AsMCPToolCallClientEventLoadingData returns the union data inside the MCPToolCallClientEvent_McpToolCall as a MCPToolCallClientEventLoadingData
+func (t MCPToolCallClientEvent_McpToolCall) AsMCPToolCallClientEventLoadingData() (MCPToolCallClientEventLoadingData, error) {
+	var body MCPToolCallClientEventLoadingData
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMCPToolCallClientEventLoadingData overwrites any union data inside the MCPToolCallClientEvent_McpToolCall as the provided MCPToolCallClientEventLoadingData
+func (t *MCPToolCallClientEvent_McpToolCall) FromMCPToolCallClientEventLoadingData(v MCPToolCallClientEventLoadingData) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMCPToolCallClientEventLoadingData performs a merge with any union data inside the MCPToolCallClientEvent_McpToolCall, using the provided MCPToolCallClientEventLoadingData
+func (t *MCPToolCallClientEvent_McpToolCall) MergeMCPToolCallClientEventLoadingData(v MCPToolCallClientEventLoadingData) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMCPToolCallClientEventAwaitingApprovalData returns the union data inside the MCPToolCallClientEvent_McpToolCall as a MCPToolCallClientEventAwaitingApprovalData
+func (t MCPToolCallClientEvent_McpToolCall) AsMCPToolCallClientEventAwaitingApprovalData() (MCPToolCallClientEventAwaitingApprovalData, error) {
+	var body MCPToolCallClientEventAwaitingApprovalData
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMCPToolCallClientEventAwaitingApprovalData overwrites any union data inside the MCPToolCallClientEvent_McpToolCall as the provided MCPToolCallClientEventAwaitingApprovalData
+func (t *MCPToolCallClientEvent_McpToolCall) FromMCPToolCallClientEventAwaitingApprovalData(v MCPToolCallClientEventAwaitingApprovalData) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMCPToolCallClientEventAwaitingApprovalData performs a merge with any union data inside the MCPToolCallClientEvent_McpToolCall, using the provided MCPToolCallClientEventAwaitingApprovalData
+func (t *MCPToolCallClientEvent_McpToolCall) MergeMCPToolCallClientEventAwaitingApprovalData(v MCPToolCallClientEventAwaitingApprovalData) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMCPToolCallClientEventSuccessData returns the union data inside the MCPToolCallClientEvent_McpToolCall as a MCPToolCallClientEventSuccessData
+func (t MCPToolCallClientEvent_McpToolCall) AsMCPToolCallClientEventSuccessData() (MCPToolCallClientEventSuccessData, error) {
+	var body MCPToolCallClientEventSuccessData
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMCPToolCallClientEventSuccessData overwrites any union data inside the MCPToolCallClientEvent_McpToolCall as the provided MCPToolCallClientEventSuccessData
+func (t *MCPToolCallClientEvent_McpToolCall) FromMCPToolCallClientEventSuccessData(v MCPToolCallClientEventSuccessData) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMCPToolCallClientEventSuccessData performs a merge with any union data inside the MCPToolCallClientEvent_McpToolCall, using the provided MCPToolCallClientEventSuccessData
+func (t *MCPToolCallClientEvent_McpToolCall) MergeMCPToolCallClientEventSuccessData(v MCPToolCallClientEventSuccessData) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMCPToolCallClientEventFailureData returns the union data inside the MCPToolCallClientEvent_McpToolCall as a MCPToolCallClientEventFailureData
+func (t MCPToolCallClientEvent_McpToolCall) AsMCPToolCallClientEventFailureData() (MCPToolCallClientEventFailureData, error) {
+	var body MCPToolCallClientEventFailureData
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMCPToolCallClientEventFailureData overwrites any union data inside the MCPToolCallClientEvent_McpToolCall as the provided MCPToolCallClientEventFailureData
+func (t *MCPToolCallClientEvent_McpToolCall) FromMCPToolCallClientEventFailureData(v MCPToolCallClientEventFailureData) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMCPToolCallClientEventFailureData performs a merge with any union data inside the MCPToolCallClientEvent_McpToolCall, using the provided MCPToolCallClientEventFailureData
+func (t *MCPToolCallClientEvent_McpToolCall) MergeMCPToolCallClientEventFailureData(v MCPToolCallClientEventFailureData) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t MCPToolCallClientEvent_McpToolCall) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *MCPToolCallClientEvent_McpToolCall) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsConstantSchemaOverride returns the union data inside the MCPToolConfigInput_InputOverrides_AdditionalProperties as a ConstantSchemaOverride
 func (t MCPToolConfigInput_InputOverrides_AdditionalProperties) AsConstantSchemaOverride() (ConstantSchemaOverride, error) {
 	var body ConstantSchemaOverride
@@ -89729,6 +90349,142 @@ func (t *StreamEnvelope_Event) MergeClientToolCallEvent(v ClientToolCallEvent) e
 	return err
 }
 
+// AsContextUsageClientEvent returns the union data inside the StreamEnvelope_Event as a ContextUsageClientEvent
+func (t StreamEnvelope_Event) AsContextUsageClientEvent() (ContextUsageClientEvent, error) {
+	var body ContextUsageClientEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromContextUsageClientEvent overwrites any union data inside the StreamEnvelope_Event as the provided ContextUsageClientEvent
+func (t *StreamEnvelope_Event) FromContextUsageClientEvent(v ContextUsageClientEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"context_usage"}`))
+	t.union = b
+	return err
+}
+
+// MergeContextUsageClientEvent performs a merge with any union data inside the StreamEnvelope_Event, using the provided ContextUsageClientEvent
+func (t *StreamEnvelope_Event) MergeContextUsageClientEvent(v ContextUsageClientEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"context_usage"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMCPToolCallClientEvent returns the union data inside the StreamEnvelope_Event as a MCPToolCallClientEvent
+func (t StreamEnvelope_Event) AsMCPToolCallClientEvent() (MCPToolCallClientEvent, error) {
+	var body MCPToolCallClientEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMCPToolCallClientEvent overwrites any union data inside the StreamEnvelope_Event as the provided MCPToolCallClientEvent
+func (t *StreamEnvelope_Event) FromMCPToolCallClientEvent(v MCPToolCallClientEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"mcp_tool_call"}`))
+	t.union = b
+	return err
+}
+
+// MergeMCPToolCallClientEvent performs a merge with any union data inside the StreamEnvelope_Event, using the provided MCPToolCallClientEvent
+func (t *StreamEnvelope_Event) MergeMCPToolCallClientEvent(v MCPToolCallClientEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"mcp_tool_call"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAgentToolResponseFullPayloadStreamedEvent returns the union data inside the StreamEnvelope_Event as a AgentToolResponseFullPayloadStreamedEvent
+func (t StreamEnvelope_Event) AsAgentToolResponseFullPayloadStreamedEvent() (AgentToolResponseFullPayloadStreamedEvent, error) {
+	var body AgentToolResponseFullPayloadStreamedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentToolResponseFullPayloadStreamedEvent overwrites any union data inside the StreamEnvelope_Event as the provided AgentToolResponseFullPayloadStreamedEvent
+func (t *StreamEnvelope_Event) FromAgentToolResponseFullPayloadStreamedEvent(v AgentToolResponseFullPayloadStreamedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"agent_tool_response_full_payload"}`))
+	t.union = b
+	return err
+}
+
+// MergeAgentToolResponseFullPayloadStreamedEvent performs a merge with any union data inside the StreamEnvelope_Event, using the provided AgentToolResponseFullPayloadStreamedEvent
+func (t *StreamEnvelope_Event) MergeAgentToolResponseFullPayloadStreamedEvent(v AgentToolResponseFullPayloadStreamedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"agent_tool_response_full_payload"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAgentResponseMetadataStreamedEvent returns the union data inside the StreamEnvelope_Event as a AgentResponseMetadataStreamedEvent
+func (t StreamEnvelope_Event) AsAgentResponseMetadataStreamedEvent() (AgentResponseMetadataStreamedEvent, error) {
+	var body AgentResponseMetadataStreamedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentResponseMetadataStreamedEvent overwrites any union data inside the StreamEnvelope_Event as the provided AgentResponseMetadataStreamedEvent
+func (t *StreamEnvelope_Event) FromAgentResponseMetadataStreamedEvent(v AgentResponseMetadataStreamedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"agent_response_metadata"}`))
+	t.union = b
+	return err
+}
+
+// MergeAgentResponseMetadataStreamedEvent performs a merge with any union data inside the StreamEnvelope_Event, using the provided AgentResponseMetadataStreamedEvent
+func (t *StreamEnvelope_Event) MergeAgentResponseMetadataStreamedEvent(v AgentResponseMetadataStreamedEvent) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"agent_response_metadata"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t StreamEnvelope_Event) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -89749,12 +90505,20 @@ func (t StreamEnvelope_Event) ValueByDiscriminator() (interface{}, error) {
 		return t.AsAgentReasoningResponsePartClientEvent()
 	case "agent_response":
 		return t.AsAgentResponseClientEvent()
+	case "agent_response_metadata":
+		return t.AsAgentResponseMetadataStreamedEvent()
 	case "agent_tool_request":
 		return t.AsAgentToolRequestStreamedEvent()
 	case "agent_tool_response":
 		return t.AsAgentToolResponseStreamedEvent()
+	case "agent_tool_response_full_payload":
+		return t.AsAgentToolResponseFullPayloadStreamedEvent()
 	case "client_tool_call":
 		return t.AsClientToolCallEvent()
+	case "context_usage":
+		return t.AsContextUsageClientEvent()
+	case "mcp_tool_call":
+		return t.AsMCPToolCallClientEvent()
 	case "stream_ended":
 		return t.AsStreamEndedEvent()
 	default:
@@ -90274,6 +91038,40 @@ func (t *SystemToolConfigInput_Params) MergeVoicemailDetectionToolConfig(v Voice
 	return err
 }
 
+// AsUpdateStateToolConfigInput returns the union data inside the SystemToolConfigInput_Params as a UpdateStateToolConfigInput
+func (t SystemToolConfigInput_Params) AsUpdateStateToolConfigInput() (UpdateStateToolConfigInput, error) {
+	var body UpdateStateToolConfigInput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateStateToolConfigInput overwrites any union data inside the SystemToolConfigInput_Params as the provided UpdateStateToolConfigInput
+func (t *SystemToolConfigInput_Params) FromUpdateStateToolConfigInput(v UpdateStateToolConfigInput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"system_tool_type":"update_state"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateStateToolConfigInput performs a merge with any union data inside the SystemToolConfigInput_Params, using the provided UpdateStateToolConfigInput
+func (t *SystemToolConfigInput_Params) MergeUpdateStateToolConfigInput(v UpdateStateToolConfigInput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"system_tool_type":"update_state"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsKnowledgeBaseRagToolConfig returns the union data inside the SystemToolConfigInput_Params as a KnowledgeBaseRagToolConfig
 func (t SystemToolConfigInput_Params) AsKnowledgeBaseRagToolConfig() (KnowledgeBaseRagToolConfig, error) {
 	var body KnowledgeBaseRagToolConfig
@@ -90444,6 +91242,8 @@ func (t SystemToolConfigInput_Params) ValueByDiscriminator() (interface{}, error
 		return t.AsTransferToAgentToolConfigInput()
 	case "transfer_to_number":
 		return t.AsTransferToNumberToolConfigInput()
+	case "update_state":
+		return t.AsUpdateStateToolConfigInput()
 	case "voicemail_detection":
 		return t.AsVoicemailDetectionToolConfig()
 	default:
@@ -90699,6 +91499,40 @@ func (t *SystemToolConfigOutput_Params) MergeVoicemailDetectionToolConfig(v Voic
 	return err
 }
 
+// AsUpdateStateToolConfigOutput returns the union data inside the SystemToolConfigOutput_Params as a UpdateStateToolConfigOutput
+func (t SystemToolConfigOutput_Params) AsUpdateStateToolConfigOutput() (UpdateStateToolConfigOutput, error) {
+	var body UpdateStateToolConfigOutput
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateStateToolConfigOutput overwrites any union data inside the SystemToolConfigOutput_Params as the provided UpdateStateToolConfigOutput
+func (t *SystemToolConfigOutput_Params) FromUpdateStateToolConfigOutput(v UpdateStateToolConfigOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"system_tool_type":"update_state"}`))
+	t.union = b
+	return err
+}
+
+// MergeUpdateStateToolConfigOutput performs a merge with any union data inside the SystemToolConfigOutput_Params, using the provided UpdateStateToolConfigOutput
+func (t *SystemToolConfigOutput_Params) MergeUpdateStateToolConfigOutput(v UpdateStateToolConfigOutput) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"system_tool_type":"update_state"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsKnowledgeBaseRagToolConfig returns the union data inside the SystemToolConfigOutput_Params as a KnowledgeBaseRagToolConfig
 func (t SystemToolConfigOutput_Params) AsKnowledgeBaseRagToolConfig() (KnowledgeBaseRagToolConfig, error) {
 	var body KnowledgeBaseRagToolConfig
@@ -90869,6 +91703,8 @@ func (t SystemToolConfigOutput_Params) ValueByDiscriminator() (interface{}, erro
 		return t.AsTransferToAgentToolConfigOutput()
 	case "transfer_to_number":
 		return t.AsTransferToNumberToolConfigOutput()
+	case "update_state":
+		return t.AsUpdateStateToolConfigOutput()
 	case "voicemail_detection":
 		return t.AsVoicemailDetectionToolConfig()
 	default:
@@ -105898,12 +106734,23 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/dubbing/project/{project_id}/language/{language_id}/transcript (the `DubbingTargetTranscriptGet` operationId).
 	DubbingTargetTranscriptGet(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DubbingTargetTranscriptRegenerateWithBody Regenerate Dubbing Target
+	//
+	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate (the `DubbingTargetTranscriptRegenerate` operationId).
+	DubbingTargetTranscriptRegenerateWithBody(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DubbingTargetTranscriptRegenerate Regenerate Dubbing Target
 	//
 	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
 	//
+	// Takes a body of the `application/json` content type.
+	//
 	// Corresponds with POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate (the `DubbingTargetTranscriptRegenerate` operationId).
-	DubbingTargetTranscriptRegenerate(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DubbingTargetTranscriptRegenerate(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, body DubbingTargetTranscriptRegenerateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DubbingTargetTranscriptSegmentUpdateWithBody Update Dubbing Target Transcript Segment
 	//
@@ -108713,7 +109560,7 @@ type ClientInterface interface {
 
 	// UsageCharacters Get Characters Usage Metrics (Deprecated)
 	//
-	// (Deprecated) This endpoint is deprecated. Use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
+	// (Deprecated) This endpoint is deprecated. For self-serve workspaces, use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. For enterprise workspaces, use v1/workspace/analytics/usage. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
 	//
 	// Corresponds with GET /v1/usage/character-stats (the `UsageCharacters` operationId).
 	//
@@ -116337,13 +117184,34 @@ func (c *Client) DubbingTargetTranscriptGet(ctx context.Context, projectId strin
 	return c.Client.Do(req)
 }
 
+// DubbingTargetTranscriptRegenerateWithBody Regenerate Dubbing Target
+//
+// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate (the `DubbingTargetTranscriptRegenerate` operationId).
+func (c *Client) DubbingTargetTranscriptRegenerateWithBody(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDubbingTargetTranscriptRegenerateRequestWithBody(c.Server, projectId, languageId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DubbingTargetTranscriptRegenerate Regenerate Dubbing Target
 //
 // Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
 //
+// Takes a body of the `application/json` content type.
+//
 // Corresponds with POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate (the `DubbingTargetTranscriptRegenerate` operationId).
-func (c *Client) DubbingTargetTranscriptRegenerate(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDubbingTargetTranscriptRegenerateRequest(c.Server, projectId, languageId, params)
+func (c *Client) DubbingTargetTranscriptRegenerate(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, body DubbingTargetTranscriptRegenerateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDubbingTargetTranscriptRegenerateRequest(c.Server, projectId, languageId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -122432,7 +123300,7 @@ func (c *Client) TextToVoiceRemix(ctx context.Context, voiceId string, params *T
 
 // UsageCharacters Get Characters Usage Metrics (Deprecated)
 //
-// (Deprecated) This endpoint is deprecated. Use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
+// (Deprecated) This endpoint is deprecated. For self-serve workspaces, use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. For enterprise workspaces, use v1/workspace/analytics/usage. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
 //
 // Corresponds with GET /v1/usage/character-stats (the `UsageCharacters` operationId).
 // Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -142139,6 +143007,18 @@ func NewListWorkspaceConversationTicketsRouteRequest(server string, params *List
 
 		}
 
+		if params.ConversationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "conversation_id", *params.ConversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
@@ -144345,8 +145225,19 @@ func NewDubbingTargetTranscriptGetRequest(server string, projectId string, langu
 	return req, nil
 }
 
-// NewDubbingTargetTranscriptRegenerateRequest constructs an http.Request for the DubbingTargetTranscriptRegenerate method
-func NewDubbingTargetTranscriptRegenerateRequest(server string, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams) (*http.Request, error) {
+// NewDubbingTargetTranscriptRegenerateRequest calls the generic DubbingTargetTranscriptRegenerate builder with application/json body
+func NewDubbingTargetTranscriptRegenerateRequest(server string, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, body DubbingTargetTranscriptRegenerateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDubbingTargetTranscriptRegenerateRequestWithBody(server, projectId, languageId, params, "application/json", bodyReader)
+}
+
+// NewDubbingTargetTranscriptRegenerateRequestWithBody constructs an http.Request for the DubbingTargetTranscriptRegenerate method, with any body, and a specified content type
+func NewDubbingTargetTranscriptRegenerateRequestWithBody(server string, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -144378,10 +145269,12 @@ func NewDubbingTargetTranscriptRegenerateRequest(server string, projectId string
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -167796,14 +168689,23 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/dubbing/project/{project_id}/language/{language_id}/transcript (the `DubbingTargetTranscriptGet` operationId).
 	DubbingTargetTranscriptGetWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptGetParams, reqEditors ...RequestEditorFn) (*DubbingTargetTranscriptGetResponse, error)
 
+	// DubbingTargetTranscriptRegenerateWithBodyWithResponse Regenerate Dubbing Target
+	//
+	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate (the `DubbingTargetTranscriptRegenerate` operationId).
+	DubbingTargetTranscriptRegenerateWithBodyWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error)
+
 	// DubbingTargetTranscriptRegenerateWithResponse Regenerate Dubbing Target
 	//
 	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
 	//
-	// Returns a wrapper object for the known response body format(s).
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate (the `DubbingTargetTranscriptRegenerate` operationId).
-	DubbingTargetTranscriptRegenerateWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, reqEditors ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error)
+	DubbingTargetTranscriptRegenerateWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, body DubbingTargetTranscriptRegenerateJSONRequestBody, reqEditors ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error)
 
 	// DubbingTargetTranscriptSegmentUpdateWithBodyWithResponse Update Dubbing Target Transcript Segment
 	//
@@ -170841,7 +171743,7 @@ type ClientWithResponsesInterface interface {
 
 	// UsageCharactersWithResponse Get Characters Usage Metrics (Deprecated)
 	//
-	// (Deprecated) This endpoint is deprecated. Use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
+	// (Deprecated) This endpoint is deprecated. For self-serve workspaces, use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. For enterprise workspaces, use v1/workspace/analytics/usage. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -204677,15 +205579,30 @@ func (c *ClientWithResponses) DubbingTargetTranscriptGetWithResponse(ctx context
 	return ParseDubbingTargetTranscriptGetResponse(rsp)
 }
 
+// DubbingTargetTranscriptRegenerateWithBodyWithResponse Regenerate Dubbing Target
+//
+// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate (the `DubbingTargetTranscriptRegenerate` operationId).
+func (c *ClientWithResponses) DubbingTargetTranscriptRegenerateWithBodyWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error) {
+	rsp, err := c.DubbingTargetTranscriptRegenerateWithBody(ctx, projectId, languageId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDubbingTargetTranscriptRegenerateResponse(rsp)
+}
+
 // DubbingTargetTranscriptRegenerateWithResponse Regenerate Dubbing Target
 //
 // Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
 //
-// Returns a wrapper object for the known response body format(s).
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/dubbing/project/{project_id}/language/{language_id}/transcript/regenerate (the `DubbingTargetTranscriptRegenerate` operationId).
-func (c *ClientWithResponses) DubbingTargetTranscriptRegenerateWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, reqEditors ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error) {
-	rsp, err := c.DubbingTargetTranscriptRegenerate(ctx, projectId, languageId, params, reqEditors...)
+func (c *ClientWithResponses) DubbingTargetTranscriptRegenerateWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingTargetTranscriptRegenerateParams, body DubbingTargetTranscriptRegenerateJSONRequestBody, reqEditors ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error) {
+	rsp, err := c.DubbingTargetTranscriptRegenerate(ctx, projectId, languageId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -209697,7 +210614,7 @@ func (c *ClientWithResponses) TextToVoiceRemixWithResponse(ctx context.Context, 
 
 // UsageCharactersWithResponse Get Characters Usage Metrics (Deprecated)
 //
-// (Deprecated) This endpoint is deprecated. Use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
+// (Deprecated) This endpoint is deprecated. For self-serve workspaces, use /v1/workspace/analytics/query/usage-by-product-over-time instead, which exposes the bucket size as `interval_seconds` (an integer in seconds) rather than `aggregation_interval`. For enterprise workspaces, use v1/workspace/analytics/usage. Returns the usage metrics for the current user or the entire workspace they are part of. The response provides a time axis based on the specified aggregation interval (default: day), with usage values for each interval along that axis. Usage is broken down by the selected breakdown type. For example, breakdown type "voice" will return the usage of each voice for each interval along the time axis.
 //
 // Returns a wrapper object for the known response body format(s).
 //
