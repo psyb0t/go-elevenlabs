@@ -3928,6 +3928,57 @@ func (e BucketingStatus) Valid() bool {
 	}
 }
 
+// Defines values for BulkOperationStatus.
+const (
+	BulkOperationStatusCompleted           BulkOperationStatus = "completed"
+	BulkOperationStatusCompletedWithErrors BulkOperationStatus = "completed_with_errors"
+	BulkOperationStatusFailed              BulkOperationStatus = "failed"
+	BulkOperationStatusPending             BulkOperationStatus = "pending"
+	BulkOperationStatusRunning             BulkOperationStatus = "running"
+)
+
+// Valid indicates whether the value is a known member of the BulkOperationStatus enum.
+func (e BulkOperationStatus) Valid() bool {
+	switch e {
+	case BulkOperationStatusCompleted:
+		return true
+	case BulkOperationStatusCompletedWithErrors:
+		return true
+	case BulkOperationStatusFailed:
+		return true
+	case BulkOperationStatusPending:
+		return true
+	case BulkOperationStatusRunning:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BulkRowStatus.
+const (
+	BulkRowStatusFailed    BulkRowStatus = "failed"
+	BulkRowStatusPending   BulkRowStatus = "pending"
+	BulkRowStatusRunning   BulkRowStatus = "running"
+	BulkRowStatusSucceeded BulkRowStatus = "succeeded"
+)
+
+// Valid indicates whether the value is a known member of the BulkRowStatus enum.
+func (e BulkRowStatus) Valid() bool {
+	switch e {
+	case BulkRowStatusFailed:
+		return true
+	case BulkRowStatusPending:
+		return true
+	case BulkRowStatusRunning:
+		return true
+	case BulkRowStatusSucceeded:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BytedanceSeedance25RequestAspectRatio.
 const (
 	BytedanceSeedance25RequestAspectRatioAuto BytedanceSeedance25RequestAspectRatio = "auto"
@@ -10342,6 +10393,21 @@ const (
 func (e GetClientOrdersParamsSmbToolType) Valid() bool {
 	switch e {
 	case GetClientOrdersParamsSmbToolTypeGetClientOrders:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for GetConversationDetailsParamsSmbToolType.
+const (
+	GetConversationDetailsParamsSmbToolTypeGetConversationDetails GetConversationDetailsParamsSmbToolType = "get_conversation_details"
+)
+
+// Valid indicates whether the value is a known member of the GetConversationDetailsParamsSmbToolType enum.
+func (e GetConversationDetailsParamsSmbToolType) Valid() bool {
+	switch e {
+	case GetConversationDetailsParamsSmbToolTypeGetConversationDetails:
 		return true
 	default:
 		return false
@@ -31550,6 +31616,18 @@ type BodySmbCancelTeamInvite struct {
 	Email string `json:"email"`
 }
 
+// BodySmbResellerResendWorkspaceInvite defines model for Body_smb_reseller_resend_workspace_invite.
+type BodySmbResellerResendWorkspaceInvite struct {
+	// Email Email address the invite was sent to.
+	Email string `json:"email"`
+}
+
+// BodySmbResellerRevokeWorkspaceInvite defines model for Body_smb_reseller_revoke_workspace_invite.
+type BodySmbResellerRevokeWorkspaceInvite struct {
+	// Email Email address the invite was sent to.
+	Email string `json:"email"`
+}
+
 // BodySmbUpdateTeamMemberRole defines model for Body_smb_update_team_member_role.
 type BodySmbUpdateTeamMemberRole struct {
 	// Role The member's new role.
@@ -32122,6 +32200,71 @@ type BuiltInToolsWorkflowOverrideOutput struct {
 	// VoicemailDetection The voicemail detection tool
 	VoicemailDetection *SystemToolConfigOutput `json:"voicemail_detection,omitempty"`
 }
+
+// BulkOperationCounts defines model for BulkOperationCounts.
+type BulkOperationCounts struct {
+	Failed    int `json:"failed"`
+	Pending   int `json:"pending"`
+	Succeeded int `json:"succeeded"`
+	Total     int `json:"total"`
+}
+
+// BulkOperationError defines model for BulkOperationError.
+type BulkOperationError struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}
+
+// BulkOperationResponse defines model for BulkOperationResponse.
+type BulkOperationResponse struct {
+	BatchId         string              `json:"batch_id"`
+	CompletedAtUnix *int                `json:"completed_at_unix,omitempty"`
+	Counts          BulkOperationCounts `json:"counts"`
+	CreatedAtUnix   int                 `json:"created_at_unix"`
+
+	// Error Why the whole batch failed, if it did.
+	Error         *BulkOperationError        `json:"error,omitempty"`
+	Operation     string                     `json:"operation"`
+	Rows          []BulkOperationRowResponse `json:"rows"`
+	Status        BulkOperationStatus        `json:"status"`
+	UpdatedAtUnix int                        `json:"updated_at_unix"`
+}
+
+// BulkOperationRowResponse defines model for BulkOperationRowResponse.
+type BulkOperationRowResponse struct {
+	Error       *BulkOperationError     `json:"error,omitempty"`
+	Result      *map[string]interface{} `json:"result,omitempty"`
+	Row         int                     `json:"row"`
+	Status      BulkRowStatus           `json:"status"`
+	WorkspaceId *string                 `json:"workspace_id,omitempty"`
+}
+
+// BulkOperationStatus defines model for BulkOperationStatus.
+type BulkOperationStatus string
+
+// BulkOperationSummary defines model for BulkOperationSummary.
+type BulkOperationSummary struct {
+	BatchId         string              `json:"batch_id"`
+	CompletedAtUnix *int                `json:"completed_at_unix,omitempty"`
+	Counts          BulkOperationCounts `json:"counts"`
+	CreatedAtUnix   int                 `json:"created_at_unix"`
+
+	// Error Why the whole batch failed, if it did.
+	Error         *BulkOperationError `json:"error,omitempty"`
+	Operation     string              `json:"operation"`
+	Status        BulkOperationStatus `json:"status"`
+	UpdatedAtUnix int                 `json:"updated_at_unix"`
+}
+
+// BulkOperationsResponse defines model for BulkOperationsResponse.
+type BulkOperationsResponse struct {
+	BulkOperations []BulkOperationSummary `json:"bulk_operations"`
+	HasMore        *bool                  `json:"has_more,omitempty"`
+	NextCursor     *string                `json:"next_cursor,omitempty"`
+}
+
+// BulkRowStatus defines model for BulkRowStatus.
+type BulkRowStatus string
 
 // BytedanceSeedance25Request Request body for the ByteDance Seedance 2.5 video model.
 //
@@ -35048,6 +35191,18 @@ type CreateBearerAuthRequest struct {
 
 // CreateBearerAuthRequestAuthType defines model for CreateBearerAuthRequest.AuthType.
 type CreateBearerAuthRequestAuthType string
+
+// CreateBulkOperationRequest defines model for CreateBulkOperationRequest.
+type CreateBulkOperationRequest struct {
+	// IdempotencyKey Client-generated key for this batch. Submitting the same key and rows again returns the batch already started; the same key with other rows gets 400 `idempotency_key_reused`.
+	IdempotencyKey string `json:"idempotency_key"`
+
+	// Operation Which bulk operation each row runs.
+	Operation string `json:"operation"`
+
+	// Rows Every row is checked before any runs: one invalid row refuses the batch with a 400 listing each row's problem.
+	Rows []map[string]interface{} `json:"rows"`
+}
 
 // CreateClientAppointmentParams defines model for CreateClientAppointmentParams.
 type CreateClientAppointmentParams struct {
@@ -39074,6 +39229,14 @@ type GetConvAISettingsResponseModel struct {
 	UserMemory *WorkspaceUserMemorySettings `json:"user_memory,omitempty"`
 	Webhooks   *ConvAIWebhooks              `json:"webhooks,omitempty"`
 }
+
+// GetConversationDetailsParams defines model for GetConversationDetailsParams.
+type GetConversationDetailsParams struct {
+	SmbToolType *GetConversationDetailsParamsSmbToolType `json:"smb_tool_type,omitempty"`
+}
+
+// GetConversationDetailsParamsSmbToolType defines model for GetConversationDetailsParams.SmbToolType.
+type GetConversationDetailsParamsSmbToolType string
 
 // GetConversationResponseModel defines model for GetConversationResponseModel.
 type GetConversationResponseModel struct {
@@ -47478,6 +47641,16 @@ type ReceptionProvisionResellerWorkspaceRequest struct {
 
 	// Vertical The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.
 	Vertical *ReceptionVertical `json:"vertical,omitempty"`
+}
+
+// ReceptionResellerWorkspaceTeamResponse defines model for ReceptionResellerWorkspaceTeamResponse.
+type ReceptionResellerWorkspaceTeamResponse struct {
+	Invites        []ReceptionTeamInviteResponse `json:"invites"`
+	MaxTeamMembers int                           `json:"max_team_members"`
+	Members        []ReceptionTeamMemberResponse `json:"members"`
+
+	// SeatsUsed Members plus pending invites, as the invite check counts them.
+	SeatsUsed int `json:"seats_used"`
 }
 
 // ReceptionService Represents a bookable service (e.g., haircut, massage, consultation).
@@ -56648,6 +56821,24 @@ type WidgetStyles struct {
 	// InputRadius The radius of the input fields.
 	InputRadius *float32 `json:"input_radius,omitempty"`
 
+	// LauncherBase The launcher background color. Defaults to base.
+	LauncherBase *string `json:"launcher_base,omitempty"`
+
+	// LauncherBaseActive The color of the launcher background when active (clicked). Defaults to base_active.
+	LauncherBaseActive *string `json:"launcher_base_active,omitempty"`
+
+	// LauncherBaseBorder The color of the border against the launcher background. Defaults to base_border.
+	LauncherBaseBorder *string `json:"launcher_base_border,omitempty"`
+
+	// LauncherBaseHover The color of the launcher background when hovered. Defaults to base_hover.
+	LauncherBaseHover *string `json:"launcher_base_hover,omitempty"`
+
+	// LauncherBasePrimary The color of primary text against the launcher background. Defaults to base_primary.
+	LauncherBasePrimary *string `json:"launcher_base_primary,omitempty"`
+
+	// LauncherBaseSubtle The color of subtle text against the launcher background. Defaults to base_subtle.
+	LauncherBaseSubtle *string `json:"launcher_base_subtle,omitempty"`
+
 	// OverlayPadding The padding around the edges of the viewport.
 	OverlayPadding *float32 `json:"overlay_padding,omitempty"`
 
@@ -62143,6 +62334,30 @@ type SmbListResellerUpcomingPaymentsParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// SmbResellerListBulkOperationsParams defines parameters for SmbResellerListBulkOperations.
+type SmbResellerListBulkOperationsParams struct {
+	// Cursor Pagination cursor from previous response
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// PageSize Number of bulk operations per page
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbResellerCreateBulkOperationParams defines parameters for SmbResellerCreateBulkOperation.
+type SmbResellerCreateBulkOperationParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbResellerGetBulkOperationParams defines parameters for SmbResellerGetBulkOperation.
+type SmbResellerGetBulkOperationParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // SmbListResellerTierLadderParams defines parameters for SmbListResellerTierLadder.
 type SmbListResellerTierLadderParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
@@ -62211,6 +62426,36 @@ type SmbCancelResellerPendingDowngradeParams struct {
 
 // SmbRestoreResellerSubscriptionParams defines parameters for SmbRestoreResellerSubscription.
 type SmbRestoreResellerSubscriptionParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbResellerGetWorkspaceTeamParams defines parameters for SmbResellerGetWorkspaceTeam.
+type SmbResellerGetWorkspaceTeamParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbResellerInviteWorkspaceMemberParams defines parameters for SmbResellerInviteWorkspaceMember.
+type SmbResellerInviteWorkspaceMemberParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbResellerResendWorkspaceInviteParams defines parameters for SmbResellerResendWorkspaceInvite.
+type SmbResellerResendWorkspaceInviteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbResellerRevokeWorkspaceInviteParams defines parameters for SmbResellerRevokeWorkspaceInvite.
+type SmbResellerRevokeWorkspaceInviteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbResellerRemoveWorkspaceMemberParams defines parameters for SmbResellerRemoveWorkspaceMember.
+type SmbResellerRemoveWorkspaceMemberParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
@@ -64279,6 +64524,9 @@ type SmbAdjustProductStockJSONRequestBody = ReceptionAdjustProductStockRequest
 // SmbSetPronunciationRulesJSONRequestBody defines body for SmbSetPronunciationRules for application/json ContentType.
 type SmbSetPronunciationRulesJSONRequestBody = ReceptionSetPronunciationRulesRequest
 
+// SmbResellerCreateBulkOperationJSONRequestBody defines body for SmbResellerCreateBulkOperation for application/json ContentType.
+type SmbResellerCreateBulkOperationJSONRequestBody = CreateBulkOperationRequest
+
 // SmbResellerProvisionWorkspaceJSONRequestBody defines body for SmbResellerProvisionWorkspace for application/json ContentType.
 type SmbResellerProvisionWorkspaceJSONRequestBody = ReceptionProvisionResellerWorkspaceRequest
 
@@ -64290,6 +64538,15 @@ type SmbChangeResellerTierJSONRequestBody = ChangeResellerTierRequest
 
 // SmbAssignResellerTierJSONRequestBody defines body for SmbAssignResellerTier for application/json ContentType.
 type SmbAssignResellerTierJSONRequestBody = AssignResellerTierRequest
+
+// SmbResellerInviteWorkspaceMemberJSONRequestBody defines body for SmbResellerInviteWorkspaceMember for application/json ContentType.
+type SmbResellerInviteWorkspaceMemberJSONRequestBody = CreateTeamInviteRequest
+
+// SmbResellerResendWorkspaceInviteJSONRequestBody defines body for SmbResellerResendWorkspaceInvite for application/json ContentType.
+type SmbResellerResendWorkspaceInviteJSONRequestBody = BodySmbResellerResendWorkspaceInvite
+
+// SmbResellerRevokeWorkspaceInviteJSONRequestBody defines body for SmbResellerRevokeWorkspaceInvite for application/json ContentType.
+type SmbResellerRevokeWorkspaceInviteJSONRequestBody = BodySmbResellerRevokeWorkspaceInvite
 
 // SmbCreateServiceJSONRequestBody defines body for SmbCreateService for application/json ContentType.
 type SmbCreateServiceJSONRequestBody = ReceptionCreateServiceRequest
@@ -88106,6 +88363,40 @@ func (t *SMBToolConfig_Params) MergeListAgentReferencesParams(v ListAgentReferen
 	return err
 }
 
+// AsGetConversationDetailsParams returns the union data inside the SMBToolConfig_Params as a GetConversationDetailsParams
+func (t SMBToolConfig_Params) AsGetConversationDetailsParams() (GetConversationDetailsParams, error) {
+	var body GetConversationDetailsParams
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGetConversationDetailsParams overwrites any union data inside the SMBToolConfig_Params as the provided GetConversationDetailsParams
+func (t *SMBToolConfig_Params) FromGetConversationDetailsParams(v GetConversationDetailsParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"get_conversation_details"}`))
+	t.union = b
+	return err
+}
+
+// MergeGetConversationDetailsParams performs a merge with any union data inside the SMBToolConfig_Params, using the provided GetConversationDetailsParams
+func (t *SMBToolConfig_Params) MergeGetConversationDetailsParams(v GetConversationDetailsParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"get_conversation_details"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsCreateAgentProcedureParams returns the union data inside the SMBToolConfig_Params as a CreateAgentProcedureParams
 func (t SMBToolConfig_Params) AsCreateAgentProcedureParams() (CreateAgentProcedureParams, error) {
 	var body CreateAgentProcedureParams
@@ -89564,6 +89855,8 @@ func (t SMBToolConfig_Params) ValueByDiscriminator() (interface{}, error) {
 		return t.AsGetClientByPhoneParams()
 	case "get_client_orders":
 		return t.AsGetClientOrdersParams()
+	case "get_conversation_details":
+		return t.AsGetConversationDetailsParams()
 	case "get_order_by_confirmation_number":
 		return t.AsGetOrderByConfirmationNumberParams()
 	case "get_schedule":
@@ -108354,6 +108647,38 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/reception/reseller/billing/upcoming (the `SmbListResellerUpcomingPayments` operationId).
 	SmbListResellerUpcomingPayments(ctx context.Context, params *SmbListResellerUpcomingPaymentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SmbResellerListBulkOperations List Reseller Bulk Operations
+	//
+	// The reseller's bulk operations, newest first, without their rows.
+	//
+	// Corresponds with GET /v1/reception/reseller/bulk-operations (the `SmbResellerListBulkOperations` operationId).
+	SmbResellerListBulkOperations(ctx context.Context, params *SmbResellerListBulkOperationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerCreateBulkOperationWithBody Create Reseller Bulk Operation
+	//
+	// Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/reception/reseller/bulk-operations (the `SmbResellerCreateBulkOperation` operationId).
+	SmbResellerCreateBulkOperationWithBody(ctx context.Context, params *SmbResellerCreateBulkOperationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerCreateBulkOperation Create Reseller Bulk Operation
+	//
+	// Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/reception/reseller/bulk-operations (the `SmbResellerCreateBulkOperation` operationId).
+	SmbResellerCreateBulkOperation(ctx context.Context, params *SmbResellerCreateBulkOperationParams, body SmbResellerCreateBulkOperationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerGetBulkOperation Get Reseller Bulk Operation
+	//
+	// A bulk operation's status and every row's outcome.
+	//
+	// Corresponds with GET /v1/reception/reseller/bulk-operations/{batch_id} (the `SmbResellerGetBulkOperation` operationId).
+	SmbResellerGetBulkOperation(ctx context.Context, batchId string, params *SmbResellerGetBulkOperationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SmbListResellerTierLadder List Reseller Tiers
 	//
 	// The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
@@ -108467,6 +108792,74 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/subscription/restore (the `SmbRestoreResellerSubscription` operationId).
 	SmbRestoreResellerSubscription(ctx context.Context, workspaceId string, params *SmbRestoreResellerSubscriptionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerGetWorkspaceTeam Get Reseller Workspace Team
+	//
+	// The workspace's members, pending invites and team cap.
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/team (the `SmbResellerGetWorkspaceTeam` operationId).
+	SmbResellerGetWorkspaceTeam(ctx context.Context, workspaceId string, params *SmbResellerGetWorkspaceTeamParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerInviteWorkspaceMemberWithBody Invite Reseller Workspace Member
+	//
+	// Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites (the `SmbResellerInviteWorkspaceMember` operationId).
+	SmbResellerInviteWorkspaceMemberWithBody(ctx context.Context, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerInviteWorkspaceMember Invite Reseller Workspace Member
+	//
+	// Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites (the `SmbResellerInviteWorkspaceMember` operationId).
+	SmbResellerInviteWorkspaceMember(ctx context.Context, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, body SmbResellerInviteWorkspaceMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerResendWorkspaceInviteWithBody Resend Reseller Workspace Invite
+	//
+	// Email a pending invite again. Returns the updated team.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend (the `SmbResellerResendWorkspaceInvite` operationId).
+	SmbResellerResendWorkspaceInviteWithBody(ctx context.Context, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerResendWorkspaceInvite Resend Reseller Workspace Invite
+	//
+	// Email a pending invite again. Returns the updated team.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend (the `SmbResellerResendWorkspaceInvite` operationId).
+	SmbResellerResendWorkspaceInvite(ctx context.Context, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, body SmbResellerResendWorkspaceInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerRevokeWorkspaceInviteWithBody Revoke Reseller Workspace Invite
+	//
+	// Cancel a pending invite, freeing its seat. Returns the updated team.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke (the `SmbResellerRevokeWorkspaceInvite` operationId).
+	SmbResellerRevokeWorkspaceInviteWithBody(ctx context.Context, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerRevokeWorkspaceInvite Revoke Reseller Workspace Invite
+	//
+	// Cancel a pending invite, freeing its seat. Returns the updated team.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke (the `SmbResellerRevokeWorkspaceInvite` operationId).
+	SmbResellerRevokeWorkspaceInvite(ctx context.Context, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, body SmbResellerRevokeWorkspaceInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResellerRemoveWorkspaceMember Remove Reseller Workspace Member
+	//
+	// Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+	//
+	// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id} (the `SmbResellerRemoveWorkspaceMember` operationId).
+	SmbResellerRemoveWorkspaceMember(ctx context.Context, workspaceId string, userId string, params *SmbResellerRemoveWorkspaceMemberParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SmbListServices Get All Services
 	//
@@ -120656,6 +121049,78 @@ func (c *Client) SmbListResellerUpcomingPayments(ctx context.Context, params *Sm
 	return c.Client.Do(req)
 }
 
+// SmbResellerListBulkOperations List Reseller Bulk Operations
+//
+// The reseller's bulk operations, newest first, without their rows.
+//
+// Corresponds with GET /v1/reception/reseller/bulk-operations (the `SmbResellerListBulkOperations` operationId).
+func (c *Client) SmbResellerListBulkOperations(ctx context.Context, params *SmbResellerListBulkOperationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerListBulkOperationsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerCreateBulkOperationWithBody Create Reseller Bulk Operation
+//
+// Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/reception/reseller/bulk-operations (the `SmbResellerCreateBulkOperation` operationId).
+func (c *Client) SmbResellerCreateBulkOperationWithBody(ctx context.Context, params *SmbResellerCreateBulkOperationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerCreateBulkOperationRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerCreateBulkOperation Create Reseller Bulk Operation
+//
+// Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/reception/reseller/bulk-operations (the `SmbResellerCreateBulkOperation` operationId).
+func (c *Client) SmbResellerCreateBulkOperation(ctx context.Context, params *SmbResellerCreateBulkOperationParams, body SmbResellerCreateBulkOperationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerCreateBulkOperationRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerGetBulkOperation Get Reseller Bulk Operation
+//
+// A bulk operation's status and every row's outcome.
+//
+// Corresponds with GET /v1/reception/reseller/bulk-operations/{batch_id} (the `SmbResellerGetBulkOperation` operationId).
+func (c *Client) SmbResellerGetBulkOperation(ctx context.Context, batchId string, params *SmbResellerGetBulkOperationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerGetBulkOperationRequest(c.Server, batchId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SmbListResellerTierLadder List Reseller Tiers
 //
 // The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
@@ -120900,6 +121365,154 @@ func (c *Client) SmbCancelResellerPendingDowngrade(ctx context.Context, workspac
 // Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/subscription/restore (the `SmbRestoreResellerSubscription` operationId).
 func (c *Client) SmbRestoreResellerSubscription(ctx context.Context, workspaceId string, params *SmbRestoreResellerSubscriptionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSmbRestoreResellerSubscriptionRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerGetWorkspaceTeam Get Reseller Workspace Team
+//
+// The workspace's members, pending invites and team cap.
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/team (the `SmbResellerGetWorkspaceTeam` operationId).
+func (c *Client) SmbResellerGetWorkspaceTeam(ctx context.Context, workspaceId string, params *SmbResellerGetWorkspaceTeamParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerGetWorkspaceTeamRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerInviteWorkspaceMemberWithBody Invite Reseller Workspace Member
+//
+// Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites (the `SmbResellerInviteWorkspaceMember` operationId).
+func (c *Client) SmbResellerInviteWorkspaceMemberWithBody(ctx context.Context, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerInviteWorkspaceMemberRequestWithBody(c.Server, workspaceId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerInviteWorkspaceMember Invite Reseller Workspace Member
+//
+// Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites (the `SmbResellerInviteWorkspaceMember` operationId).
+func (c *Client) SmbResellerInviteWorkspaceMember(ctx context.Context, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, body SmbResellerInviteWorkspaceMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerInviteWorkspaceMemberRequest(c.Server, workspaceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerResendWorkspaceInviteWithBody Resend Reseller Workspace Invite
+//
+// Email a pending invite again. Returns the updated team.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend (the `SmbResellerResendWorkspaceInvite` operationId).
+func (c *Client) SmbResellerResendWorkspaceInviteWithBody(ctx context.Context, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerResendWorkspaceInviteRequestWithBody(c.Server, workspaceId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerResendWorkspaceInvite Resend Reseller Workspace Invite
+//
+// Email a pending invite again. Returns the updated team.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend (the `SmbResellerResendWorkspaceInvite` operationId).
+func (c *Client) SmbResellerResendWorkspaceInvite(ctx context.Context, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, body SmbResellerResendWorkspaceInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerResendWorkspaceInviteRequest(c.Server, workspaceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerRevokeWorkspaceInviteWithBody Revoke Reseller Workspace Invite
+//
+// Cancel a pending invite, freeing its seat. Returns the updated team.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke (the `SmbResellerRevokeWorkspaceInvite` operationId).
+func (c *Client) SmbResellerRevokeWorkspaceInviteWithBody(ctx context.Context, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerRevokeWorkspaceInviteRequestWithBody(c.Server, workspaceId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerRevokeWorkspaceInvite Revoke Reseller Workspace Invite
+//
+// Cancel a pending invite, freeing its seat. Returns the updated team.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke (the `SmbResellerRevokeWorkspaceInvite` operationId).
+func (c *Client) SmbResellerRevokeWorkspaceInvite(ctx context.Context, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, body SmbResellerRevokeWorkspaceInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerRevokeWorkspaceInviteRequest(c.Server, workspaceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResellerRemoveWorkspaceMember Remove Reseller Workspace Member
+//
+// Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+//
+// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id} (the `SmbResellerRemoveWorkspaceMember` operationId).
+func (c *Client) SmbResellerRemoveWorkspaceMember(ctx context.Context, workspaceId string, userId string, params *SmbResellerRemoveWorkspaceMemberParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerRemoveWorkspaceMemberRequest(c.Server, workspaceId, userId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -153843,6 +154456,191 @@ func NewSmbListResellerUpcomingPaymentsRequest(server string, params *SmbListRes
 	return req, nil
 }
 
+// NewSmbResellerListBulkOperationsRequest constructs an http.Request for the SmbResellerListBulkOperations method
+func NewSmbResellerListBulkOperationsRequest(server string, params *SmbResellerListBulkOperationsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/bulk-operations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbResellerCreateBulkOperationRequest calls the generic SmbResellerCreateBulkOperation builder with application/json body
+func NewSmbResellerCreateBulkOperationRequest(server string, params *SmbResellerCreateBulkOperationParams, body SmbResellerCreateBulkOperationJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSmbResellerCreateBulkOperationRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSmbResellerCreateBulkOperationRequestWithBody constructs an http.Request for the SmbResellerCreateBulkOperation method, with any body, and a specified content type
+func NewSmbResellerCreateBulkOperationRequestWithBody(server string, params *SmbResellerCreateBulkOperationParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/bulk-operations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbResellerGetBulkOperationRequest constructs an http.Request for the SmbResellerGetBulkOperation method
+func NewSmbResellerGetBulkOperationRequest(server string, batchId string, params *SmbResellerGetBulkOperationParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "batch_id", batchId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/bulk-operations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewSmbListResellerTierLadderRequest constructs an http.Request for the SmbListResellerTierLadder method
 func NewSmbListResellerTierLadderRequest(server string, params *SmbListResellerTierLadderParams) (*http.Request, error) {
 	var err error
@@ -154405,6 +155203,297 @@ func NewSmbRestoreResellerSubscriptionRequest(server string, workspaceId string,
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbResellerGetWorkspaceTeamRequest constructs an http.Request for the SmbResellerGetWorkspaceTeam method
+func NewSmbResellerGetWorkspaceTeamRequest(server string, workspaceId string, params *SmbResellerGetWorkspaceTeamParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/%s/team", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbResellerInviteWorkspaceMemberRequest calls the generic SmbResellerInviteWorkspaceMember builder with application/json body
+func NewSmbResellerInviteWorkspaceMemberRequest(server string, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, body SmbResellerInviteWorkspaceMemberJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSmbResellerInviteWorkspaceMemberRequestWithBody(server, workspaceId, params, "application/json", bodyReader)
+}
+
+// NewSmbResellerInviteWorkspaceMemberRequestWithBody constructs an http.Request for the SmbResellerInviteWorkspaceMember method, with any body, and a specified content type
+func NewSmbResellerInviteWorkspaceMemberRequestWithBody(server string, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/%s/team/invites", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbResellerResendWorkspaceInviteRequest calls the generic SmbResellerResendWorkspaceInvite builder with application/json body
+func NewSmbResellerResendWorkspaceInviteRequest(server string, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, body SmbResellerResendWorkspaceInviteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSmbResellerResendWorkspaceInviteRequestWithBody(server, workspaceId, params, "application/json", bodyReader)
+}
+
+// NewSmbResellerResendWorkspaceInviteRequestWithBody constructs an http.Request for the SmbResellerResendWorkspaceInvite method, with any body, and a specified content type
+func NewSmbResellerResendWorkspaceInviteRequestWithBody(server string, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/%s/team/invites/resend", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbResellerRevokeWorkspaceInviteRequest calls the generic SmbResellerRevokeWorkspaceInvite builder with application/json body
+func NewSmbResellerRevokeWorkspaceInviteRequest(server string, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, body SmbResellerRevokeWorkspaceInviteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSmbResellerRevokeWorkspaceInviteRequestWithBody(server, workspaceId, params, "application/json", bodyReader)
+}
+
+// NewSmbResellerRevokeWorkspaceInviteRequestWithBody constructs an http.Request for the SmbResellerRevokeWorkspaceInvite method, with any body, and a specified content type
+func NewSmbResellerRevokeWorkspaceInviteRequestWithBody(server string, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/%s/team/invites/revoke", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbResellerRemoveWorkspaceMemberRequest constructs an http.Request for the SmbResellerRemoveWorkspaceMember method
+func NewSmbResellerRemoveWorkspaceMemberRequest(server string, workspaceId string, userId string, params *SmbResellerRemoveWorkspaceMemberParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_id", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/%s/team/members/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -170441,6 +171530,42 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/reception/reseller/billing/upcoming (the `SmbListResellerUpcomingPayments` operationId).
 	SmbListResellerUpcomingPaymentsWithResponse(ctx context.Context, params *SmbListResellerUpcomingPaymentsParams, reqEditors ...RequestEditorFn) (*SmbListResellerUpcomingPaymentsResponse, error)
 
+	// SmbResellerListBulkOperationsWithResponse List Reseller Bulk Operations
+	//
+	// The reseller's bulk operations, newest first, without their rows.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/reseller/bulk-operations (the `SmbResellerListBulkOperations` operationId).
+	SmbResellerListBulkOperationsWithResponse(ctx context.Context, params *SmbResellerListBulkOperationsParams, reqEditors ...RequestEditorFn) (*SmbResellerListBulkOperationsResponse, error)
+
+	// SmbResellerCreateBulkOperationWithBodyWithResponse Create Reseller Bulk Operation
+	//
+	// Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/reception/reseller/bulk-operations (the `SmbResellerCreateBulkOperation` operationId).
+	SmbResellerCreateBulkOperationWithBodyWithResponse(ctx context.Context, params *SmbResellerCreateBulkOperationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbResellerCreateBulkOperationResponse, error)
+
+	// SmbResellerCreateBulkOperationWithResponse Create Reseller Bulk Operation
+	//
+	// Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/reception/reseller/bulk-operations (the `SmbResellerCreateBulkOperation` operationId).
+	SmbResellerCreateBulkOperationWithResponse(ctx context.Context, params *SmbResellerCreateBulkOperationParams, body SmbResellerCreateBulkOperationJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerCreateBulkOperationResponse, error)
+
+	// SmbResellerGetBulkOperationWithResponse Get Reseller Bulk Operation
+	//
+	// A bulk operation's status and every row's outcome.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/reseller/bulk-operations/{batch_id} (the `SmbResellerGetBulkOperation` operationId).
+	SmbResellerGetBulkOperationWithResponse(ctx context.Context, batchId string, params *SmbResellerGetBulkOperationParams, reqEditors ...RequestEditorFn) (*SmbResellerGetBulkOperationResponse, error)
+
 	// SmbListResellerTierLadderWithResponse List Reseller Tiers
 	//
 	// The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
@@ -170566,6 +171691,78 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/subscription/restore (the `SmbRestoreResellerSubscription` operationId).
 	SmbRestoreResellerSubscriptionWithResponse(ctx context.Context, workspaceId string, params *SmbRestoreResellerSubscriptionParams, reqEditors ...RequestEditorFn) (*SmbRestoreResellerSubscriptionResponse, error)
+
+	// SmbResellerGetWorkspaceTeamWithResponse Get Reseller Workspace Team
+	//
+	// The workspace's members, pending invites and team cap.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/team (the `SmbResellerGetWorkspaceTeam` operationId).
+	SmbResellerGetWorkspaceTeamWithResponse(ctx context.Context, workspaceId string, params *SmbResellerGetWorkspaceTeamParams, reqEditors ...RequestEditorFn) (*SmbResellerGetWorkspaceTeamResponse, error)
+
+	// SmbResellerInviteWorkspaceMemberWithBodyWithResponse Invite Reseller Workspace Member
+	//
+	// Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites (the `SmbResellerInviteWorkspaceMember` operationId).
+	SmbResellerInviteWorkspaceMemberWithBodyWithResponse(ctx context.Context, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbResellerInviteWorkspaceMemberResponse, error)
+
+	// SmbResellerInviteWorkspaceMemberWithResponse Invite Reseller Workspace Member
+	//
+	// Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites (the `SmbResellerInviteWorkspaceMember` operationId).
+	SmbResellerInviteWorkspaceMemberWithResponse(ctx context.Context, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, body SmbResellerInviteWorkspaceMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerInviteWorkspaceMemberResponse, error)
+
+	// SmbResellerResendWorkspaceInviteWithBodyWithResponse Resend Reseller Workspace Invite
+	//
+	// Email a pending invite again. Returns the updated team.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend (the `SmbResellerResendWorkspaceInvite` operationId).
+	SmbResellerResendWorkspaceInviteWithBodyWithResponse(ctx context.Context, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbResellerResendWorkspaceInviteResponse, error)
+
+	// SmbResellerResendWorkspaceInviteWithResponse Resend Reseller Workspace Invite
+	//
+	// Email a pending invite again. Returns the updated team.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend (the `SmbResellerResendWorkspaceInvite` operationId).
+	SmbResellerResendWorkspaceInviteWithResponse(ctx context.Context, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, body SmbResellerResendWorkspaceInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerResendWorkspaceInviteResponse, error)
+
+	// SmbResellerRevokeWorkspaceInviteWithBodyWithResponse Revoke Reseller Workspace Invite
+	//
+	// Cancel a pending invite, freeing its seat. Returns the updated team.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke (the `SmbResellerRevokeWorkspaceInvite` operationId).
+	SmbResellerRevokeWorkspaceInviteWithBodyWithResponse(ctx context.Context, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbResellerRevokeWorkspaceInviteResponse, error)
+
+	// SmbResellerRevokeWorkspaceInviteWithResponse Revoke Reseller Workspace Invite
+	//
+	// Cancel a pending invite, freeing its seat. Returns the updated team.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke (the `SmbResellerRevokeWorkspaceInvite` operationId).
+	SmbResellerRevokeWorkspaceInviteWithResponse(ctx context.Context, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, body SmbResellerRevokeWorkspaceInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerRevokeWorkspaceInviteResponse, error)
+
+	// SmbResellerRemoveWorkspaceMemberWithResponse Remove Reseller Workspace Member
+	//
+	// Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id} (the `SmbResellerRemoveWorkspaceMember` operationId).
+	SmbResellerRemoveWorkspaceMemberWithResponse(ctx context.Context, workspaceId string, userId string, params *SmbResellerRemoveWorkspaceMemberParams, reqEditors ...RequestEditorFn) (*SmbResellerRemoveWorkspaceMemberResponse, error)
 
 	// SmbListServicesWithResponse Get All Services
 	//
@@ -191933,6 +193130,150 @@ func (r SmbListResellerUpcomingPaymentsResponse) ContentType() string {
 	return ""
 }
 
+type SmbResellerListBulkOperationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BulkOperationsResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbResellerListBulkOperationsResponse) GetJSON200() *BulkOperationsResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResellerListBulkOperationsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResellerListBulkOperationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResellerListBulkOperationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResellerListBulkOperationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResellerListBulkOperationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbResellerCreateBulkOperationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *BulkOperationResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r SmbResellerCreateBulkOperationResponse) GetJSON202() *BulkOperationResponse {
+	return r.JSON202
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResellerCreateBulkOperationResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResellerCreateBulkOperationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResellerCreateBulkOperationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResellerCreateBulkOperationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResellerCreateBulkOperationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbResellerGetBulkOperationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *BulkOperationResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbResellerGetBulkOperationResponse) GetJSON200() *BulkOperationResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResellerGetBulkOperationResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResellerGetBulkOperationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResellerGetBulkOperationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResellerGetBulkOperationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResellerGetBulkOperationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SmbListResellerTierLadderResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -192407,6 +193748,246 @@ func (r SmbRestoreResellerSubscriptionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SmbRestoreResellerSubscriptionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbResellerGetWorkspaceTeamResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionResellerWorkspaceTeamResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbResellerGetWorkspaceTeamResponse) GetJSON200() *ReceptionResellerWorkspaceTeamResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResellerGetWorkspaceTeamResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResellerGetWorkspaceTeamResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResellerGetWorkspaceTeamResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResellerGetWorkspaceTeamResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResellerGetWorkspaceTeamResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbResellerInviteWorkspaceMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionResellerWorkspaceTeamResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbResellerInviteWorkspaceMemberResponse) GetJSON200() *ReceptionResellerWorkspaceTeamResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResellerInviteWorkspaceMemberResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResellerInviteWorkspaceMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResellerInviteWorkspaceMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResellerInviteWorkspaceMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResellerInviteWorkspaceMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbResellerResendWorkspaceInviteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionResellerWorkspaceTeamResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbResellerResendWorkspaceInviteResponse) GetJSON200() *ReceptionResellerWorkspaceTeamResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResellerResendWorkspaceInviteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResellerResendWorkspaceInviteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResellerResendWorkspaceInviteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResellerResendWorkspaceInviteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResellerResendWorkspaceInviteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbResellerRevokeWorkspaceInviteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionResellerWorkspaceTeamResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbResellerRevokeWorkspaceInviteResponse) GetJSON200() *ReceptionResellerWorkspaceTeamResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResellerRevokeWorkspaceInviteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResellerRevokeWorkspaceInviteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResellerRevokeWorkspaceInviteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResellerRevokeWorkspaceInviteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResellerRevokeWorkspaceInviteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbResellerRemoveWorkspaceMemberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionResellerWorkspaceTeamResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbResellerRemoveWorkspaceMemberResponse) GetJSON200() *ReceptionResellerWorkspaceTeamResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResellerRemoveWorkspaceMemberResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResellerRemoveWorkspaceMemberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResellerRemoveWorkspaceMemberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResellerRemoveWorkspaceMemberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResellerRemoveWorkspaceMemberResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -208449,6 +210030,66 @@ func (c *ClientWithResponses) SmbListResellerUpcomingPaymentsWithResponse(ctx co
 	return ParseSmbListResellerUpcomingPaymentsResponse(rsp)
 }
 
+// SmbResellerListBulkOperationsWithResponse List Reseller Bulk Operations
+//
+// The reseller's bulk operations, newest first, without their rows.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/reseller/bulk-operations (the `SmbResellerListBulkOperations` operationId).
+func (c *ClientWithResponses) SmbResellerListBulkOperationsWithResponse(ctx context.Context, params *SmbResellerListBulkOperationsParams, reqEditors ...RequestEditorFn) (*SmbResellerListBulkOperationsResponse, error) {
+	rsp, err := c.SmbResellerListBulkOperations(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerListBulkOperationsResponse(rsp)
+}
+
+// SmbResellerCreateBulkOperationWithBodyWithResponse Create Reseller Bulk Operation
+//
+// Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/reception/reseller/bulk-operations (the `SmbResellerCreateBulkOperation` operationId).
+func (c *ClientWithResponses) SmbResellerCreateBulkOperationWithBodyWithResponse(ctx context.Context, params *SmbResellerCreateBulkOperationParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbResellerCreateBulkOperationResponse, error) {
+	rsp, err := c.SmbResellerCreateBulkOperationWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerCreateBulkOperationResponse(rsp)
+}
+
+// SmbResellerCreateBulkOperationWithResponse Create Reseller Bulk Operation
+//
+// Run one operation over up to 250 rows. Every row is checked first; then the batch runs in the background. Poll it for each row's outcome. `provision_workspace` rows take the body of `POST /v1/reception/reseller/workspaces`, without `idempotency_key`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/reception/reseller/bulk-operations (the `SmbResellerCreateBulkOperation` operationId).
+func (c *ClientWithResponses) SmbResellerCreateBulkOperationWithResponse(ctx context.Context, params *SmbResellerCreateBulkOperationParams, body SmbResellerCreateBulkOperationJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerCreateBulkOperationResponse, error) {
+	rsp, err := c.SmbResellerCreateBulkOperation(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerCreateBulkOperationResponse(rsp)
+}
+
+// SmbResellerGetBulkOperationWithResponse Get Reseller Bulk Operation
+//
+// A bulk operation's status and every row's outcome.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/reseller/bulk-operations/{batch_id} (the `SmbResellerGetBulkOperation` operationId).
+func (c *ClientWithResponses) SmbResellerGetBulkOperationWithResponse(ctx context.Context, batchId string, params *SmbResellerGetBulkOperationParams, reqEditors ...RequestEditorFn) (*SmbResellerGetBulkOperationResponse, error) {
+	rsp, err := c.SmbResellerGetBulkOperation(ctx, batchId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerGetBulkOperationResponse(rsp)
+}
+
 // SmbListResellerTierLadderWithResponse List Reseller Tiers
 //
 // The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
@@ -208657,6 +210298,126 @@ func (c *ClientWithResponses) SmbRestoreResellerSubscriptionWithResponse(ctx con
 		return nil, err
 	}
 	return ParseSmbRestoreResellerSubscriptionResponse(rsp)
+}
+
+// SmbResellerGetWorkspaceTeamWithResponse Get Reseller Workspace Team
+//
+// The workspace's members, pending invites and team cap.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/team (the `SmbResellerGetWorkspaceTeam` operationId).
+func (c *ClientWithResponses) SmbResellerGetWorkspaceTeamWithResponse(ctx context.Context, workspaceId string, params *SmbResellerGetWorkspaceTeamParams, reqEditors ...RequestEditorFn) (*SmbResellerGetWorkspaceTeamResponse, error) {
+	rsp, err := c.SmbResellerGetWorkspaceTeam(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerGetWorkspaceTeamResponse(rsp)
+}
+
+// SmbResellerInviteWorkspaceMemberWithBodyWithResponse Invite Reseller Workspace Member
+//
+// Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites (the `SmbResellerInviteWorkspaceMember` operationId).
+func (c *ClientWithResponses) SmbResellerInviteWorkspaceMemberWithBodyWithResponse(ctx context.Context, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbResellerInviteWorkspaceMemberResponse, error) {
+	rsp, err := c.SmbResellerInviteWorkspaceMemberWithBody(ctx, workspaceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerInviteWorkspaceMemberResponse(rsp)
+}
+
+// SmbResellerInviteWorkspaceMemberWithResponse Invite Reseller Workspace Member
+//
+// Email an invite to join the workspace, within the plan's team limit. Returns the updated team.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites (the `SmbResellerInviteWorkspaceMember` operationId).
+func (c *ClientWithResponses) SmbResellerInviteWorkspaceMemberWithResponse(ctx context.Context, workspaceId string, params *SmbResellerInviteWorkspaceMemberParams, body SmbResellerInviteWorkspaceMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerInviteWorkspaceMemberResponse, error) {
+	rsp, err := c.SmbResellerInviteWorkspaceMember(ctx, workspaceId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerInviteWorkspaceMemberResponse(rsp)
+}
+
+// SmbResellerResendWorkspaceInviteWithBodyWithResponse Resend Reseller Workspace Invite
+//
+// Email a pending invite again. Returns the updated team.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend (the `SmbResellerResendWorkspaceInvite` operationId).
+func (c *ClientWithResponses) SmbResellerResendWorkspaceInviteWithBodyWithResponse(ctx context.Context, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbResellerResendWorkspaceInviteResponse, error) {
+	rsp, err := c.SmbResellerResendWorkspaceInviteWithBody(ctx, workspaceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerResendWorkspaceInviteResponse(rsp)
+}
+
+// SmbResellerResendWorkspaceInviteWithResponse Resend Reseller Workspace Invite
+//
+// Email a pending invite again. Returns the updated team.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/resend (the `SmbResellerResendWorkspaceInvite` operationId).
+func (c *ClientWithResponses) SmbResellerResendWorkspaceInviteWithResponse(ctx context.Context, workspaceId string, params *SmbResellerResendWorkspaceInviteParams, body SmbResellerResendWorkspaceInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerResendWorkspaceInviteResponse, error) {
+	rsp, err := c.SmbResellerResendWorkspaceInvite(ctx, workspaceId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerResendWorkspaceInviteResponse(rsp)
+}
+
+// SmbResellerRevokeWorkspaceInviteWithBodyWithResponse Revoke Reseller Workspace Invite
+//
+// Cancel a pending invite, freeing its seat. Returns the updated team.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke (the `SmbResellerRevokeWorkspaceInvite` operationId).
+func (c *ClientWithResponses) SmbResellerRevokeWorkspaceInviteWithBodyWithResponse(ctx context.Context, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbResellerRevokeWorkspaceInviteResponse, error) {
+	rsp, err := c.SmbResellerRevokeWorkspaceInviteWithBody(ctx, workspaceId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerRevokeWorkspaceInviteResponse(rsp)
+}
+
+// SmbResellerRevokeWorkspaceInviteWithResponse Revoke Reseller Workspace Invite
+//
+// Cancel a pending invite, freeing its seat. Returns the updated team.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/reception/reseller/workspaces/{workspace_id}/team/invites/revoke (the `SmbResellerRevokeWorkspaceInvite` operationId).
+func (c *ClientWithResponses) SmbResellerRevokeWorkspaceInviteWithResponse(ctx context.Context, workspaceId string, params *SmbResellerRevokeWorkspaceInviteParams, body SmbResellerRevokeWorkspaceInviteJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerRevokeWorkspaceInviteResponse, error) {
+	rsp, err := c.SmbResellerRevokeWorkspaceInvite(ctx, workspaceId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerRevokeWorkspaceInviteResponse(rsp)
+}
+
+// SmbResellerRemoveWorkspaceMemberWithResponse Remove Reseller Workspace Member
+//
+// Remove a member from the workspace. Their seat goes to a suspended member, if any. Returns the updated team.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id} (the `SmbResellerRemoveWorkspaceMember` operationId).
+func (c *ClientWithResponses) SmbResellerRemoveWorkspaceMemberWithResponse(ctx context.Context, workspaceId string, userId string, params *SmbResellerRemoveWorkspaceMemberParams, reqEditors ...RequestEditorFn) (*SmbResellerRemoveWorkspaceMemberResponse, error) {
+	rsp, err := c.SmbResellerRemoveWorkspaceMember(ctx, workspaceId, userId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerRemoveWorkspaceMemberResponse(rsp)
 }
 
 // SmbListServicesWithResponse Get All Services
@@ -225493,6 +227254,105 @@ func ParseSmbListResellerUpcomingPaymentsResponse(rsp *http.Response) (*SmbListR
 	return response, nil
 }
 
+// ParseSmbResellerListBulkOperationsResponse parses an HTTP response from a SmbResellerListBulkOperationsWithResponse call
+func ParseSmbResellerListBulkOperationsResponse(rsp *http.Response) (*SmbResellerListBulkOperationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResellerListBulkOperationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BulkOperationsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbResellerCreateBulkOperationResponse parses an HTTP response from a SmbResellerCreateBulkOperationWithResponse call
+func ParseSmbResellerCreateBulkOperationResponse(rsp *http.Response) (*SmbResellerCreateBulkOperationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResellerCreateBulkOperationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest BulkOperationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbResellerGetBulkOperationResponse parses an HTTP response from a SmbResellerGetBulkOperationWithResponse call
+func ParseSmbResellerGetBulkOperationResponse(rsp *http.Response) (*SmbResellerGetBulkOperationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResellerGetBulkOperationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest BulkOperationResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSmbListResellerTierLadderResponse parses an HTTP response from a SmbListResellerTierLadderWithResponse call
 func ParseSmbListResellerTierLadderResponse(rsp *http.Response) (*SmbListResellerTierLadderResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -225806,6 +227666,171 @@ func ParseSmbRestoreResellerSubscriptionResponse(rsp *http.Response) (*SmbRestor
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest map[string]string
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbResellerGetWorkspaceTeamResponse parses an HTTP response from a SmbResellerGetWorkspaceTeamWithResponse call
+func ParseSmbResellerGetWorkspaceTeamResponse(rsp *http.Response) (*SmbResellerGetWorkspaceTeamResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResellerGetWorkspaceTeamResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionResellerWorkspaceTeamResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbResellerInviteWorkspaceMemberResponse parses an HTTP response from a SmbResellerInviteWorkspaceMemberWithResponse call
+func ParseSmbResellerInviteWorkspaceMemberResponse(rsp *http.Response) (*SmbResellerInviteWorkspaceMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResellerInviteWorkspaceMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionResellerWorkspaceTeamResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbResellerResendWorkspaceInviteResponse parses an HTTP response from a SmbResellerResendWorkspaceInviteWithResponse call
+func ParseSmbResellerResendWorkspaceInviteResponse(rsp *http.Response) (*SmbResellerResendWorkspaceInviteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResellerResendWorkspaceInviteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionResellerWorkspaceTeamResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbResellerRevokeWorkspaceInviteResponse parses an HTTP response from a SmbResellerRevokeWorkspaceInviteWithResponse call
+func ParseSmbResellerRevokeWorkspaceInviteResponse(rsp *http.Response) (*SmbResellerRevokeWorkspaceInviteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResellerRevokeWorkspaceInviteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionResellerWorkspaceTeamResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbResellerRemoveWorkspaceMemberResponse parses an HTTP response from a SmbResellerRemoveWorkspaceMemberWithResponse call
+func ParseSmbResellerRemoveWorkspaceMemberResponse(rsp *http.Response) (*SmbResellerRemoveWorkspaceMemberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResellerRemoveWorkspaceMemberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionResellerWorkspaceTeamResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

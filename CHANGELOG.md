@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.24.1, 2026-12-04
+
+- Adds reseller bulk operations: `SmbResellerCreateBulkOperation`, `SmbResellerGetBulkOperation` and `SmbResellerListBulkOperations` on `Client`, with `SmbResellerCreateBulkOperationWithBody`. Adds the matching `WithResponse` methods on `ClientWithResponses`, and the params, request, response and parse types.
+- Adds the bulk operation models `CreateBulkOperationRequest`, `BulkOperationResponse`, `BulkOperationSummary`, `BulkOperationsResponse`, `BulkOperationRowResponse`, `BulkOperationCounts` and `BulkOperationError`, and the `BulkOperationStatus` and `BulkRowStatus` enums, both accepted by `Valid`.
+- Adds reseller workspace team methods on `Client`: `SmbResellerGetWorkspaceTeam`, `SmbResellerInviteWorkspaceMember`, `SmbResellerRemoveWorkspaceMember`, `SmbResellerResendWorkspaceInvite` and `SmbResellerRevokeWorkspaceInvite`, with `WithBody` variants and `WithResponse` methods on `ClientWithResponses`.
+- Adds `ReceptionResellerWorkspaceTeamResponse`, `BodySmbResellerResendWorkspaceInvite` and `BodySmbResellerRevokeWorkspaceInvite`.
+- Adds the `get_conversation_details` SMB tool: `GetConversationDetailsParams`, `GetConversationDetailsParamsSmbToolType`, and `As`, `From` and `Merge` methods on `SMBToolConfig_Params`.
+- Adds `LauncherBase`, `LauncherBaseActive`, `LauncherBaseBorder`, `LauncherBaseHover`, `LauncherBasePrimary` and `LauncherBaseSubtle` to `WidgetStyles`.
+- Adds the new methods to `ClientInterface` and `ClientWithResponsesInterface`. Custom implementations, such as mocks, must add them.
+
 ## v0.24.0, 2026-12-03
 
 - Breaking: `DubbingTargetTranscriptRegenerate` now takes a JSON body. `Client.DubbingTargetTranscriptRegenerate`, `ClientWithResponses.DubbingTargetTranscriptRegenerateWithResponse` and `NewDubbingTargetTranscriptRegenerateRequest` gain a `DubbingTargetTranscriptRegenerateJSONRequestBody` argument, and the matching `ClientInterface` and `ClientWithResponsesInterface` methods change the same way. Callers must pass the body.
