@@ -33374,8 +33374,11 @@ type ClientToolConfigOutputType string
 type ClientToolResultItem struct {
 	// ErrorType Optional category for the failure reason. When set, `is_error` is treated as true. `user_rejected` is special-cased to mark the tool as not having been called.
 	ErrorType *ClientToolResultItemErrorType `json:"error_type,omitempty"`
-	IsError   bool                           `json:"is_error"`
-	Result    string                         `json:"result"`
+
+	// Files Files that the tool returned, such as images, up to 5. The agent sees them with the tool result. They do not count toward the input size limit.
+	Files   *[]FileContentPart `json:"files,omitempty"`
+	IsError bool               `json:"is_error"`
+	Result  string             `json:"result"`
 
 	// ToolCallId ID of the tool call this result corresponds to.
 	ToolCallId string                   `json:"tool_call_id"`
@@ -36951,10 +36954,10 @@ type DubbingLanguageListResponse struct {
 
 // DubbingLanguageOutputs Signed, time-limited download URLs for a language target's outputs.
 type DubbingLanguageOutputs struct {
-	// LosslessAudio Signed URL for the dubbed lossless audio track, in FLAC. The link expires one hour after it is issued; re-read the language target for a fresh one.
+	// LosslessAudio Signed URL for the dubbed lossless audio track, in FLAC. The link is valid for at least one hour after it is issued; re-read the language target for a fresh one.
 	LosslessAudio *string `json:"lossless_audio,omitempty"`
 
-	// Subtitles Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link expires one hour after it is issued.
+	// Subtitles Signed URL for the translated lines as WebVTT subtitles, timed to the source speech. Null when none are available, such as for languages dubbed before subtitles were produced. The link is valid for at least one hour after it is issued.
 	Subtitles *string `json:"subtitles,omitempty"`
 }
 

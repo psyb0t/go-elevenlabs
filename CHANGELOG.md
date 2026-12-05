@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.24.2, 2026-12-05
+
+- Adds the optional `Files` field (`*[]FileContentPart`) on `ClientToolResultItem`, for files such as images that a client tool returns, up to 5.
+- Updates the doc comments on `DubbingLanguageOutputs.LosslessAudio` and `DubbingLanguageOutputs.Subtitles`: signed URLs are valid for at least one hour.
+
 ## v0.24.1, 2026-12-04
 
 - Adds reseller bulk operations: `SmbResellerCreateBulkOperation`, `SmbResellerGetBulkOperation` and `SmbResellerListBulkOperations` on `Client`, with `SmbResellerCreateBulkOperationWithBody`. Adds the matching `WithResponse` methods on `ClientWithResponses`, and the params, request, response and parse types.
