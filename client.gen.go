@@ -793,99 +793,6 @@ func (e AgentChatResponsePartType) Valid() bool {
 	}
 }
 
-// Defines values for AgentConversationTicketPriority.
-const (
-	AgentConversationTicketPriorityHigh   AgentConversationTicketPriority = "high"
-	AgentConversationTicketPriorityLow    AgentConversationTicketPriority = "low"
-	AgentConversationTicketPriorityMedium AgentConversationTicketPriority = "medium"
-	AgentConversationTicketPriorityUrgent AgentConversationTicketPriority = "urgent"
-)
-
-// Valid indicates whether the value is a known member of the AgentConversationTicketPriority enum.
-func (e AgentConversationTicketPriority) Valid() bool {
-	switch e {
-	case AgentConversationTicketPriorityHigh:
-		return true
-	case AgentConversationTicketPriorityLow:
-		return true
-	case AgentConversationTicketPriorityMedium:
-		return true
-	case AgentConversationTicketPriorityUrgent:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AgentConversationTicketSortBy.
-const (
-	AgentConversationTicketSortByCreatedAt    AgentConversationTicketSortBy = "created_at"
-	AgentConversationTicketSortByLastReported AgentConversationTicketSortBy = "last_reported"
-	AgentConversationTicketSortByPriority     AgentConversationTicketSortBy = "priority"
-)
-
-// Valid indicates whether the value is a known member of the AgentConversationTicketSortBy enum.
-func (e AgentConversationTicketSortBy) Valid() bool {
-	switch e {
-	case AgentConversationTicketSortByCreatedAt:
-		return true
-	case AgentConversationTicketSortByLastReported:
-		return true
-	case AgentConversationTicketSortByPriority:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AgentConversationTicketSource.
-const (
-	AgentConversationTicketSourceAgent  AgentConversationTicketSource = "agent"
-	AgentConversationTicketSourceManual AgentConversationTicketSource = "manual"
-	AgentConversationTicketSourceQa     AgentConversationTicketSource = "qa"
-)
-
-// Valid indicates whether the value is a known member of the AgentConversationTicketSource enum.
-func (e AgentConversationTicketSource) Valid() bool {
-	switch e {
-	case AgentConversationTicketSourceAgent:
-		return true
-	case AgentConversationTicketSourceManual:
-		return true
-	case AgentConversationTicketSourceQa:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AgentConversationTicketStatus.
-const (
-	AgentConversationTicketStatusCancelled  AgentConversationTicketStatus = "cancelled"
-	AgentConversationTicketStatusInProgress AgentConversationTicketStatus = "in_progress"
-	AgentConversationTicketStatusMerged     AgentConversationTicketStatus = "merged"
-	AgentConversationTicketStatusOpen       AgentConversationTicketStatus = "open"
-	AgentConversationTicketStatusResolved   AgentConversationTicketStatus = "resolved"
-)
-
-// Valid indicates whether the value is a known member of the AgentConversationTicketStatus enum.
-func (e AgentConversationTicketStatus) Valid() bool {
-	switch e {
-	case AgentConversationTicketStatusCancelled:
-		return true
-	case AgentConversationTicketStatusInProgress:
-		return true
-	case AgentConversationTicketStatusMerged:
-		return true
-	case AgentConversationTicketStatusOpen:
-		return true
-	case AgentConversationTicketStatusResolved:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AgentDefinitionSource.
 const (
 	AgentDefinitionSourceApi       AgentDefinitionSource = "api"
@@ -964,6 +871,99 @@ const (
 func (e AgentFailureResponseExampleType) Valid() bool {
 	switch e {
 	case AgentFailureResponseExampleTypeFailure:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentIssuePriority.
+const (
+	AgentIssuePriorityHigh   AgentIssuePriority = "high"
+	AgentIssuePriorityLow    AgentIssuePriority = "low"
+	AgentIssuePriorityMedium AgentIssuePriority = "medium"
+	AgentIssuePriorityUrgent AgentIssuePriority = "urgent"
+)
+
+// Valid indicates whether the value is a known member of the AgentIssuePriority enum.
+func (e AgentIssuePriority) Valid() bool {
+	switch e {
+	case AgentIssuePriorityHigh:
+		return true
+	case AgentIssuePriorityLow:
+		return true
+	case AgentIssuePriorityMedium:
+		return true
+	case AgentIssuePriorityUrgent:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentIssueSortBy.
+const (
+	AgentIssueSortByCreatedAt    AgentIssueSortBy = "created_at"
+	AgentIssueSortByLastReported AgentIssueSortBy = "last_reported"
+	AgentIssueSortByPriority     AgentIssueSortBy = "priority"
+)
+
+// Valid indicates whether the value is a known member of the AgentIssueSortBy enum.
+func (e AgentIssueSortBy) Valid() bool {
+	switch e {
+	case AgentIssueSortByCreatedAt:
+		return true
+	case AgentIssueSortByLastReported:
+		return true
+	case AgentIssueSortByPriority:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentIssueSource.
+const (
+	AgentIssueSourceAgent  AgentIssueSource = "agent"
+	AgentIssueSourceManual AgentIssueSource = "manual"
+	AgentIssueSourceQa     AgentIssueSource = "qa"
+)
+
+// Valid indicates whether the value is a known member of the AgentIssueSource enum.
+func (e AgentIssueSource) Valid() bool {
+	switch e {
+	case AgentIssueSourceAgent:
+		return true
+	case AgentIssueSourceManual:
+		return true
+	case AgentIssueSourceQa:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AgentIssueStatus.
+const (
+	AgentIssueStatusCancelled  AgentIssueStatus = "cancelled"
+	AgentIssueStatusInProgress AgentIssueStatus = "in_progress"
+	AgentIssueStatusMerged     AgentIssueStatus = "merged"
+	AgentIssueStatusOpen       AgentIssueStatus = "open"
+	AgentIssueStatusResolved   AgentIssueStatus = "resolved"
+)
+
+// Valid indicates whether the value is a known member of the AgentIssueStatus enum.
+func (e AgentIssueStatus) Valid() bool {
+	switch e {
+	case AgentIssueStatusCancelled:
+		return true
+	case AgentIssueStatusInProgress:
+		return true
+	case AgentIssueStatusMerged:
+		return true
+	case AgentIssueStatusOpen:
+		return true
+	case AgentIssueStatusResolved:
 		return true
 	default:
 		return false
@@ -11473,6 +11473,30 @@ func (e InvoiceResponseModelPaymentIntentStatusses) Valid() bool {
 	}
 }
 
+// Defines values for IssueSearchMatchField.
+const (
+	IssueSearchMatchFieldComment     IssueSearchMatchField = "comment"
+	IssueSearchMatchFieldDescription IssueSearchMatchField = "description"
+	IssueSearchMatchFieldTitle       IssueSearchMatchField = "title"
+	IssueSearchMatchFieldTurnComment IssueSearchMatchField = "turn_comment"
+)
+
+// Valid indicates whether the value is a known member of the IssueSearchMatchField enum.
+func (e IssueSearchMatchField) Valid() bool {
+	switch e {
+	case IssueSearchMatchFieldComment:
+		return true
+	case IssueSearchMatchFieldDescription:
+		return true
+	case IssueSearchMatchFieldTitle:
+		return true
+	case IssueSearchMatchFieldTurnComment:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for KnowledgeBaseBulkDeleteSuccessfulResponseModelStatus.
 const (
 	KnowledgeBaseBulkDeleteSuccessfulResponseModelStatusSuccess KnowledgeBaseBulkDeleteSuccessfulResponseModelStatus = "success"
@@ -19495,30 +19519,6 @@ func (e TicketSLAStatus) Valid() bool {
 	}
 }
 
-// Defines values for TicketSearchMatchField.
-const (
-	TicketSearchMatchFieldComment     TicketSearchMatchField = "comment"
-	TicketSearchMatchFieldDescription TicketSearchMatchField = "description"
-	TicketSearchMatchFieldTitle       TicketSearchMatchField = "title"
-	TicketSearchMatchFieldTurnComment TicketSearchMatchField = "turn_comment"
-)
-
-// Valid indicates whether the value is a known member of the TicketSearchMatchField enum.
-func (e TicketSearchMatchField) Valid() bool {
-	switch e {
-	case TicketSearchMatchFieldComment:
-		return true
-	case TicketSearchMatchFieldDescription:
-		return true
-	case TicketSearchMatchFieldTitle:
-		return true
-	case TicketSearchMatchFieldTurnComment:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for TicketSecondaryAssigneeChangedEventResponseType.
 const (
 	TicketSecondaryAssigneeChangedEventResponseTypeSecondaryAssigneeChanged TicketSecondaryAssigneeChangedEventResponseType = "secondary_assignee_changed"
@@ -23032,6 +23032,27 @@ func (e WidgetPlacement) Valid() bool {
 	}
 }
 
+// Defines values for WidgetStartCollapsed.
+const (
+	WidgetStartCollapsedAlways WidgetStartCollapsed = "always"
+	WidgetStartCollapsedMobile WidgetStartCollapsed = "mobile"
+	WidgetStartCollapsedNever  WidgetStartCollapsed = "never"
+)
+
+// Valid indicates whether the value is a known member of the WidgetStartCollapsed enum.
+func (e WidgetStartCollapsed) Valid() bool {
+	switch e {
+	case WidgetStartCollapsedAlways:
+		return true
+	case WidgetStartCollapsedMobile:
+		return true
+	case WidgetStartCollapsedNever:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for WorkflowEndNodeModelInputType.
 const (
 	WorkflowEndNodeModelInputTypeEnd WorkflowEndNodeModelInputType = "end"
@@ -25930,6 +25951,12 @@ type AddChapterResponseModel struct {
 	Chapter ChapterWithContentResponseModel `json:"chapter"`
 }
 
+// AddIssueCommentRequestModel defines model for AddIssueCommentRequestModel.
+type AddIssueCommentRequestModel struct {
+	// Comment A comment discussing how to resolve the agent issue.
+	Comment string `json:"comment"`
+}
+
 // AddKnowledgeBaseResponseModel defines model for AddKnowledgeBaseResponseModel.
 type AddKnowledgeBaseResponseModel struct {
 	// FolderPath The folder path segments leading to this entity, from root to parent folder.
@@ -25985,12 +26012,6 @@ type AddPronunciationDictionaryResponseModel struct {
 
 // AddPronunciationDictionaryResponseModelPermissionOnResource defines model for AddPronunciationDictionaryResponseModel.PermissionOnResource.
 type AddPronunciationDictionaryResponseModelPermissionOnResource string
-
-// AddTicketCommentRequestModel defines model for AddTicketCommentRequestModel.
-type AddTicketCommentRequestModel struct {
-	// Comment A comment discussing how to resolve the agent issue.
-	Comment string `json:"comment"`
-}
 
 // AddTurnCommentRequestModel defines model for AddTurnCommentRequestModel.
 type AddTurnCommentRequestModel struct {
@@ -26388,55 +26409,6 @@ type AgentConfigOverrideConfig struct {
 	Prompt *PromptAgentAPIModelOverrideConfig `json:"prompt,omitempty"`
 }
 
-// AgentConversationTicketPriority defines model for AgentConversationTicketPriority.
-type AgentConversationTicketPriority string
-
-// AgentConversationTicketResponseModel defines model for AgentConversationTicketResponseModel.
-type AgentConversationTicketResponseModel struct {
-	AgentId           string   `json:"agent_id"`
-	AgentqaTicketId   string   `json:"agentqa_ticket_id"`
-	AssigneeUserId    *string  `json:"assignee_user_id"`
-	ConversationIds   []string `json:"conversation_ids"`
-	CreatedAtUnixSecs int      `json:"created_at_unix_secs"`
-	FirstSeenUnixSecs *int     `json:"first_seen_unix_secs"`
-
-	// IssueType Always null. Issue types are labels, written as `issue_type:<value>`.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	IssueType        any      `json:"issue_type,omitempty"`
-	Labels           []string `json:"labels"`
-	LastSeenUnixSecs *int     `json:"last_seen_unix_secs"`
-
-	// MergedIntoTicketId The agent issue this one was merged into, set while its status is 'merged'.
-	MergedIntoTicketId *string                             `json:"merged_into_ticket_id,omitempty"`
-	NeedsClustering    bool                                `json:"needs_clustering"`
-	OwnerUserId        string                              `json:"owner_user_id"`
-	Priority           *AgentConversationTicketPriority    `json:"priority"`
-	PriorityChanges    []TicketPriorityChangeResponseModel `json:"priority_changes"`
-	QaComment          *string                             `json:"qa_comment"`
-
-	// SearchMatch Where the list's `search` query matched. Set only on searched lists.
-	SearchMatch    *TicketSearchMatchResponseModel   `json:"search_match,omitempty"`
-	Source         AgentConversationTicketSource     `json:"source"`
-	Status         AgentConversationTicketStatus     `json:"status"`
-	StatusChanges  []TicketStatusChangeResponseModel `json:"status_changes"`
-	TicketComments []TicketCommentResponseModel      `json:"ticket_comments"`
-
-	// Title One-line headline for the agent issue. None only on issues created before titles existed.
-	Title             *string                    `json:"title"`
-	TurnComments      []TurnCommentResponseModel `json:"turn_comments"`
-	UpdatedAtUnixSecs int                        `json:"updated_at_unix_secs"`
-	WorkspaceId       string                     `json:"workspace_id"`
-}
-
-// AgentConversationTicketSortBy defines model for AgentConversationTicketSortBy.
-type AgentConversationTicketSortBy string
-
-// AgentConversationTicketSource defines model for AgentConversationTicketSource.
-type AgentConversationTicketSource string
-
-// AgentConversationTicketStatus defines model for AgentConversationTicketStatus.
-type AgentConversationTicketStatus string
-
 // AgentDefinitionSource defines model for AgentDefinitionSource.
 type AgentDefinitionSource string
 
@@ -26532,6 +26504,69 @@ type AgentHoldAudioConfig struct {
 	// SizeBytes Size of the uploaded clip in bytes
 	SizeBytes int `json:"size_bytes"`
 }
+
+// AgentIssuePriority defines model for AgentIssuePriority.
+type AgentIssuePriority string
+
+// AgentIssueResponseModel defines model for AgentIssueResponseModel.
+type AgentIssueResponseModel struct {
+	AgentId string `json:"agent_id"`
+
+	// AgentqaTicketId Deprecated: use `issue_id`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	AgentqaTicketId string  `json:"agentqa_ticket_id"`
+	AssigneeUserId  *string `json:"assignee_user_id"`
+
+	// Comments Discussion of how to resolve the agent issue, oldest first.
+	Comments          []IssueCommentResponseModel `json:"comments"`
+	ConversationIds   []string                    `json:"conversation_ids"`
+	CreatedAtUnixSecs int                         `json:"created_at_unix_secs"`
+	FirstSeenUnixSecs *int                        `json:"first_seen_unix_secs"`
+	IssueId           string                      `json:"issue_id"`
+
+	// IssueType Always null. Issue types are labels, written as `issue_type:<value>`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	IssueType        any      `json:"issue_type,omitempty"`
+	Labels           []string `json:"labels"`
+	LastSeenUnixSecs *int     `json:"last_seen_unix_secs"`
+
+	// MergedIntoIssueId The agent issue this one was merged into, set while its status is 'merged'.
+	MergedIntoIssueId *string `json:"merged_into_issue_id,omitempty"`
+
+	// MergedIntoTicketId Deprecated: use `merged_into_issue_id`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	MergedIntoTicketId *string                            `json:"merged_into_ticket_id,omitempty"`
+	NeedsClustering    bool                               `json:"needs_clustering"`
+	OwnerUserId        string                             `json:"owner_user_id"`
+	Priority           *AgentIssuePriority                `json:"priority"`
+	PriorityChanges    []IssuePriorityChangeResponseModel `json:"priority_changes"`
+	QaComment          *string                            `json:"qa_comment"`
+
+	// SearchMatch Where the list's `search` query matched. Set only on searched lists.
+	SearchMatch   *IssueSearchMatchResponseModel   `json:"search_match,omitempty"`
+	Source        AgentIssueSource                 `json:"source"`
+	Status        AgentIssueStatus                 `json:"status"`
+	StatusChanges []IssueStatusChangeResponseModel `json:"status_changes"`
+
+	// TicketComments Deprecated: use `comments`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	TicketComments []IssueCommentResponseModel `json:"ticket_comments"`
+
+	// Title One-line headline for the agent issue. None only on issues created before titles existed.
+	Title             *string                    `json:"title"`
+	TurnComments      []TurnCommentResponseModel `json:"turn_comments"`
+	UpdatedAtUnixSecs int                        `json:"updated_at_unix_secs"`
+	WorkspaceId       string                     `json:"workspace_id"`
+}
+
+// AgentIssueSortBy defines model for AgentIssueSortBy.
+type AgentIssueSortBy string
+
+// AgentIssueSource defines model for AgentIssueSource.
+type AgentIssueSource string
+
+// AgentIssueStatus defines model for AgentIssueStatus.
+type AgentIssueStatus string
 
 // AgentKnowledgeBaseRagChunkResponseModel defines model for AgentKnowledgeBaseRagChunkResponseModel.
 type AgentKnowledgeBaseRagChunkResponseModel struct {
@@ -29422,6 +29457,9 @@ type BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost struct {
 	// Description Optional longer description for reviewers.
 	Description *string `json:"description,omitempty"`
 
+	// IssueId Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+	IssueId *string `json:"issue_id,omitempty"`
+
 	// RequestedReviewerUserIds User IDs to request a review from.
 	RequestedReviewerUserIds *[]string `json:"requested_reviewer_user_ids,omitempty"`
 
@@ -29434,7 +29472,8 @@ type BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost struct {
 	// Title Short title for the merge_proposal.
 	Title string `json:"title"`
 
-	// TriageTicketId Issue of this agent that the merge_proposal resolves. Merging it resolves the issue if still open.
+	// TriageTicketId Deprecated: use `issue_id`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	TriageTicketId *string `json:"triage_ticket_id,omitempty"`
 }
 
@@ -33742,7 +33781,10 @@ type ConvAIWebhooks struct {
 	Events *[]WebhookEventType `json:"events,omitempty"`
 
 	// ExcludeTranscript When true, JSON post-call transcription webhooks omit the turn-by-turn transcript. Analysis, metadata, and other conversation fields are still sent. Ignored for OpenTelemetry transcript format.
-	ExcludeTranscript *bool   `json:"exclude_transcript,omitempty"`
+	ExcludeTranscript *bool `json:"exclude_transcript,omitempty"`
+
+	// IncludeEnvelope When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.
+	IncludeEnvelope   *bool   `json:"include_envelope,omitempty"`
 	PostCallWebhookId *string `json:"post_call_webhook_id,omitempty"`
 
 	// SendAudio DEPRECATED: Use 'events' field instead. Whether to send audio data with post-call webhooks for ConvAI conversations
@@ -35092,13 +35134,13 @@ type CreateAgentConversationResponse struct {
 	ConversationId string `json:"conversation_id"`
 }
 
-// CreateAgentConversationTicketRequestModel defines model for CreateAgentConversationTicketRequestModel.
-type CreateAgentConversationTicketRequestModel struct {
+// CreateAgentIssueRequestModel defines model for CreateAgentIssueRequestModel.
+type CreateAgentIssueRequestModel struct {
 	// ConversationId Conversation this agent issue is about.
 	ConversationId string `json:"conversation_id"`
 
 	// Priority How urgently the agent issue needs attention. If the conversation already has an open issue, it is raised to this priority when lower.
-	Priority *AgentConversationTicketPriority `json:"priority,omitempty"`
+	Priority *AgentIssuePriority `json:"priority,omitempty"`
 
 	// QaComment The problem this agent issue is about, covering the whole conversation rather than a single turn.
 	QaComment *string `json:"qa_comment,omitempty"`
@@ -35350,10 +35392,10 @@ type CreateMTLSAuthRequest struct {
 // CreateMTLSAuthRequestAuthType defines model for CreateMTLSAuthRequest.AuthType.
 type CreateMTLSAuthRequestAuthType string
 
-// CreateManualTicketRequestModel defines model for CreateManualTicketRequestModel.
-type CreateManualTicketRequestModel struct {
+// CreateManualIssueRequestModel defines model for CreateManualIssueRequestModel.
+type CreateManualIssueRequestModel struct {
 	// Priority How urgently the agent issue needs attention.
-	Priority *AgentConversationTicketPriority `json:"priority,omitempty"`
+	Priority *AgentIssuePriority `json:"priority,omitempty"`
 
 	// QaComment What the agent issue is about, e.g. a follow-up task for the agent.
 	QaComment string `json:"qa_comment"`
@@ -38981,17 +39023,20 @@ type GetAgentConfigParams struct {
 // GetAgentConfigParamsSmbToolType defines model for GetAgentConfigParams.SmbToolType.
 type GetAgentConfigParamsSmbToolType string
 
-// GetAgentConversationTicketsPageResponseModel defines model for GetAgentConversationTicketsPageResponseModel.
-type GetAgentConversationTicketsPageResponseModel struct {
-	AgentConversationTickets []AgentConversationTicketResponseModel `json:"agent_conversation_tickets"`
-	HasMore                  bool                                   `json:"has_more"`
-	NextCursor               *string                                `json:"next_cursor,omitempty"`
-}
-
 // GetAgentEmbedResponseModel defines model for GetAgentEmbedResponseModel.
 type GetAgentEmbedResponseModel struct {
 	AgentId      string                    `json:"agent_id"`
 	WidgetConfig WidgetConfigResponseModel `json:"widget_config"`
+}
+
+// GetAgentIssuesPageResponseModel defines model for GetAgentIssuesPageResponseModel.
+type GetAgentIssuesPageResponseModel struct {
+	// AgentConversationTickets Deprecated: use `issues`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	AgentConversationTickets []AgentIssueResponseModel `json:"agent_conversation_tickets"`
+	HasMore                  bool                      `json:"has_more"`
+	Issues                   []AgentIssueResponseModel `json:"issues"`
+	NextCursor               *string                   `json:"next_cursor,omitempty"`
 }
 
 // GetAgentKnowledgebaseSizeResponseModel defines model for GetAgentKnowledgebaseSizeResponseModel.
@@ -40768,6 +40813,48 @@ type InvoiceResponseModelPaymentIntentStatus string
 
 // InvoiceResponseModelPaymentIntentStatusses defines model for InvoiceResponseModel.PaymentIntentStatusses.
 type InvoiceResponseModelPaymentIntentStatusses string
+
+// IssueCommentResponseModel defines model for IssueCommentResponseModel.
+type IssueCommentResponseModel struct {
+	Comment           string  `json:"comment"`
+	CreatedAtUnixSecs int     `json:"created_at_unix_secs"`
+	OwnerUserId       *string `json:"owner_user_id"`
+}
+
+// IssuePriorityChangeResponseModel defines model for IssuePriorityChangeResponseModel.
+type IssuePriorityChangeResponseModel struct {
+	ChangedAtUnixSecs int                 `json:"changed_at_unix_secs"`
+	ChangedByUserId   string              `json:"changed_by_user_id"`
+	Priority          *AgentIssuePriority `json:"priority"`
+}
+
+// IssueSearchMatchField defines model for IssueSearchMatchField.
+type IssueSearchMatchField string
+
+// IssueSearchMatchResponseModel defines model for IssueSearchMatchResponseModel.
+type IssueSearchMatchResponseModel struct {
+	// Field Which of the agent issue's texts matched.
+	Field IssueSearchMatchField `json:"field"`
+
+	// HighlightEnd Exclusive end offset of the match in `snippet`.
+	HighlightEnd int `json:"highlight_end"`
+
+	// HighlightStart Offset of the match in `snippet`.
+	HighlightStart int `json:"highlight_start"`
+
+	// Snippet Whitespace-collapsed excerpt around the match, with an ellipsis where it was cut.
+	Snippet string `json:"snippet"`
+
+	// TurnIndex The commented turn, set when `field` is 'turn_comment'.
+	TurnIndex *int `json:"turn_index,omitempty"`
+}
+
+// IssueStatusChangeResponseModel defines model for IssueStatusChangeResponseModel.
+type IssueStatusChangeResponseModel struct {
+	ChangedAtUnixSecs int              `json:"changed_at_unix_secs"`
+	ChangedByUserId   *string          `json:"changed_by_user_id"`
+	Status            AgentIssueStatus `json:"status"`
+}
 
 // ItemId defines model for ItemId.
 type ItemId = string
@@ -42859,10 +42946,14 @@ type MediaGenerationResponse struct {
 // MediaId defines model for MediaId.
 type MediaId = string
 
-// MergeAgentConversationTicketsRequestModel defines model for MergeAgentConversationTicketsRequestModel.
-type MergeAgentConversationTicketsRequestModel struct {
-	// SourceTicketIds Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
-	SourceTicketIds []string `json:"source_ticket_ids"`
+// MergeAgentIssuesRequestModel defines model for MergeAgentIssuesRequestModel.
+type MergeAgentIssuesRequestModel struct {
+	// SourceIssueIds Open issues of the same agent to fold into this one. They are kept with status 'merged', pointing at this issue.
+	SourceIssueIds []string `json:"source_issue_ids"`
+
+	// SourceTicketIds Deprecated: use `source_issue_ids`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	SourceTicketIds *[]string `json:"source_ticket_ids,omitempty"`
 }
 
 // MergePreviewResponseModel defines model for MergePreviewResponseModel.
@@ -44055,19 +44146,19 @@ type PairedLanguagesResponse struct {
 // PairedLanguagesResponseKind Indicates this response contains source-to-destination language pairs.
 type PairedLanguagesResponseKind string
 
-// PatchAgentConversationTicketRequestModel defines model for PatchAgentConversationTicketRequestModel.
-type PatchAgentConversationTicketRequestModel struct {
+// PatchAgentIssueRequestModel defines model for PatchAgentIssueRequestModel.
+type PatchAgentIssueRequestModel struct {
 	// AssigneeUserId If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.
 	AssigneeUserId *string `json:"assignee_user_id,omitempty"`
 
 	// Priority If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
-	Priority *AgentConversationTicketPriority `json:"priority,omitempty"`
+	Priority *AgentIssuePriority `json:"priority,omitempty"`
 
 	// QaComment If provided, updates the agent issue's description. Omit to leave unchanged.
 	QaComment *string `json:"qa_comment,omitempty"`
 
 	// Status If provided, updates the agent issue's status. Omit to leave unchanged.
-	Status *AgentConversationTicketStatus `json:"status,omitempty"`
+	Status *AgentIssueStatus `json:"status,omitempty"`
 
 	// Title If provided, updates the agent issue's title. Omit to leave unchanged.
 	Title *string `json:"title,omitempty"`
@@ -52196,13 +52287,6 @@ type TicketAssigneeChangedEventResponse_Author struct {
 // TicketAssigneeChangedEventResponseType defines model for TicketAssigneeChangedEventResponse.Type.
 type TicketAssigneeChangedEventResponseType string
 
-// TicketCommentResponseModel defines model for TicketCommentResponseModel.
-type TicketCommentResponseModel struct {
-	Comment           string  `json:"comment"`
-	CreatedAtUnixSecs int     `json:"created_at_unix_secs"`
-	OwnerUserId       *string `json:"owner_user_id"`
-}
-
 // TicketCreatedEventResponse defines model for TicketCreatedEventResponse.
 type TicketCreatedEventResponse struct {
 	Author            TicketCreatedEventResponse_Author `json:"author"`
@@ -52367,13 +52451,6 @@ type TicketMessageEventResponseType string
 // TicketPriority defines model for TicketPriority.
 type TicketPriority string
 
-// TicketPriorityChangeResponseModel defines model for TicketPriorityChangeResponseModel.
-type TicketPriorityChangeResponseModel struct {
-	ChangedAtUnixSecs int                              `json:"changed_at_unix_secs"`
-	ChangedByUserId   string                           `json:"changed_by_user_id"`
-	Priority          *AgentConversationTicketPriority `json:"priority"`
-}
-
 // TicketPriorityChangedEventResponse defines model for TicketPriorityChangedEventResponse.
 type TicketPriorityChangedEventResponse struct {
 	After             *TicketPriority                           `json:"after"`
@@ -52476,27 +52553,6 @@ type TicketSLASummaryResponse struct {
 	StartedAtUnixSecs int       `json:"started_at_unix_secs"`
 }
 
-// TicketSearchMatchField defines model for TicketSearchMatchField.
-type TicketSearchMatchField string
-
-// TicketSearchMatchResponseModel defines model for TicketSearchMatchResponseModel.
-type TicketSearchMatchResponseModel struct {
-	// Field Which of the agent issue's texts matched.
-	Field TicketSearchMatchField `json:"field"`
-
-	// HighlightEnd Exclusive end offset of the match in `snippet`.
-	HighlightEnd int `json:"highlight_end"`
-
-	// HighlightStart Offset of the match in `snippet`.
-	HighlightStart int `json:"highlight_start"`
-
-	// Snippet Whitespace-collapsed excerpt around the match, with an ellipsis where it was cut.
-	Snippet string `json:"snippet"`
-
-	// TurnIndex The commented turn, set when `field` is 'turn_comment'.
-	TurnIndex *int `json:"turn_index,omitempty"`
-}
-
 // TicketSecondaryAssigneeChangedEventResponse defines model for TicketSecondaryAssigneeChangedEventResponse.
 type TicketSecondaryAssigneeChangedEventResponse struct {
 	After *struct {
@@ -52525,13 +52581,6 @@ type TicketSortBy string
 
 // TicketStatus defines model for TicketStatus.
 type TicketStatus string
-
-// TicketStatusChangeResponseModel defines model for TicketStatusChangeResponseModel.
-type TicketStatusChangeResponseModel struct {
-	ChangedAtUnixSecs int                           `json:"changed_at_unix_secs"`
-	ChangedByUserId   *string                       `json:"changed_by_user_id"`
-	Status            AgentConversationTicketStatus `json:"status"`
-}
 
 // TicketStatusChangedEventResponse defines model for TicketStatusChangedEventResponse.
 type TicketStatusChangedEventResponse struct {
@@ -54613,6 +54662,9 @@ type UserResponseModel struct {
 	// CreatedAt The unix timestamp of the user's creation. 0 if the user was created before the unix timestamp was added.
 	CreatedAt int `json:"created_at"`
 
+	// Email Email address of the user.
+	Email string `json:"email"`
+
 	// FirstName First name of the user.
 	FirstName *string `json:"first_name,omitempty"`
 
@@ -54631,6 +54683,9 @@ type UserResponseModel struct {
 
 	// PartnerstackPartnerDefaultLink The Partnerstack partner default link of the user.
 	PartnerstackPartnerDefaultLink *string `json:"partnerstack_partner_default_link,omitempty"`
+
+	// Picture URL of the photo from the user's sign-in provider, such as Google. Null unless requested with `include_picture`, and when there is none or it can't be read.
+	Picture *string `json:"picture,omitempty"`
 
 	// ReferralLinkCode The referral link code of the user.
 	ReferralLinkCode *string `json:"referral_link_code,omitempty"`
@@ -56315,6 +56370,9 @@ type WidgetConfigInput struct {
 	// StartCallText The start call text of the widget
 	StartCallText *string `json:"start_call_text,omitempty"`
 
+	// StartCollapsed Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always
+	StartCollapsed *WidgetStartCollapsed `json:"start_collapsed,omitempty"`
+
 	// StripAudioTags Whether to strip audio markup from messages.
 	StripAudioTags *bool `json:"strip_audio_tags,omitempty"`
 
@@ -56485,6 +56543,9 @@ type WidgetConfigOutput struct {
 	// StartCallText The start call text of the widget
 	StartCallText *string `json:"start_call_text,omitempty"`
 
+	// StartCollapsed Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always
+	StartCollapsed *WidgetStartCollapsed `json:"start_collapsed,omitempty"`
+
 	// StripAudioTags Whether to strip audio markup from messages.
 	StripAudioTags *bool `json:"strip_audio_tags,omitempty"`
 
@@ -56654,6 +56715,9 @@ type WidgetConfigResponseModel struct {
 	// StartCallText The start call text of the widget
 	StartCallText *string `json:"start_call_text,omitempty"`
 
+	// StartCollapsed Whether the launcher starts as just the agent's logo: never, on screens under 768px wide, or always
+	StartCollapsed *WidgetStartCollapsed `json:"start_collapsed,omitempty"`
+
 	// StripAudioTags Whether to strip audio markup from messages.
 	StripAudioTags *bool `json:"strip_audio_tags,omitempty"`
 
@@ -56767,6 +56831,9 @@ type WidgetLayout string
 
 // WidgetPlacement defines model for WidgetPlacement.
 type WidgetPlacement string
+
+// WidgetStartCollapsed defines model for WidgetStartCollapsed.
+type WidgetStartCollapsed string
 
 // WidgetStyles defines model for WidgetStyles.
 type WidgetStyles struct {
@@ -58766,6 +58833,64 @@ type PostAgentHoldAudioRouteParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// ListAgentIssuesRouteParams defines parameters for ListAgentIssuesRoute.
+type ListAgentIssuesRouteParams struct {
+	// PageSize How many agent issues to return. Can not exceed 100.
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// ConversationId Filter agent issues by conversation id.
+	ConversationId *string `form:"conversation_id,omitempty" json:"conversation_id,omitempty"`
+
+	// Status Filter agent issues by status.
+	Status *AgentIssueStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Sources Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+	Sources *[]AgentIssueSource `form:"sources,omitempty" json:"sources,omitempty"`
+
+	// Priorities Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+	Priorities *[]AgentIssuePriority `form:"priorities,omitempty" json:"priorities,omitempty"`
+
+	// SortBy Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+	SortBy *AgentIssueSortBy `form:"sort_by,omitempty" json:"sort_by,omitempty"`
+
+	// OwnerUserId Filter agent issues by creator. Use 'agent' for agent-raised issues.
+	OwnerUserId *string `form:"owner_user_id,omitempty" json:"owner_user_id,omitempty"`
+
+	// AssigneeUserId Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
+	AssigneeUserId *string `form:"assignee_user_id,omitempty" json:"assignee_user_id,omitempty"`
+
+	// Label Filter agent issues by an exact label.
+	Label *string `form:"label,omitempty" json:"label,omitempty"`
+
+	// MergedIntoIssueId Filter agent issues merged into this issue.
+	MergedIntoIssueId *string `form:"merged_into_issue_id,omitempty" json:"merged_into_issue_id,omitempty"`
+
+	// MergedIntoTicketId Deprecated: use `merged_into_issue_id`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	MergedIntoTicketId *string `form:"merged_into_ticket_id,omitempty" json:"merged_into_ticket_id,omitempty"`
+
+	// Search Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// Cursor Used for fetching next page. Cursor is returned in the response.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// CreateManualAgentIssueRouteParams defines parameters for CreateManualAgentIssueRoute.
+type CreateManualAgentIssueRouteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// GetAgentIssueAssignableUsersRouteParams defines parameters for GetAgentIssueAssignableUsersRoute.
+type GetAgentIssueAssignableUsersRouteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // QueryAgentKnowledgeBaseRagRouteParams defines parameters for QueryAgentKnowledgeBaseRagRoute.
 type QueryAgentKnowledgeBaseRagRouteParams struct {
 	// BranchId The ID of the branch to use
@@ -58907,16 +59032,16 @@ type ListAgentConversationTicketsRouteParams struct {
 	ConversationId *string `form:"conversation_id,omitempty" json:"conversation_id,omitempty"`
 
 	// Status Filter agent issues by status.
-	Status *AgentConversationTicketStatus `form:"status,omitempty" json:"status,omitempty"`
+	Status *AgentIssueStatus `form:"status,omitempty" json:"status,omitempty"`
 
 	// Sources Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
-	Sources *[]AgentConversationTicketSource `form:"sources,omitempty" json:"sources,omitempty"`
+	Sources *[]AgentIssueSource `form:"sources,omitempty" json:"sources,omitempty"`
 
 	// Priorities Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
-	Priorities *[]AgentConversationTicketPriority `form:"priorities,omitempty" json:"priorities,omitempty"`
+	Priorities *[]AgentIssuePriority `form:"priorities,omitempty" json:"priorities,omitempty"`
 
 	// SortBy Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
-	SortBy *AgentConversationTicketSortBy `form:"sort_by,omitempty" json:"sort_by,omitempty"`
+	SortBy *AgentIssueSortBy `form:"sort_by,omitempty" json:"sort_by,omitempty"`
 
 	// OwnerUserId Filter agent issues by creator. Use 'agent' for agent-raised issues.
 	OwnerUserId *string `form:"owner_user_id,omitempty" json:"owner_user_id,omitempty"`
@@ -58927,7 +59052,11 @@ type ListAgentConversationTicketsRouteParams struct {
 	// Label Filter agent issues by an exact label.
 	Label *string `form:"label,omitempty" json:"label,omitempty"`
 
-	// MergedIntoTicketId Filter agent issues merged into this issue.
+	// MergedIntoIssueId Filter agent issues merged into this issue.
+	MergedIntoIssueId *string `form:"merged_into_issue_id,omitempty" json:"merged_into_issue_id,omitempty"`
+
+	// MergedIntoTicketId Deprecated: use `merged_into_issue_id`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	MergedIntoTicketId *string `form:"merged_into_ticket_id,omitempty" json:"merged_into_ticket_id,omitempty"`
 
 	// Search Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -59737,6 +59866,97 @@ type DeleteEnvironmentParams struct {
 
 // HandleExotelOutboundCallParams defines parameters for HandleExotelOutboundCall.
 type HandleExotelOutboundCallParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// ListWorkspaceAgentIssuesRouteParams defines parameters for ListWorkspaceAgentIssuesRoute.
+type ListWorkspaceAgentIssuesRouteParams struct {
+	// PageSize How many agent issues to return. Can not exceed 100.
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// AgentId Only issues for this agent.
+	AgentId *string `form:"agent_id,omitempty" json:"agent_id,omitempty"`
+
+	// ConversationId Filter agent issues by conversation id.
+	ConversationId *string `form:"conversation_id,omitempty" json:"conversation_id,omitempty"`
+
+	// Status Filter agent issues by status.
+	Status *AgentIssueStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// Sources Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
+	Sources *[]AgentIssueSource `form:"sources,omitempty" json:"sources,omitempty"`
+
+	// Priorities Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
+	Priorities *[]AgentIssuePriority `form:"priorities,omitempty" json:"priorities,omitempty"`
+
+	// SortBy Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
+	SortBy *AgentIssueSortBy `form:"sort_by,omitempty" json:"sort_by,omitempty"`
+
+	// OwnerUserId Filter agent issues by creator. Use 'agent' for agent-raised issues.
+	OwnerUserId *string `form:"owner_user_id,omitempty" json:"owner_user_id,omitempty"`
+
+	// AssigneeUserId Filter agent issues by assignee. Use 'unassigned' for issues with no assignee.
+	AssigneeUserId *string `form:"assignee_user_id,omitempty" json:"assignee_user_id,omitempty"`
+
+	// Label Filter agent issues by an exact label.
+	Label *string `form:"label,omitempty" json:"label,omitempty"`
+
+	// MergedIntoIssueId Filter agent issues merged into this issue.
+	MergedIntoIssueId *string `form:"merged_into_issue_id,omitempty" json:"merged_into_issue_id,omitempty"`
+
+	// MergedIntoTicketId Deprecated: use `merged_into_issue_id`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	MergedIntoTicketId *string `form:"merged_into_ticket_id,omitempty" json:"merged_into_ticket_id,omitempty"`
+
+	// Search Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
+	Search *string `form:"search,omitempty" json:"search,omitempty"`
+
+	// Cursor Used for fetching next page. Cursor is returned in the response.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// CreateAgentIssueRouteParams defines parameters for CreateAgentIssueRoute.
+type CreateAgentIssueRouteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// DeleteAgentIssueRouteParams defines parameters for DeleteAgentIssueRoute.
+type DeleteAgentIssueRouteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// GetAgentIssueRouteParams defines parameters for GetAgentIssueRoute.
+type GetAgentIssueRouteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// UpdateAgentIssueRouteParams defines parameters for UpdateAgentIssueRoute.
+type UpdateAgentIssueRouteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// AddAgentIssueCommentRouteParams defines parameters for AddAgentIssueCommentRoute.
+type AddAgentIssueCommentRouteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// MergeAgentIssuesRouteParams defines parameters for MergeAgentIssuesRoute.
+type MergeAgentIssuesRouteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// AddAgentIssueTurnCommentRouteParams defines parameters for AddAgentIssueTurnCommentRoute.
+type AddAgentIssueTurnCommentRouteParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
@@ -60794,16 +61014,16 @@ type ListWorkspaceConversationTicketsRouteParams struct {
 	ConversationId *string `form:"conversation_id,omitempty" json:"conversation_id,omitempty"`
 
 	// Status Filter agent issues by status.
-	Status *AgentConversationTicketStatus `form:"status,omitempty" json:"status,omitempty"`
+	Status *AgentIssueStatus `form:"status,omitempty" json:"status,omitempty"`
 
 	// Sources Filter agent issues by how they were raised (qa, agent, manual). Repeat the parameter to filter by multiple sources.
-	Sources *[]AgentConversationTicketSource `form:"sources,omitempty" json:"sources,omitempty"`
+	Sources *[]AgentIssueSource `form:"sources,omitempty" json:"sources,omitempty"`
 
 	// Priorities Filter agent issues by priority. Repeat the parameter to filter by multiple priorities.
-	Priorities *[]AgentConversationTicketPriority `form:"priorities,omitempty" json:"priorities,omitempty"`
+	Priorities *[]AgentIssuePriority `form:"priorities,omitempty" json:"priorities,omitempty"`
 
 	// SortBy Order by most recently created, by priority (most urgent first, then most recently created), by most recently reported (the newest report merged into the agent issue, else its creation), or by report count (most reports merged into the agent issue first, then most recently created).
-	SortBy *AgentConversationTicketSortBy `form:"sort_by,omitempty" json:"sort_by,omitempty"`
+	SortBy *AgentIssueSortBy `form:"sort_by,omitempty" json:"sort_by,omitempty"`
 
 	// OwnerUserId Filter agent issues by creator. Use 'agent' for agent-raised issues.
 	OwnerUserId *string `form:"owner_user_id,omitempty" json:"owner_user_id,omitempty"`
@@ -60814,7 +61034,11 @@ type ListWorkspaceConversationTicketsRouteParams struct {
 	// Label Filter agent issues by an exact label.
 	Label *string `form:"label,omitempty" json:"label,omitempty"`
 
-	// MergedIntoTicketId Filter agent issues merged into this issue.
+	// MergedIntoIssueId Filter agent issues merged into this issue.
+	MergedIntoIssueId *string `form:"merged_into_issue_id,omitempty" json:"merged_into_issue_id,omitempty"`
+
+	// MergedIntoTicketId Deprecated: use `merged_into_issue_id`.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	MergedIntoTicketId *string `form:"merged_into_ticket_id,omitempty" json:"merged_into_ticket_id,omitempty"`
 
 	// Search Case-insensitive free-text search across the agent issue's title, description, comments, and turn comments.
@@ -63382,6 +63606,9 @@ type UsageCharactersParams struct {
 
 // GetUserInfoParams defines parameters for GetUserInfo.
 type GetUserInfoParams struct {
+	// IncludePicture Whether to include `picture`, the photo from the user's sign-in provider.
+	IncludePicture *bool `form:"include_picture,omitempty" json:"include_picture,omitempty"`
+
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
@@ -64047,6 +64274,9 @@ type DuplicateAgentRouteJSONRequestBody = BodyDuplicateAgentV1ConvaiAgentsAgentI
 // PostAgentHoldAudioRouteMultipartRequestBody defines body for PostAgentHoldAudioRoute for multipart/form-data ContentType.
 type PostAgentHoldAudioRouteMultipartRequestBody = BodyPostAgentHoldAudioV1ConvaiAgentsAgentIdHoldAudioPost
 
+// CreateManualAgentIssueRouteJSONRequestBody defines body for CreateManualAgentIssueRoute for application/json ContentType.
+type CreateManualAgentIssueRouteJSONRequestBody = CreateManualIssueRequestModel
+
 // QueryAgentKnowledgeBaseRagRouteJSONRequestBody defines body for QueryAgentKnowledgeBaseRagRoute for application/json ContentType.
 type QueryAgentKnowledgeBaseRagRouteJSONRequestBody = AgentKnowledgeBaseRagQueryRequestModel
 
@@ -64079,7 +64309,9 @@ type RunConversationSimulationRouteJSONRequestBody = BodySimulatesAConversationV
 type RunConversationSimulationRouteStreamJSONRequestBody = BodySimulatesAConversationStreamV1ConvaiAgentsAgentIdSimulateConversationStreamPost
 
 // CreateManualAgentTicketRouteJSONRequestBody defines body for CreateManualAgentTicketRoute for application/json ContentType.
-type CreateManualAgentTicketRouteJSONRequestBody = CreateManualTicketRequestModel
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type CreateManualAgentTicketRouteJSONRequestBody = CreateManualIssueRequestModel
 
 // EraseUserMemoryRouteJSONRequestBody defines body for EraseUserMemoryRoute for application/json ContentType.
 type EraseUserMemoryRouteJSONRequestBody = EraseUserMemoryRequestModel
@@ -64134,6 +64366,21 @@ type CreateEnvironmentJSONRequestBody = CreateEnvironmentRequest
 
 // HandleExotelOutboundCallJSONRequestBody defines body for HandleExotelOutboundCall for application/json ContentType.
 type HandleExotelOutboundCallJSONRequestBody = BodyHandleAnOutboundCallViaExotelV1ConvaiExotelOutboundCallPost
+
+// CreateAgentIssueRouteJSONRequestBody defines body for CreateAgentIssueRoute for application/json ContentType.
+type CreateAgentIssueRouteJSONRequestBody = CreateAgentIssueRequestModel
+
+// UpdateAgentIssueRouteJSONRequestBody defines body for UpdateAgentIssueRoute for application/json ContentType.
+type UpdateAgentIssueRouteJSONRequestBody = PatchAgentIssueRequestModel
+
+// AddAgentIssueCommentRouteJSONRequestBody defines body for AddAgentIssueCommentRoute for application/json ContentType.
+type AddAgentIssueCommentRouteJSONRequestBody = AddIssueCommentRequestModel
+
+// MergeAgentIssuesRouteJSONRequestBody defines body for MergeAgentIssuesRoute for application/json ContentType.
+type MergeAgentIssuesRouteJSONRequestBody = MergeAgentIssuesRequestModel
+
+// AddAgentIssueTurnCommentRouteJSONRequestBody defines body for AddAgentIssueTurnCommentRoute for application/json ContentType.
+type AddAgentIssueTurnCommentRouteJSONRequestBody = AddTurnCommentRequestModel
 
 // AddDocumentationToKnowledgeBaseMultipartRequestBody defines body for AddDocumentationToKnowledgeBase for multipart/form-data ContentType.
 //
@@ -64269,18 +64516,28 @@ type AddToolRouteJSONRequestBody = ToolRequestModel
 type UpdateToolRouteJSONRequestBody = ToolRequestModel
 
 // CreateAgentConversationTicketRouteJSONRequestBody defines body for CreateAgentConversationTicketRoute for application/json ContentType.
-type CreateAgentConversationTicketRouteJSONRequestBody = CreateAgentConversationTicketRequestModel
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type CreateAgentConversationTicketRouteJSONRequestBody = CreateAgentIssueRequestModel
 
 // UpdateAgentConversationTicketRouteJSONRequestBody defines body for UpdateAgentConversationTicketRoute for application/json ContentType.
-type UpdateAgentConversationTicketRouteJSONRequestBody = PatchAgentConversationTicketRequestModel
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type UpdateAgentConversationTicketRouteJSONRequestBody = PatchAgentIssueRequestModel
 
 // AddTicketCommentRouteJSONRequestBody defines body for AddTicketCommentRoute for application/json ContentType.
-type AddTicketCommentRouteJSONRequestBody = AddTicketCommentRequestModel
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type AddTicketCommentRouteJSONRequestBody = AddIssueCommentRequestModel
 
 // MergeAgentConversationTicketsRouteJSONRequestBody defines body for MergeAgentConversationTicketsRoute for application/json ContentType.
-type MergeAgentConversationTicketsRouteJSONRequestBody = MergeAgentConversationTicketsRequestModel
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+type MergeAgentConversationTicketsRouteJSONRequestBody = MergeAgentIssuesRequestModel
 
 // AddTurnCommentRouteJSONRequestBody defines body for AddTurnCommentRoute for application/json ContentType.
+//
+// Deprecated: this type has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 type AddTurnCommentRouteJSONRequestBody = AddTurnCommentRequestModel
 
 // HandleTwilioOutboundCallJSONRequestBody defines body for HandleTwilioOutboundCall for application/json ContentType.
@@ -104603,6 +104860,38 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/convai/agents/{agent_id}/hold-audio (the `PostAgentHoldAudioRoute` operationId).
 	PostAgentHoldAudioRouteWithBody(ctx context.Context, agentId string, params *PostAgentHoldAudioRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListAgentIssuesRoute List Agent Issues
+	//
+	// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+	//
+	// Corresponds with GET /v1/convai/agents/{agent_id}/issues (the `ListAgentIssuesRoute` operationId).
+	ListAgentIssuesRoute(ctx context.Context, agentId string, params *ListAgentIssuesRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateManualAgentIssueRouteWithBody Create Manual Agent Issue
+	//
+	// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/convai/agents/{agent_id}/issues (the `CreateManualAgentIssueRoute` operationId).
+	CreateManualAgentIssueRouteWithBody(ctx context.Context, agentId string, params *CreateManualAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateManualAgentIssueRoute Create Manual Agent Issue
+	//
+	// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/convai/agents/{agent_id}/issues (the `CreateManualAgentIssueRoute` operationId).
+	CreateManualAgentIssueRoute(ctx context.Context, agentId string, params *CreateManualAgentIssueRouteParams, body CreateManualAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAgentIssueAssignableUsersRoute Get Agent Issue Assignable Users
+	//
+	// All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+	//
+	// Corresponds with GET /v1/convai/agents/{agent_id}/issues/assignable-users (the `GetAgentIssueAssignableUsersRoute` operationId).
+	GetAgentIssueAssignableUsersRoute(ctx context.Context, agentId string, params *GetAgentIssueAssignableUsersRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// QueryAgentKnowledgeBaseRagRouteWithBody Query Agent Knowledge Base Rag
 	//
 	// Run one of the agent's exact knowledge base retrieval strategies for an ad-hoc request and return what the agent would retrieve: ranked chunks for semantic or keyword search, a document's content for cat, or the entries of a folder for ls. Read-only: no conversation is created. The response reflects current retrieval internals and may evolve.
@@ -104808,36 +105097,44 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/convai/agents/{agent_id}/topics (the `GetAgentTopicsRoute` operationId).
 	GetAgentTopicsRoute(ctx context.Context, agentId string, params *GetAgentTopicsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListAgentConversationTicketsRoute List Agent Conversation Tickets
+	// ListAgentConversationTicketsRoute List Agent Issues (Deprecated)
 	//
-	// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+	// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 	//
 	// Corresponds with GET /v1/convai/agents/{agent_id}/triage-tickets (the `ListAgentConversationTicketsRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ListAgentConversationTicketsRoute(ctx context.Context, agentId string, params *ListAgentConversationTicketsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateManualAgentTicketRouteWithBody Create Manual Agent Ticket
+	// CreateManualAgentTicketRouteWithBody Create Manual Agent Issue (Deprecated)
 	//
 	// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/convai/agents/{agent_id}/triage-tickets (the `CreateManualAgentTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateManualAgentTicketRouteWithBody(ctx context.Context, agentId string, params *CreateManualAgentTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateManualAgentTicketRoute Create Manual Agent Ticket
+	// CreateManualAgentTicketRoute Create Manual Agent Issue (Deprecated)
 	//
 	// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/convai/agents/{agent_id}/triage-tickets (the `CreateManualAgentTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateManualAgentTicketRoute(ctx context.Context, agentId string, params *CreateManualAgentTicketRouteParams, body CreateManualAgentTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetAssignableUsersRoute Get Agent Conversation Ticket Assignable Users
+	// GetAssignableUsersRoute Get Agent Issue Assignable Users (Deprecated)
 	//
 	// All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
 	//
 	// Corresponds with GET /v1/convai/agents/{agent_id}/triage-tickets/assignable-users (the `GetAssignableUsersRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetAssignableUsersRoute(ctx context.Context, agentId string, params *GetAssignableUsersRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteUserMemoryEntityRoute Delete User Memory Entity
@@ -105436,6 +105733,117 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/convai/exotel/outbound-call (the `HandleExotelOutboundCall` operationId).
 	HandleExotelOutboundCall(ctx context.Context, params *HandleExotelOutboundCallParams, body HandleExotelOutboundCallJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListWorkspaceAgentIssuesRoute List Workspace Agent Issues
+	//
+	// List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+	//
+	// Corresponds with GET /v1/convai/issues (the `ListWorkspaceAgentIssuesRoute` operationId).
+	ListWorkspaceAgentIssuesRoute(ctx context.Context, params *ListWorkspaceAgentIssuesRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAgentIssueRouteWithBody Create Agent Issue
+	//
+	// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/convai/issues (the `CreateAgentIssueRoute` operationId).
+	CreateAgentIssueRouteWithBody(ctx context.Context, params *CreateAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAgentIssueRoute Create Agent Issue
+	//
+	// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/convai/issues (the `CreateAgentIssueRoute` operationId).
+	CreateAgentIssueRoute(ctx context.Context, params *CreateAgentIssueRouteParams, body CreateAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteAgentIssueRoute Delete Agent Issue
+	//
+	// Delete an agent issue. Restricted to the issue creator or a workspace admin.
+	//
+	// Corresponds with DELETE /v1/convai/issues/{issue_id} (the `DeleteAgentIssueRoute` operationId).
+	DeleteAgentIssueRoute(ctx context.Context, issueId string, params *DeleteAgentIssueRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetAgentIssueRoute Get Agent Issue
+	//
+	// Get an agent issue by ID.
+	//
+	// Corresponds with GET /v1/convai/issues/{issue_id} (the `GetAgentIssueRoute` operationId).
+	GetAgentIssueRoute(ctx context.Context, issueId string, params *GetAgentIssueRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAgentIssueRouteWithBody Update Agent Issue
+	//
+	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/convai/issues/{issue_id} (the `UpdateAgentIssueRoute` operationId).
+	UpdateAgentIssueRouteWithBody(ctx context.Context, issueId string, params *UpdateAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAgentIssueRoute Update Agent Issue
+	//
+	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/convai/issues/{issue_id} (the `UpdateAgentIssueRoute` operationId).
+	UpdateAgentIssueRoute(ctx context.Context, issueId string, params *UpdateAgentIssueRouteParams, body UpdateAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddAgentIssueCommentRouteWithBody Add Comment To Agent Issue
+	//
+	// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/comments (the `AddAgentIssueCommentRoute` operationId).
+	AddAgentIssueCommentRouteWithBody(ctx context.Context, issueId string, params *AddAgentIssueCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddAgentIssueCommentRoute Add Comment To Agent Issue
+	//
+	// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/comments (the `AddAgentIssueCommentRoute` operationId).
+	AddAgentIssueCommentRoute(ctx context.Context, issueId string, params *AddAgentIssueCommentRouteParams, body AddAgentIssueCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MergeAgentIssuesRouteWithBody Merge Agent Issues
+	//
+	// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/merge (the `MergeAgentIssuesRoute` operationId).
+	MergeAgentIssuesRouteWithBody(ctx context.Context, issueId string, params *MergeAgentIssuesRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// MergeAgentIssuesRoute Merge Agent Issues
+	//
+	// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/merge (the `MergeAgentIssuesRoute` operationId).
+	MergeAgentIssuesRoute(ctx context.Context, issueId string, params *MergeAgentIssuesRouteParams, body MergeAgentIssuesRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddAgentIssueTurnCommentRouteWithBody Add Turn Comment To Agent Issue
+	//
+	// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/turn-comments (the `AddAgentIssueTurnCommentRoute` operationId).
+	AddAgentIssueTurnCommentRouteWithBody(ctx context.Context, issueId string, params *AddAgentIssueTurnCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddAgentIssueTurnCommentRoute Add Turn Comment To Agent Issue
+	//
+	// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/turn-comments (the `AddAgentIssueTurnCommentRoute` operationId).
+	AddAgentIssueTurnCommentRoute(ctx context.Context, issueId string, params *AddAgentIssueTurnCommentRouteParams, body AddAgentIssueTurnCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetKnowledgeBaseListRoute Get Knowledge Base List
 	//
@@ -106666,115 +107074,141 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/convai/tools/{tool_id}/executions (the `GetToolExecutionsRoute` operationId).
 	GetToolExecutionsRoute(ctx context.Context, toolId string, params *GetToolExecutionsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ListWorkspaceConversationTicketsRoute List Workspace Conversation Tickets
+	// ListWorkspaceConversationTicketsRoute List Workspace Agent Issues (Deprecated)
 	//
 	// List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 	//
 	// Corresponds with GET /v1/convai/triage-tickets (the `ListWorkspaceConversationTicketsRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ListWorkspaceConversationTicketsRoute(ctx context.Context, params *ListWorkspaceConversationTicketsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateAgentConversationTicketRouteWithBody Create Agent Conversation Ticket
+	// CreateAgentConversationTicketRouteWithBody Create Agent Issue (Deprecated)
 	//
 	// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/convai/triage-tickets (the `CreateAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateAgentConversationTicketRouteWithBody(ctx context.Context, params *CreateAgentConversationTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateAgentConversationTicketRoute Create Agent Conversation Ticket
+	// CreateAgentConversationTicketRoute Create Agent Issue (Deprecated)
 	//
 	// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/convai/triage-tickets (the `CreateAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateAgentConversationTicketRoute(ctx context.Context, params *CreateAgentConversationTicketRouteParams, body CreateAgentConversationTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// DeleteAgentConversationTicketRoute Delete Agent Conversation Ticket
+	// DeleteAgentConversationTicketRoute Delete Agent Issue (Deprecated)
 	//
 	// Delete an agent issue. Restricted to the issue creator or a workspace admin.
 	//
 	// Corresponds with DELETE /v1/convai/triage-tickets/{agentqa_ticket_id} (the `DeleteAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeleteAgentConversationTicketRoute(ctx context.Context, agentqaTicketId string, params *DeleteAgentConversationTicketRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetAgentConversationTicketRoute Get Agent Conversation Ticket
+	// GetAgentConversationTicketRoute Get Agent Issue (Deprecated)
 	//
 	// Get an agent issue by ID.
 	//
 	// Corresponds with GET /v1/convai/triage-tickets/{agentqa_ticket_id} (the `GetAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetAgentConversationTicketRoute(ctx context.Context, agentqaTicketId string, params *GetAgentConversationTicketRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateAgentConversationTicketRouteWithBody Update Agent Conversation Ticket
+	// UpdateAgentConversationTicketRouteWithBody Update Agent Issue (Deprecated)
 	//
 	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /v1/convai/triage-tickets/{agentqa_ticket_id} (the `UpdateAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdateAgentConversationTicketRouteWithBody(ctx context.Context, agentqaTicketId string, params *UpdateAgentConversationTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// UpdateAgentConversationTicketRoute Update Agent Conversation Ticket
+	// UpdateAgentConversationTicketRoute Update Agent Issue (Deprecated)
 	//
 	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /v1/convai/triage-tickets/{agentqa_ticket_id} (the `UpdateAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdateAgentConversationTicketRoute(ctx context.Context, agentqaTicketId string, params *UpdateAgentConversationTicketRouteParams, body UpdateAgentConversationTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddTicketCommentRouteWithBody Add Comment To Agent Conversation Ticket
+	// AddTicketCommentRouteWithBody Add Comment To Agent Issue (Deprecated)
 	//
 	// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments (the `AddTicketCommentRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AddTicketCommentRouteWithBody(ctx context.Context, agentqaTicketId string, params *AddTicketCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddTicketCommentRoute Add Comment To Agent Conversation Ticket
+	// AddTicketCommentRoute Add Comment To Agent Issue (Deprecated)
 	//
 	// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments (the `AddTicketCommentRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AddTicketCommentRoute(ctx context.Context, agentqaTicketId string, params *AddTicketCommentRouteParams, body AddTicketCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// MergeAgentConversationTicketsRouteWithBody Merge Agent Conversation Tickets
+	// MergeAgentConversationTicketsRouteWithBody Merge Agent Issues (Deprecated)
 	//
 	// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge (the `MergeAgentConversationTicketsRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	MergeAgentConversationTicketsRouteWithBody(ctx context.Context, agentqaTicketId string, params *MergeAgentConversationTicketsRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// MergeAgentConversationTicketsRoute Merge Agent Conversation Tickets
+	// MergeAgentConversationTicketsRoute Merge Agent Issues (Deprecated)
 	//
 	// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge (the `MergeAgentConversationTicketsRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	MergeAgentConversationTicketsRoute(ctx context.Context, agentqaTicketId string, params *MergeAgentConversationTicketsRouteParams, body MergeAgentConversationTicketsRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddTurnCommentRouteWithBody Add Turn Comment To Agent Conversation Ticket
+	// AddTurnCommentRouteWithBody Add Turn Comment To Agent Issue (Deprecated)
 	//
 	// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments (the `AddTurnCommentRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AddTurnCommentRouteWithBody(ctx context.Context, agentqaTicketId string, params *AddTurnCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AddTurnCommentRoute Add Turn Comment To Agent Conversation Ticket
+	// AddTurnCommentRoute Add Turn Comment To Agent Issue (Deprecated)
 	//
 	// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments (the `AddTurnCommentRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AddTurnCommentRoute(ctx context.Context, agentqaTicketId string, params *AddTurnCommentRouteParams, body AddTurnCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// HandleTwilioOutboundCallWithBody Handle An Outbound Call Via Twilio
@@ -112213,6 +112647,78 @@ func (c *Client) PostAgentHoldAudioRouteWithBody(ctx context.Context, agentId st
 	return c.Client.Do(req)
 }
 
+// ListAgentIssuesRoute List Agent Issues
+//
+// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+//
+// Corresponds with GET /v1/convai/agents/{agent_id}/issues (the `ListAgentIssuesRoute` operationId).
+func (c *Client) ListAgentIssuesRoute(ctx context.Context, agentId string, params *ListAgentIssuesRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAgentIssuesRouteRequest(c.Server, agentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateManualAgentIssueRouteWithBody Create Manual Agent Issue
+//
+// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/convai/agents/{agent_id}/issues (the `CreateManualAgentIssueRoute` operationId).
+func (c *Client) CreateManualAgentIssueRouteWithBody(ctx context.Context, agentId string, params *CreateManualAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateManualAgentIssueRouteRequestWithBody(c.Server, agentId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateManualAgentIssueRoute Create Manual Agent Issue
+//
+// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/convai/agents/{agent_id}/issues (the `CreateManualAgentIssueRoute` operationId).
+func (c *Client) CreateManualAgentIssueRoute(ctx context.Context, agentId string, params *CreateManualAgentIssueRouteParams, body CreateManualAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateManualAgentIssueRouteRequest(c.Server, agentId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAgentIssueAssignableUsersRoute Get Agent Issue Assignable Users
+//
+// All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+//
+// Corresponds with GET /v1/convai/agents/{agent_id}/issues/assignable-users (the `GetAgentIssueAssignableUsersRoute` operationId).
+func (c *Client) GetAgentIssueAssignableUsersRoute(ctx context.Context, agentId string, params *GetAgentIssueAssignableUsersRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAgentIssueAssignableUsersRouteRequest(c.Server, agentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // QueryAgentKnowledgeBaseRagRouteWithBody Query Agent Knowledge Base Rag
 //
 // Run one of the agent's exact knowledge base retrieval strategies for an ad-hoc request and return what the agent would retrieve: ranked chunks for semantic or keyword search, a document's content for cat, or the entries of a folder for ls. Read-only: no conversation is created. The response reflects current retrieval internals and may evolve.
@@ -112644,11 +113150,12 @@ func (c *Client) GetAgentTopicsRoute(ctx context.Context, agentId string, params
 	return c.Client.Do(req)
 }
 
-// ListAgentConversationTicketsRoute List Agent Conversation Tickets
+// ListAgentConversationTicketsRoute List Agent Issues (Deprecated)
 //
-// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 //
 // Corresponds with GET /v1/convai/agents/{agent_id}/triage-tickets (the `ListAgentConversationTicketsRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) ListAgentConversationTicketsRoute(ctx context.Context, agentId string, params *ListAgentConversationTicketsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAgentConversationTicketsRouteRequest(c.Server, agentId, params)
 	if err != nil {
@@ -112661,13 +113168,14 @@ func (c *Client) ListAgentConversationTicketsRoute(ctx context.Context, agentId 
 	return c.Client.Do(req)
 }
 
-// CreateManualAgentTicketRouteWithBody Create Manual Agent Ticket
+// CreateManualAgentTicketRouteWithBody Create Manual Agent Issue (Deprecated)
 //
 // Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/convai/agents/{agent_id}/triage-tickets (the `CreateManualAgentTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateManualAgentTicketRouteWithBody(ctx context.Context, agentId string, params *CreateManualAgentTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateManualAgentTicketRouteRequestWithBody(c.Server, agentId, params, contentType, body)
 	if err != nil {
@@ -112680,13 +113188,14 @@ func (c *Client) CreateManualAgentTicketRouteWithBody(ctx context.Context, agent
 	return c.Client.Do(req)
 }
 
-// CreateManualAgentTicketRoute Create Manual Agent Ticket
+// CreateManualAgentTicketRoute Create Manual Agent Issue (Deprecated)
 //
 // Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/convai/agents/{agent_id}/triage-tickets (the `CreateManualAgentTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateManualAgentTicketRoute(ctx context.Context, agentId string, params *CreateManualAgentTicketRouteParams, body CreateManualAgentTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateManualAgentTicketRouteRequest(c.Server, agentId, params, body)
 	if err != nil {
@@ -112699,11 +113208,12 @@ func (c *Client) CreateManualAgentTicketRoute(ctx context.Context, agentId strin
 	return c.Client.Do(req)
 }
 
-// GetAssignableUsersRoute Get Agent Conversation Ticket Assignable Users
+// GetAssignableUsersRoute Get Agent Issue Assignable Users (Deprecated)
 //
 // All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
 //
 // Corresponds with GET /v1/convai/agents/{agent_id}/triage-tickets/assignable-users (the `GetAssignableUsersRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) GetAssignableUsersRoute(ctx context.Context, agentId string, params *GetAssignableUsersRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAssignableUsersRouteRequest(c.Server, agentId, params)
 	if err != nil {
@@ -114052,6 +114562,247 @@ func (c *Client) HandleExotelOutboundCallWithBody(ctx context.Context, params *H
 // Corresponds with POST /v1/convai/exotel/outbound-call (the `HandleExotelOutboundCall` operationId).
 func (c *Client) HandleExotelOutboundCall(ctx context.Context, params *HandleExotelOutboundCallParams, body HandleExotelOutboundCallJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewHandleExotelOutboundCallRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListWorkspaceAgentIssuesRoute List Workspace Agent Issues
+//
+// List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+//
+// Corresponds with GET /v1/convai/issues (the `ListWorkspaceAgentIssuesRoute` operationId).
+func (c *Client) ListWorkspaceAgentIssuesRoute(ctx context.Context, params *ListWorkspaceAgentIssuesRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListWorkspaceAgentIssuesRouteRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAgentIssueRouteWithBody Create Agent Issue
+//
+// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/convai/issues (the `CreateAgentIssueRoute` operationId).
+func (c *Client) CreateAgentIssueRouteWithBody(ctx context.Context, params *CreateAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAgentIssueRouteRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAgentIssueRoute Create Agent Issue
+//
+// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/convai/issues (the `CreateAgentIssueRoute` operationId).
+func (c *Client) CreateAgentIssueRoute(ctx context.Context, params *CreateAgentIssueRouteParams, body CreateAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAgentIssueRouteRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteAgentIssueRoute Delete Agent Issue
+//
+// Delete an agent issue. Restricted to the issue creator or a workspace admin.
+//
+// Corresponds with DELETE /v1/convai/issues/{issue_id} (the `DeleteAgentIssueRoute` operationId).
+func (c *Client) DeleteAgentIssueRoute(ctx context.Context, issueId string, params *DeleteAgentIssueRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAgentIssueRouteRequest(c.Server, issueId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetAgentIssueRoute Get Agent Issue
+//
+// Get an agent issue by ID.
+//
+// Corresponds with GET /v1/convai/issues/{issue_id} (the `GetAgentIssueRoute` operationId).
+func (c *Client) GetAgentIssueRoute(ctx context.Context, issueId string, params *GetAgentIssueRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAgentIssueRouteRequest(c.Server, issueId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAgentIssueRouteWithBody Update Agent Issue
+//
+// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/convai/issues/{issue_id} (the `UpdateAgentIssueRoute` operationId).
+func (c *Client) UpdateAgentIssueRouteWithBody(ctx context.Context, issueId string, params *UpdateAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAgentIssueRouteRequestWithBody(c.Server, issueId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateAgentIssueRoute Update Agent Issue
+//
+// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/convai/issues/{issue_id} (the `UpdateAgentIssueRoute` operationId).
+func (c *Client) UpdateAgentIssueRoute(ctx context.Context, issueId string, params *UpdateAgentIssueRouteParams, body UpdateAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAgentIssueRouteRequest(c.Server, issueId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddAgentIssueCommentRouteWithBody Add Comment To Agent Issue
+//
+// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/comments (the `AddAgentIssueCommentRoute` operationId).
+func (c *Client) AddAgentIssueCommentRouteWithBody(ctx context.Context, issueId string, params *AddAgentIssueCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddAgentIssueCommentRouteRequestWithBody(c.Server, issueId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddAgentIssueCommentRoute Add Comment To Agent Issue
+//
+// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/comments (the `AddAgentIssueCommentRoute` operationId).
+func (c *Client) AddAgentIssueCommentRoute(ctx context.Context, issueId string, params *AddAgentIssueCommentRouteParams, body AddAgentIssueCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddAgentIssueCommentRouteRequest(c.Server, issueId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MergeAgentIssuesRouteWithBody Merge Agent Issues
+//
+// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/merge (the `MergeAgentIssuesRoute` operationId).
+func (c *Client) MergeAgentIssuesRouteWithBody(ctx context.Context, issueId string, params *MergeAgentIssuesRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMergeAgentIssuesRouteRequestWithBody(c.Server, issueId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// MergeAgentIssuesRoute Merge Agent Issues
+//
+// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/merge (the `MergeAgentIssuesRoute` operationId).
+func (c *Client) MergeAgentIssuesRoute(ctx context.Context, issueId string, params *MergeAgentIssuesRouteParams, body MergeAgentIssuesRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMergeAgentIssuesRouteRequest(c.Server, issueId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddAgentIssueTurnCommentRouteWithBody Add Turn Comment To Agent Issue
+//
+// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/turn-comments (the `AddAgentIssueTurnCommentRoute` operationId).
+func (c *Client) AddAgentIssueTurnCommentRouteWithBody(ctx context.Context, issueId string, params *AddAgentIssueTurnCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddAgentIssueTurnCommentRouteRequestWithBody(c.Server, issueId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddAgentIssueTurnCommentRoute Add Turn Comment To Agent Issue
+//
+// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/turn-comments (the `AddAgentIssueTurnCommentRoute` operationId).
+func (c *Client) AddAgentIssueTurnCommentRoute(ctx context.Context, issueId string, params *AddAgentIssueTurnCommentRouteParams, body AddAgentIssueTurnCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddAgentIssueTurnCommentRouteRequest(c.Server, issueId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -116798,11 +117549,12 @@ func (c *Client) GetToolExecutionsRoute(ctx context.Context, toolId string, para
 	return c.Client.Do(req)
 }
 
-// ListWorkspaceConversationTicketsRoute List Workspace Conversation Tickets
+// ListWorkspaceConversationTicketsRoute List Workspace Agent Issues (Deprecated)
 //
 // List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 //
 // Corresponds with GET /v1/convai/triage-tickets (the `ListWorkspaceConversationTicketsRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) ListWorkspaceConversationTicketsRoute(ctx context.Context, params *ListWorkspaceConversationTicketsRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListWorkspaceConversationTicketsRouteRequest(c.Server, params)
 	if err != nil {
@@ -116815,13 +117567,14 @@ func (c *Client) ListWorkspaceConversationTicketsRoute(ctx context.Context, para
 	return c.Client.Do(req)
 }
 
-// CreateAgentConversationTicketRouteWithBody Create Agent Conversation Ticket
+// CreateAgentConversationTicketRouteWithBody Create Agent Issue (Deprecated)
 //
 // Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/convai/triage-tickets (the `CreateAgentConversationTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateAgentConversationTicketRouteWithBody(ctx context.Context, params *CreateAgentConversationTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateAgentConversationTicketRouteRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
@@ -116834,13 +117587,14 @@ func (c *Client) CreateAgentConversationTicketRouteWithBody(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-// CreateAgentConversationTicketRoute Create Agent Conversation Ticket
+// CreateAgentConversationTicketRoute Create Agent Issue (Deprecated)
 //
 // Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/convai/triage-tickets (the `CreateAgentConversationTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) CreateAgentConversationTicketRoute(ctx context.Context, params *CreateAgentConversationTicketRouteParams, body CreateAgentConversationTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateAgentConversationTicketRouteRequest(c.Server, params, body)
 	if err != nil {
@@ -116853,11 +117607,12 @@ func (c *Client) CreateAgentConversationTicketRoute(ctx context.Context, params 
 	return c.Client.Do(req)
 }
 
-// DeleteAgentConversationTicketRoute Delete Agent Conversation Ticket
+// DeleteAgentConversationTicketRoute Delete Agent Issue (Deprecated)
 //
 // Delete an agent issue. Restricted to the issue creator or a workspace admin.
 //
 // Corresponds with DELETE /v1/convai/triage-tickets/{agentqa_ticket_id} (the `DeleteAgentConversationTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) DeleteAgentConversationTicketRoute(ctx context.Context, agentqaTicketId string, params *DeleteAgentConversationTicketRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeleteAgentConversationTicketRouteRequest(c.Server, agentqaTicketId, params)
 	if err != nil {
@@ -116870,11 +117625,12 @@ func (c *Client) DeleteAgentConversationTicketRoute(ctx context.Context, agentqa
 	return c.Client.Do(req)
 }
 
-// GetAgentConversationTicketRoute Get Agent Conversation Ticket
+// GetAgentConversationTicketRoute Get Agent Issue (Deprecated)
 //
 // Get an agent issue by ID.
 //
 // Corresponds with GET /v1/convai/triage-tickets/{agentqa_ticket_id} (the `GetAgentConversationTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) GetAgentConversationTicketRoute(ctx context.Context, agentqaTicketId string, params *GetAgentConversationTicketRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAgentConversationTicketRouteRequest(c.Server, agentqaTicketId, params)
 	if err != nil {
@@ -116887,13 +117643,14 @@ func (c *Client) GetAgentConversationTicketRoute(ctx context.Context, agentqaTic
 	return c.Client.Do(req)
 }
 
-// UpdateAgentConversationTicketRouteWithBody Update Agent Conversation Ticket
+// UpdateAgentConversationTicketRouteWithBody Update Agent Issue (Deprecated)
 //
 // Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /v1/convai/triage-tickets/{agentqa_ticket_id} (the `UpdateAgentConversationTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) UpdateAgentConversationTicketRouteWithBody(ctx context.Context, agentqaTicketId string, params *UpdateAgentConversationTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateAgentConversationTicketRouteRequestWithBody(c.Server, agentqaTicketId, params, contentType, body)
 	if err != nil {
@@ -116906,13 +117663,14 @@ func (c *Client) UpdateAgentConversationTicketRouteWithBody(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-// UpdateAgentConversationTicketRoute Update Agent Conversation Ticket
+// UpdateAgentConversationTicketRoute Update Agent Issue (Deprecated)
 //
 // Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /v1/convai/triage-tickets/{agentqa_ticket_id} (the `UpdateAgentConversationTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) UpdateAgentConversationTicketRoute(ctx context.Context, agentqaTicketId string, params *UpdateAgentConversationTicketRouteParams, body UpdateAgentConversationTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateAgentConversationTicketRouteRequest(c.Server, agentqaTicketId, params, body)
 	if err != nil {
@@ -116925,13 +117683,14 @@ func (c *Client) UpdateAgentConversationTicketRoute(ctx context.Context, agentqa
 	return c.Client.Do(req)
 }
 
-// AddTicketCommentRouteWithBody Add Comment To Agent Conversation Ticket
+// AddTicketCommentRouteWithBody Add Comment To Agent Issue (Deprecated)
 //
 // Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments (the `AddTicketCommentRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) AddTicketCommentRouteWithBody(ctx context.Context, agentqaTicketId string, params *AddTicketCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddTicketCommentRouteRequestWithBody(c.Server, agentqaTicketId, params, contentType, body)
 	if err != nil {
@@ -116944,13 +117703,14 @@ func (c *Client) AddTicketCommentRouteWithBody(ctx context.Context, agentqaTicke
 	return c.Client.Do(req)
 }
 
-// AddTicketCommentRoute Add Comment To Agent Conversation Ticket
+// AddTicketCommentRoute Add Comment To Agent Issue (Deprecated)
 //
 // Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments (the `AddTicketCommentRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) AddTicketCommentRoute(ctx context.Context, agentqaTicketId string, params *AddTicketCommentRouteParams, body AddTicketCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddTicketCommentRouteRequest(c.Server, agentqaTicketId, params, body)
 	if err != nil {
@@ -116963,13 +117723,14 @@ func (c *Client) AddTicketCommentRoute(ctx context.Context, agentqaTicketId stri
 	return c.Client.Do(req)
 }
 
-// MergeAgentConversationTicketsRouteWithBody Merge Agent Conversation Tickets
+// MergeAgentConversationTicketsRouteWithBody Merge Agent Issues (Deprecated)
 //
 // Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge (the `MergeAgentConversationTicketsRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) MergeAgentConversationTicketsRouteWithBody(ctx context.Context, agentqaTicketId string, params *MergeAgentConversationTicketsRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMergeAgentConversationTicketsRouteRequestWithBody(c.Server, agentqaTicketId, params, contentType, body)
 	if err != nil {
@@ -116982,13 +117743,14 @@ func (c *Client) MergeAgentConversationTicketsRouteWithBody(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-// MergeAgentConversationTicketsRoute Merge Agent Conversation Tickets
+// MergeAgentConversationTicketsRoute Merge Agent Issues (Deprecated)
 //
 // Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge (the `MergeAgentConversationTicketsRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) MergeAgentConversationTicketsRoute(ctx context.Context, agentqaTicketId string, params *MergeAgentConversationTicketsRouteParams, body MergeAgentConversationTicketsRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMergeAgentConversationTicketsRouteRequest(c.Server, agentqaTicketId, params, body)
 	if err != nil {
@@ -117001,13 +117763,14 @@ func (c *Client) MergeAgentConversationTicketsRoute(ctx context.Context, agentqa
 	return c.Client.Do(req)
 }
 
-// AddTurnCommentRouteWithBody Add Turn Comment To Agent Conversation Ticket
+// AddTurnCommentRouteWithBody Add Turn Comment To Agent Issue (Deprecated)
 //
 // Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments (the `AddTurnCommentRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) AddTurnCommentRouteWithBody(ctx context.Context, agentqaTicketId string, params *AddTurnCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddTurnCommentRouteRequestWithBody(c.Server, agentqaTicketId, params, contentType, body)
 	if err != nil {
@@ -117020,13 +117783,14 @@ func (c *Client) AddTurnCommentRouteWithBody(ctx context.Context, agentqaTicketI
 	return c.Client.Do(req)
 }
 
-// AddTurnCommentRoute Add Turn Comment To Agent Conversation Ticket
+// AddTurnCommentRoute Add Turn Comment To Agent Issue (Deprecated)
 //
 // Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments (the `AddTurnCommentRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *Client) AddTurnCommentRoute(ctx context.Context, agentqaTicketId string, params *AddTurnCommentRouteParams, body AddTurnCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddTurnCommentRouteRequest(c.Server, agentqaTicketId, params, body)
 	if err != nil {
@@ -129805,6 +130569,337 @@ func NewPostAgentHoldAudioRouteRequestWithBody(server string, agentId string, pa
 	return req, nil
 }
 
+// NewListAgentIssuesRouteRequest constructs an http.Request for the ListAgentIssuesRoute method
+func NewListAgentIssuesRouteRequest(server string, agentId string, params *ListAgentIssuesRouteParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agent_id", agentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/agents/%s/issues", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ConversationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "conversation_id", *params.ConversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sources", *params.Sources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Priorities != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "priorities", *params.Priorities, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort_by", *params.SortBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OwnerUserId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "owner_user_id", *params.OwnerUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AssigneeUserId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee_user_id", *params.AssigneeUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Label != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label", *params.Label, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MergedIntoIssueId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "merged_into_issue_id", *params.MergedIntoIssueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MergedIntoTicketId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "merged_into_ticket_id", *params.MergedIntoTicketId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateManualAgentIssueRouteRequest calls the generic CreateManualAgentIssueRoute builder with application/json body
+func NewCreateManualAgentIssueRouteRequest(server string, agentId string, params *CreateManualAgentIssueRouteParams, body CreateManualAgentIssueRouteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateManualAgentIssueRouteRequestWithBody(server, agentId, params, "application/json", bodyReader)
+}
+
+// NewCreateManualAgentIssueRouteRequestWithBody constructs an http.Request for the CreateManualAgentIssueRoute method, with any body, and a specified content type
+func NewCreateManualAgentIssueRouteRequestWithBody(server string, agentId string, params *CreateManualAgentIssueRouteParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agent_id", agentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/agents/%s/issues", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetAgentIssueAssignableUsersRouteRequest constructs an http.Request for the GetAgentIssueAssignableUsersRoute method
+func NewGetAgentIssueAssignableUsersRouteRequest(server string, agentId string, params *GetAgentIssueAssignableUsersRouteParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agent_id", agentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/agents/%s/issues/assignable-users", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewQueryAgentKnowledgeBaseRagRouteRequest calls the generic QueryAgentKnowledgeBaseRagRoute builder with application/json body
 func NewQueryAgentKnowledgeBaseRagRouteRequest(server string, agentId string, params *QueryAgentKnowledgeBaseRagRouteParams, body QueryAgentKnowledgeBaseRagRouteJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -131029,6 +132124,18 @@ func NewListAgentConversationTicketsRouteRequest(server string, agentId string, 
 		if params.Label != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label", *params.Label, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MergedIntoIssueId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "merged_into_issue_id", *params.MergedIntoIssueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -136108,6 +137215,632 @@ func NewHandleExotelOutboundCallRequestWithBody(server string, params *HandleExo
 	}
 
 	operationPath := fmt.Sprintf("/v1/convai/exotel/outbound-call")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewListWorkspaceAgentIssuesRouteRequest constructs an http.Request for the ListWorkspaceAgentIssuesRoute method
+func NewListWorkspaceAgentIssuesRouteRequest(server string, params *ListWorkspaceAgentIssuesRouteParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/issues")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AgentId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_id", *params.AgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ConversationId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "conversation_id", *params.ConversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sources != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sources", *params.Sources, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Priorities != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "priorities", *params.Priorities, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SortBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort_by", *params.SortBy, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.OwnerUserId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "owner_user_id", *params.OwnerUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.AssigneeUserId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "assignee_user_id", *params.AssigneeUserId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Label != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label", *params.Label, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MergedIntoIssueId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "merged_into_issue_id", *params.MergedIntoIssueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MergedIntoTicketId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "merged_into_ticket_id", *params.MergedIntoTicketId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Search != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "search", *params.Search, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateAgentIssueRouteRequest calls the generic CreateAgentIssueRoute builder with application/json body
+func NewCreateAgentIssueRouteRequest(server string, params *CreateAgentIssueRouteParams, body CreateAgentIssueRouteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAgentIssueRouteRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateAgentIssueRouteRequestWithBody constructs an http.Request for the CreateAgentIssueRoute method, with any body, and a specified content type
+func NewCreateAgentIssueRouteRequestWithBody(server string, params *CreateAgentIssueRouteParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/issues")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDeleteAgentIssueRouteRequest constructs an http.Request for the DeleteAgentIssueRoute method
+func NewDeleteAgentIssueRouteRequest(server string, issueId string, params *DeleteAgentIssueRouteParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "issue_id", issueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/issues/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewGetAgentIssueRouteRequest constructs an http.Request for the GetAgentIssueRoute method
+func NewGetAgentIssueRouteRequest(server string, issueId string, params *GetAgentIssueRouteParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "issue_id", issueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/issues/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateAgentIssueRouteRequest calls the generic UpdateAgentIssueRoute builder with application/json body
+func NewUpdateAgentIssueRouteRequest(server string, issueId string, params *UpdateAgentIssueRouteParams, body UpdateAgentIssueRouteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAgentIssueRouteRequestWithBody(server, issueId, params, "application/json", bodyReader)
+}
+
+// NewUpdateAgentIssueRouteRequestWithBody constructs an http.Request for the UpdateAgentIssueRoute method, with any body, and a specified content type
+func NewUpdateAgentIssueRouteRequestWithBody(server string, issueId string, params *UpdateAgentIssueRouteParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "issue_id", issueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/issues/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAddAgentIssueCommentRouteRequest calls the generic AddAgentIssueCommentRoute builder with application/json body
+func NewAddAgentIssueCommentRouteRequest(server string, issueId string, params *AddAgentIssueCommentRouteParams, body AddAgentIssueCommentRouteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddAgentIssueCommentRouteRequestWithBody(server, issueId, params, "application/json", bodyReader)
+}
+
+// NewAddAgentIssueCommentRouteRequestWithBody constructs an http.Request for the AddAgentIssueCommentRoute method, with any body, and a specified content type
+func NewAddAgentIssueCommentRouteRequestWithBody(server string, issueId string, params *AddAgentIssueCommentRouteParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "issue_id", issueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/issues/%s/comments", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewMergeAgentIssuesRouteRequest calls the generic MergeAgentIssuesRoute builder with application/json body
+func NewMergeAgentIssuesRouteRequest(server string, issueId string, params *MergeAgentIssuesRouteParams, body MergeAgentIssuesRouteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMergeAgentIssuesRouteRequestWithBody(server, issueId, params, "application/json", bodyReader)
+}
+
+// NewMergeAgentIssuesRouteRequestWithBody constructs an http.Request for the MergeAgentIssuesRoute method, with any body, and a specified content type
+func NewMergeAgentIssuesRouteRequestWithBody(server string, issueId string, params *MergeAgentIssuesRouteParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "issue_id", issueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/issues/%s/merge", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewAddAgentIssueTurnCommentRouteRequest calls the generic AddAgentIssueTurnCommentRoute builder with application/json body
+func NewAddAgentIssueTurnCommentRouteRequest(server string, issueId string, params *AddAgentIssueTurnCommentRouteParams, body AddAgentIssueTurnCommentRouteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddAgentIssueTurnCommentRouteRequestWithBody(server, issueId, params, "application/json", bodyReader)
+}
+
+// NewAddAgentIssueTurnCommentRouteRequestWithBody constructs an http.Request for the AddAgentIssueTurnCommentRoute method, with any body, and a specified content type
+func NewAddAgentIssueTurnCommentRouteRequestWithBody(server string, issueId string, params *AddAgentIssueTurnCommentRouteParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "issue_id", issueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/issues/%s/turn-comments", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -143710,6 +145443,18 @@ func NewListWorkspaceConversationTicketsRouteRequest(server string, params *List
 		if params.Label != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "label", *params.Label, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.MergedIntoIssueId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "merged_into_issue_id", *params.MergedIntoIssueId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -161984,6 +163729,33 @@ func NewGetUserInfoRequest(server string, params *GetUserInfoParams) (*http.Requ
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludePicture != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_picture", *params.IncludePicture, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -167092,6 +168864,42 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/convai/agents/{agent_id}/hold-audio (the `PostAgentHoldAudioRoute` operationId).
 	PostAgentHoldAudioRouteWithBodyWithResponse(ctx context.Context, agentId string, params *PostAgentHoldAudioRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostAgentHoldAudioRouteResponse, error)
 
+	// ListAgentIssuesRouteWithResponse List Agent Issues
+	//
+	// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/convai/agents/{agent_id}/issues (the `ListAgentIssuesRoute` operationId).
+	ListAgentIssuesRouteWithResponse(ctx context.Context, agentId string, params *ListAgentIssuesRouteParams, reqEditors ...RequestEditorFn) (*ListAgentIssuesRouteResponse, error)
+
+	// CreateManualAgentIssueRouteWithBodyWithResponse Create Manual Agent Issue
+	//
+	// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/agents/{agent_id}/issues (the `CreateManualAgentIssueRoute` operationId).
+	CreateManualAgentIssueRouteWithBodyWithResponse(ctx context.Context, agentId string, params *CreateManualAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateManualAgentIssueRouteResponse, error)
+
+	// CreateManualAgentIssueRouteWithResponse Create Manual Agent Issue
+	//
+	// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/agents/{agent_id}/issues (the `CreateManualAgentIssueRoute` operationId).
+	CreateManualAgentIssueRouteWithResponse(ctx context.Context, agentId string, params *CreateManualAgentIssueRouteParams, body CreateManualAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateManualAgentIssueRouteResponse, error)
+
+	// GetAgentIssueAssignableUsersRouteWithResponse Get Agent Issue Assignable Users
+	//
+	// All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/convai/agents/{agent_id}/issues/assignable-users (the `GetAgentIssueAssignableUsersRoute` operationId).
+	GetAgentIssueAssignableUsersRouteWithResponse(ctx context.Context, agentId string, params *GetAgentIssueAssignableUsersRouteParams, reqEditors ...RequestEditorFn) (*GetAgentIssueAssignableUsersRouteResponse, error)
+
 	// QueryAgentKnowledgeBaseRagRouteWithBodyWithResponse Query Agent Knowledge Base Rag
 	//
 	// Run one of the agent's exact knowledge base retrieval strategies for an ad-hoc request and return what the agent would retrieve: ranked chunks for semantic or keyword search, a document's content for cat, or the entries of a folder for ls. Read-only: no conversation is created. The response reflects current retrieval internals and may evolve.
@@ -167307,40 +169115,48 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/convai/agents/{agent_id}/topics (the `GetAgentTopicsRoute` operationId).
 	GetAgentTopicsRouteWithResponse(ctx context.Context, agentId string, params *GetAgentTopicsRouteParams, reqEditors ...RequestEditorFn) (*GetAgentTopicsRouteResponse, error)
 
-	// ListAgentConversationTicketsRouteWithResponse List Agent Conversation Tickets
+	// ListAgentConversationTicketsRouteWithResponse List Agent Issues (Deprecated)
 	//
-	// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+	// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/convai/agents/{agent_id}/triage-tickets (the `ListAgentConversationTicketsRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ListAgentConversationTicketsRouteWithResponse(ctx context.Context, agentId string, params *ListAgentConversationTicketsRouteParams, reqEditors ...RequestEditorFn) (*ListAgentConversationTicketsRouteResponse, error)
 
-	// CreateManualAgentTicketRouteWithBodyWithResponse Create Manual Agent Ticket
+	// CreateManualAgentTicketRouteWithBodyWithResponse Create Manual Agent Issue (Deprecated)
 	//
 	// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/agents/{agent_id}/triage-tickets (the `CreateManualAgentTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateManualAgentTicketRouteWithBodyWithResponse(ctx context.Context, agentId string, params *CreateManualAgentTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateManualAgentTicketRouteResponse, error)
 
-	// CreateManualAgentTicketRouteWithResponse Create Manual Agent Ticket
+	// CreateManualAgentTicketRouteWithResponse Create Manual Agent Issue (Deprecated)
 	//
 	// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/agents/{agent_id}/triage-tickets (the `CreateManualAgentTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateManualAgentTicketRouteWithResponse(ctx context.Context, agentId string, params *CreateManualAgentTicketRouteParams, body CreateManualAgentTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateManualAgentTicketRouteResponse, error)
 
-	// GetAssignableUsersRouteWithResponse Get Agent Conversation Ticket Assignable Users
+	// GetAssignableUsersRouteWithResponse Get Agent Issue Assignable Users (Deprecated)
 	//
 	// All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/convai/agents/{agent_id}/triage-tickets/assignable-users (the `GetAssignableUsersRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetAssignableUsersRouteWithResponse(ctx context.Context, agentId string, params *GetAssignableUsersRouteParams, reqEditors ...RequestEditorFn) (*GetAssignableUsersRouteResponse, error)
 
 	// DeleteUserMemoryEntityRouteWithResponse Delete User Memory Entity
@@ -168019,6 +169835,123 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/convai/exotel/outbound-call (the `HandleExotelOutboundCall` operationId).
 	HandleExotelOutboundCallWithResponse(ctx context.Context, params *HandleExotelOutboundCallParams, body HandleExotelOutboundCallJSONRequestBody, reqEditors ...RequestEditorFn) (*HandleExotelOutboundCallResponse, error)
+
+	// ListWorkspaceAgentIssuesRouteWithResponse List Workspace Agent Issues
+	//
+	// List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/convai/issues (the `ListWorkspaceAgentIssuesRoute` operationId).
+	ListWorkspaceAgentIssuesRouteWithResponse(ctx context.Context, params *ListWorkspaceAgentIssuesRouteParams, reqEditors ...RequestEditorFn) (*ListWorkspaceAgentIssuesRouteResponse, error)
+
+	// CreateAgentIssueRouteWithBodyWithResponse Create Agent Issue
+	//
+	// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/issues (the `CreateAgentIssueRoute` operationId).
+	CreateAgentIssueRouteWithBodyWithResponse(ctx context.Context, params *CreateAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAgentIssueRouteResponse, error)
+
+	// CreateAgentIssueRouteWithResponse Create Agent Issue
+	//
+	// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/issues (the `CreateAgentIssueRoute` operationId).
+	CreateAgentIssueRouteWithResponse(ctx context.Context, params *CreateAgentIssueRouteParams, body CreateAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAgentIssueRouteResponse, error)
+
+	// DeleteAgentIssueRouteWithResponse Delete Agent Issue
+	//
+	// Delete an agent issue. Restricted to the issue creator or a workspace admin.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/convai/issues/{issue_id} (the `DeleteAgentIssueRoute` operationId).
+	DeleteAgentIssueRouteWithResponse(ctx context.Context, issueId string, params *DeleteAgentIssueRouteParams, reqEditors ...RequestEditorFn) (*DeleteAgentIssueRouteResponse, error)
+
+	// GetAgentIssueRouteWithResponse Get Agent Issue
+	//
+	// Get an agent issue by ID.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/convai/issues/{issue_id} (the `GetAgentIssueRoute` operationId).
+	GetAgentIssueRouteWithResponse(ctx context.Context, issueId string, params *GetAgentIssueRouteParams, reqEditors ...RequestEditorFn) (*GetAgentIssueRouteResponse, error)
+
+	// UpdateAgentIssueRouteWithBodyWithResponse Update Agent Issue
+	//
+	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/convai/issues/{issue_id} (the `UpdateAgentIssueRoute` operationId).
+	UpdateAgentIssueRouteWithBodyWithResponse(ctx context.Context, issueId string, params *UpdateAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAgentIssueRouteResponse, error)
+
+	// UpdateAgentIssueRouteWithResponse Update Agent Issue
+	//
+	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/convai/issues/{issue_id} (the `UpdateAgentIssueRoute` operationId).
+	UpdateAgentIssueRouteWithResponse(ctx context.Context, issueId string, params *UpdateAgentIssueRouteParams, body UpdateAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAgentIssueRouteResponse, error)
+
+	// AddAgentIssueCommentRouteWithBodyWithResponse Add Comment To Agent Issue
+	//
+	// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/comments (the `AddAgentIssueCommentRoute` operationId).
+	AddAgentIssueCommentRouteWithBodyWithResponse(ctx context.Context, issueId string, params *AddAgentIssueCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddAgentIssueCommentRouteResponse, error)
+
+	// AddAgentIssueCommentRouteWithResponse Add Comment To Agent Issue
+	//
+	// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/comments (the `AddAgentIssueCommentRoute` operationId).
+	AddAgentIssueCommentRouteWithResponse(ctx context.Context, issueId string, params *AddAgentIssueCommentRouteParams, body AddAgentIssueCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddAgentIssueCommentRouteResponse, error)
+
+	// MergeAgentIssuesRouteWithBodyWithResponse Merge Agent Issues
+	//
+	// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/merge (the `MergeAgentIssuesRoute` operationId).
+	MergeAgentIssuesRouteWithBodyWithResponse(ctx context.Context, issueId string, params *MergeAgentIssuesRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MergeAgentIssuesRouteResponse, error)
+
+	// MergeAgentIssuesRouteWithResponse Merge Agent Issues
+	//
+	// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/merge (the `MergeAgentIssuesRoute` operationId).
+	MergeAgentIssuesRouteWithResponse(ctx context.Context, issueId string, params *MergeAgentIssuesRouteParams, body MergeAgentIssuesRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*MergeAgentIssuesRouteResponse, error)
+
+	// AddAgentIssueTurnCommentRouteWithBodyWithResponse Add Turn Comment To Agent Issue
+	//
+	// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/turn-comments (the `AddAgentIssueTurnCommentRoute` operationId).
+	AddAgentIssueTurnCommentRouteWithBodyWithResponse(ctx context.Context, issueId string, params *AddAgentIssueTurnCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddAgentIssueTurnCommentRouteResponse, error)
+
+	// AddAgentIssueTurnCommentRouteWithResponse Add Turn Comment To Agent Issue
+	//
+	// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/issues/{issue_id}/turn-comments (the `AddAgentIssueTurnCommentRoute` operationId).
+	AddAgentIssueTurnCommentRouteWithResponse(ctx context.Context, issueId string, params *AddAgentIssueTurnCommentRouteParams, body AddAgentIssueTurnCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddAgentIssueTurnCommentRouteResponse, error)
 
 	// GetKnowledgeBaseListRouteWithResponse Get Knowledge Base List
 	//
@@ -169385,121 +171318,147 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/convai/tools/{tool_id}/executions (the `GetToolExecutionsRoute` operationId).
 	GetToolExecutionsRouteWithResponse(ctx context.Context, toolId string, params *GetToolExecutionsRouteParams, reqEditors ...RequestEditorFn) (*GetToolExecutionsRouteResponse, error)
 
-	// ListWorkspaceConversationTicketsRouteWithResponse List Workspace Conversation Tickets
+	// ListWorkspaceConversationTicketsRouteWithResponse List Workspace Agent Issues (Deprecated)
 	//
 	// List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/convai/triage-tickets (the `ListWorkspaceConversationTicketsRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	ListWorkspaceConversationTicketsRouteWithResponse(ctx context.Context, params *ListWorkspaceConversationTicketsRouteParams, reqEditors ...RequestEditorFn) (*ListWorkspaceConversationTicketsRouteResponse, error)
 
-	// CreateAgentConversationTicketRouteWithBodyWithResponse Create Agent Conversation Ticket
+	// CreateAgentConversationTicketRouteWithBodyWithResponse Create Agent Issue (Deprecated)
 	//
 	// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/triage-tickets (the `CreateAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateAgentConversationTicketRouteWithBodyWithResponse(ctx context.Context, params *CreateAgentConversationTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAgentConversationTicketRouteResponse, error)
 
-	// CreateAgentConversationTicketRouteWithResponse Create Agent Conversation Ticket
+	// CreateAgentConversationTicketRouteWithResponse Create Agent Issue (Deprecated)
 	//
 	// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/triage-tickets (the `CreateAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	CreateAgentConversationTicketRouteWithResponse(ctx context.Context, params *CreateAgentConversationTicketRouteParams, body CreateAgentConversationTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAgentConversationTicketRouteResponse, error)
 
-	// DeleteAgentConversationTicketRouteWithResponse Delete Agent Conversation Ticket
+	// DeleteAgentConversationTicketRouteWithResponse Delete Agent Issue (Deprecated)
 	//
 	// Delete an agent issue. Restricted to the issue creator or a workspace admin.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /v1/convai/triage-tickets/{agentqa_ticket_id} (the `DeleteAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	DeleteAgentConversationTicketRouteWithResponse(ctx context.Context, agentqaTicketId string, params *DeleteAgentConversationTicketRouteParams, reqEditors ...RequestEditorFn) (*DeleteAgentConversationTicketRouteResponse, error)
 
-	// GetAgentConversationTicketRouteWithResponse Get Agent Conversation Ticket
+	// GetAgentConversationTicketRouteWithResponse Get Agent Issue (Deprecated)
 	//
 	// Get an agent issue by ID.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /v1/convai/triage-tickets/{agentqa_ticket_id} (the `GetAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	GetAgentConversationTicketRouteWithResponse(ctx context.Context, agentqaTicketId string, params *GetAgentConversationTicketRouteParams, reqEditors ...RequestEditorFn) (*GetAgentConversationTicketRouteResponse, error)
 
-	// UpdateAgentConversationTicketRouteWithBodyWithResponse Update Agent Conversation Ticket
+	// UpdateAgentConversationTicketRouteWithBodyWithResponse Update Agent Issue (Deprecated)
 	//
 	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/convai/triage-tickets/{agentqa_ticket_id} (the `UpdateAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdateAgentConversationTicketRouteWithBodyWithResponse(ctx context.Context, agentqaTicketId string, params *UpdateAgentConversationTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAgentConversationTicketRouteResponse, error)
 
-	// UpdateAgentConversationTicketRouteWithResponse Update Agent Conversation Ticket
+	// UpdateAgentConversationTicketRouteWithResponse Update Agent Issue (Deprecated)
 	//
 	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /v1/convai/triage-tickets/{agentqa_ticket_id} (the `UpdateAgentConversationTicketRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	UpdateAgentConversationTicketRouteWithResponse(ctx context.Context, agentqaTicketId string, params *UpdateAgentConversationTicketRouteParams, body UpdateAgentConversationTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAgentConversationTicketRouteResponse, error)
 
-	// AddTicketCommentRouteWithBodyWithResponse Add Comment To Agent Conversation Ticket
+	// AddTicketCommentRouteWithBodyWithResponse Add Comment To Agent Issue (Deprecated)
 	//
 	// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments (the `AddTicketCommentRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AddTicketCommentRouteWithBodyWithResponse(ctx context.Context, agentqaTicketId string, params *AddTicketCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddTicketCommentRouteResponse, error)
 
-	// AddTicketCommentRouteWithResponse Add Comment To Agent Conversation Ticket
+	// AddTicketCommentRouteWithResponse Add Comment To Agent Issue (Deprecated)
 	//
 	// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments (the `AddTicketCommentRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AddTicketCommentRouteWithResponse(ctx context.Context, agentqaTicketId string, params *AddTicketCommentRouteParams, body AddTicketCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddTicketCommentRouteResponse, error)
 
-	// MergeAgentConversationTicketsRouteWithBodyWithResponse Merge Agent Conversation Tickets
+	// MergeAgentConversationTicketsRouteWithBodyWithResponse Merge Agent Issues (Deprecated)
 	//
 	// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge (the `MergeAgentConversationTicketsRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	MergeAgentConversationTicketsRouteWithBodyWithResponse(ctx context.Context, agentqaTicketId string, params *MergeAgentConversationTicketsRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MergeAgentConversationTicketsRouteResponse, error)
 
-	// MergeAgentConversationTicketsRouteWithResponse Merge Agent Conversation Tickets
+	// MergeAgentConversationTicketsRouteWithResponse Merge Agent Issues (Deprecated)
 	//
 	// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge (the `MergeAgentConversationTicketsRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	MergeAgentConversationTicketsRouteWithResponse(ctx context.Context, agentqaTicketId string, params *MergeAgentConversationTicketsRouteParams, body MergeAgentConversationTicketsRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*MergeAgentConversationTicketsRouteResponse, error)
 
-	// AddTurnCommentRouteWithBodyWithResponse Add Turn Comment To Agent Conversation Ticket
+	// AddTurnCommentRouteWithBodyWithResponse Add Turn Comment To Agent Issue (Deprecated)
 	//
 	// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments (the `AddTurnCommentRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AddTurnCommentRouteWithBodyWithResponse(ctx context.Context, agentqaTicketId string, params *AddTurnCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddTurnCommentRouteResponse, error)
 
-	// AddTurnCommentRouteWithResponse Add Turn Comment To Agent Conversation Ticket
+	// AddTurnCommentRouteWithResponse Add Turn Comment To Agent Issue (Deprecated)
 	//
 	// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments (the `AddTurnCommentRoute` operationId).
+	//
+	// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AddTurnCommentRouteWithResponse(ctx context.Context, agentqaTicketId string, params *AddTurnCommentRouteParams, body AddTurnCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddTurnCommentRouteResponse, error)
 
 	// HandleTwilioOutboundCallWithBodyWithResponse Handle An Outbound Call Via Twilio
@@ -176625,6 +178584,150 @@ func (r PostAgentHoldAudioRouteResponse) ContentType() string {
 	return ""
 }
 
+type ListAgentIssuesRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetAgentIssuesPageResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAgentIssuesRouteResponse) GetJSON200() *GetAgentIssuesPageResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListAgentIssuesRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAgentIssuesRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAgentIssuesRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAgentIssuesRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAgentIssuesRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateManualAgentIssueRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentIssueResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateManualAgentIssueRouteResponse) GetJSON200() *AgentIssueResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateManualAgentIssueRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateManualAgentIssueRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateManualAgentIssueRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateManualAgentIssueRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateManualAgentIssueRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAgentIssueAssignableUsersRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]AssignableUserResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAgentIssueAssignableUsersRouteResponse) GetJSON200() *[]AssignableUserResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetAgentIssueAssignableUsersRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAgentIssueAssignableUsersRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAgentIssueAssignableUsersRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAgentIssueAssignableUsersRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAgentIssueAssignableUsersRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type QueryAgentKnowledgeBaseRagRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -177294,13 +179397,13 @@ type ListAgentConversationTicketsRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetAgentConversationTicketsPageResponseModel
+	JSON200 *GetAgentIssuesPageResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListAgentConversationTicketsRouteResponse) GetJSON200() *GetAgentConversationTicketsPageResponseModel {
+func (r ListAgentConversationTicketsRouteResponse) GetJSON200() *GetAgentIssuesPageResponseModel {
 	return r.JSON200
 }
 
@@ -177342,13 +179445,13 @@ type CreateManualAgentTicketRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AgentConversationTicketResponseModel
+	JSON200 *AgentIssueResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateManualAgentTicketRouteResponse) GetJSON200() *AgentConversationTicketResponseModel {
+func (r CreateManualAgentTicketRouteResponse) GetJSON200() *AgentIssueResponseModel {
 	return r.JSON200
 }
 
@@ -180170,6 +182273,383 @@ func (r HandleExotelOutboundCallResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r HandleExotelOutboundCallResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListWorkspaceAgentIssuesRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GetAgentIssuesPageResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListWorkspaceAgentIssuesRouteResponse) GetJSON200() *GetAgentIssuesPageResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListWorkspaceAgentIssuesRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListWorkspaceAgentIssuesRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListWorkspaceAgentIssuesRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListWorkspaceAgentIssuesRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListWorkspaceAgentIssuesRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAgentIssueRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentIssueResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateAgentIssueRouteResponse) GetJSON200() *AgentIssueResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateAgentIssueRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAgentIssueRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAgentIssueRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAgentIssueRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAgentIssueRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAgentIssueRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteAgentIssueRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAgentIssueRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAgentIssueRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAgentIssueRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAgentIssueRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetAgentIssueRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentIssueResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetAgentIssueRouteResponse) GetJSON200() *AgentIssueResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetAgentIssueRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetAgentIssueRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetAgentIssueRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetAgentIssueRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetAgentIssueRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAgentIssueRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentIssueResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateAgentIssueRouteResponse) GetJSON200() *AgentIssueResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateAgentIssueRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateAgentIssueRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAgentIssueRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAgentIssueRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAgentIssueRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AddAgentIssueCommentRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentIssueResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AddAgentIssueCommentRouteResponse) GetJSON200() *AgentIssueResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AddAgentIssueCommentRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AddAgentIssueCommentRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddAgentIssueCommentRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddAgentIssueCommentRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddAgentIssueCommentRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type MergeAgentIssuesRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentIssueResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r MergeAgentIssuesRouteResponse) GetJSON200() *AgentIssueResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r MergeAgentIssuesRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r MergeAgentIssuesRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r MergeAgentIssuesRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MergeAgentIssuesRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r MergeAgentIssuesRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AddAgentIssueTurnCommentRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *AgentIssueResponseModel
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AddAgentIssueTurnCommentRouteResponse) GetJSON200() *AgentIssueResponseModel {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AddAgentIssueTurnCommentRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AddAgentIssueTurnCommentRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddAgentIssueTurnCommentRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddAgentIssueTurnCommentRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddAgentIssueTurnCommentRouteResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -185459,13 +187939,13 @@ type ListWorkspaceConversationTicketsRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *GetAgentConversationTicketsPageResponseModel
+	JSON200 *GetAgentIssuesPageResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListWorkspaceConversationTicketsRouteResponse) GetJSON200() *GetAgentConversationTicketsPageResponseModel {
+func (r ListWorkspaceConversationTicketsRouteResponse) GetJSON200() *GetAgentIssuesPageResponseModel {
 	return r.JSON200
 }
 
@@ -185507,13 +187987,13 @@ type CreateAgentConversationTicketRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AgentConversationTicketResponseModel
+	JSON200 *AgentIssueResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateAgentConversationTicketRouteResponse) GetJSON200() *AgentConversationTicketResponseModel {
+func (r CreateAgentConversationTicketRouteResponse) GetJSON200() *AgentIssueResponseModel {
 	return r.JSON200
 }
 
@@ -185596,13 +188076,13 @@ type GetAgentConversationTicketRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AgentConversationTicketResponseModel
+	JSON200 *AgentIssueResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetAgentConversationTicketRouteResponse) GetJSON200() *AgentConversationTicketResponseModel {
+func (r GetAgentConversationTicketRouteResponse) GetJSON200() *AgentIssueResponseModel {
 	return r.JSON200
 }
 
@@ -185644,13 +188124,13 @@ type UpdateAgentConversationTicketRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AgentConversationTicketResponseModel
+	JSON200 *AgentIssueResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateAgentConversationTicketRouteResponse) GetJSON200() *AgentConversationTicketResponseModel {
+func (r UpdateAgentConversationTicketRouteResponse) GetJSON200() *AgentIssueResponseModel {
 	return r.JSON200
 }
 
@@ -185692,13 +188172,13 @@ type AddTicketCommentRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AgentConversationTicketResponseModel
+	JSON200 *AgentIssueResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r AddTicketCommentRouteResponse) GetJSON200() *AgentConversationTicketResponseModel {
+func (r AddTicketCommentRouteResponse) GetJSON200() *AgentIssueResponseModel {
 	return r.JSON200
 }
 
@@ -185740,13 +188220,13 @@ type MergeAgentConversationTicketsRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AgentConversationTicketResponseModel
+	JSON200 *AgentIssueResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r MergeAgentConversationTicketsRouteResponse) GetJSON200() *AgentConversationTicketResponseModel {
+func (r MergeAgentConversationTicketsRouteResponse) GetJSON200() *AgentIssueResponseModel {
 	return r.JSON200
 }
 
@@ -185788,13 +188268,13 @@ type AddTurnCommentRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *AgentConversationTicketResponseModel
+	JSON200 *AgentIssueResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r AddTurnCommentRouteResponse) GetJSON200() *AgentConversationTicketResponseModel {
+func (r AddTurnCommentRouteResponse) GetJSON200() *AgentIssueResponseModel {
 	return r.JSON200
 }
 
@@ -202707,6 +205187,66 @@ func (c *ClientWithResponses) PostAgentHoldAudioRouteWithBodyWithResponse(ctx co
 	return ParsePostAgentHoldAudioRouteResponse(rsp)
 }
 
+// ListAgentIssuesRouteWithResponse List Agent Issues
+//
+// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/convai/agents/{agent_id}/issues (the `ListAgentIssuesRoute` operationId).
+func (c *ClientWithResponses) ListAgentIssuesRouteWithResponse(ctx context.Context, agentId string, params *ListAgentIssuesRouteParams, reqEditors ...RequestEditorFn) (*ListAgentIssuesRouteResponse, error) {
+	rsp, err := c.ListAgentIssuesRoute(ctx, agentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAgentIssuesRouteResponse(rsp)
+}
+
+// CreateManualAgentIssueRouteWithBodyWithResponse Create Manual Agent Issue
+//
+// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/agents/{agent_id}/issues (the `CreateManualAgentIssueRoute` operationId).
+func (c *ClientWithResponses) CreateManualAgentIssueRouteWithBodyWithResponse(ctx context.Context, agentId string, params *CreateManualAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateManualAgentIssueRouteResponse, error) {
+	rsp, err := c.CreateManualAgentIssueRouteWithBody(ctx, agentId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateManualAgentIssueRouteResponse(rsp)
+}
+
+// CreateManualAgentIssueRouteWithResponse Create Manual Agent Issue
+//
+// Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/agents/{agent_id}/issues (the `CreateManualAgentIssueRoute` operationId).
+func (c *ClientWithResponses) CreateManualAgentIssueRouteWithResponse(ctx context.Context, agentId string, params *CreateManualAgentIssueRouteParams, body CreateManualAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateManualAgentIssueRouteResponse, error) {
+	rsp, err := c.CreateManualAgentIssueRoute(ctx, agentId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateManualAgentIssueRouteResponse(rsp)
+}
+
+// GetAgentIssueAssignableUsersRouteWithResponse Get Agent Issue Assignable Users
+//
+// All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/convai/agents/{agent_id}/issues/assignable-users (the `GetAgentIssueAssignableUsersRoute` operationId).
+func (c *ClientWithResponses) GetAgentIssueAssignableUsersRouteWithResponse(ctx context.Context, agentId string, params *GetAgentIssueAssignableUsersRouteParams, reqEditors ...RequestEditorFn) (*GetAgentIssueAssignableUsersRouteResponse, error) {
+	rsp, err := c.GetAgentIssueAssignableUsersRoute(ctx, agentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAgentIssueAssignableUsersRouteResponse(rsp)
+}
+
 // QueryAgentKnowledgeBaseRagRouteWithBodyWithResponse Query Agent Knowledge Base Rag
 //
 // Run one of the agent's exact knowledge base retrieval strategies for an ad-hoc request and return what the agent would retrieve: ranked chunks for semantic or keyword search, a document's content for cat, or the entries of a folder for ls. Read-only: no conversation is created. The response reflects current retrieval internals and may evolve.
@@ -203058,13 +205598,15 @@ func (c *ClientWithResponses) GetAgentTopicsRouteWithResponse(ctx context.Contex
 	return ParseGetAgentTopicsRouteResponse(rsp)
 }
 
-// ListAgentConversationTicketsRouteWithResponse List Agent Conversation Tickets
+// ListAgentConversationTicketsRouteWithResponse List Agent Issues (Deprecated)
 //
-// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not tickets an agent opens for end users.
+// List an agent's issues, ordered by most recently created first unless sorted by priority. These are issues about the agent's own performance on a conversation (to work on with Architect), not issues an agent opens for end users.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/convai/agents/{agent_id}/triage-tickets (the `ListAgentConversationTicketsRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) ListAgentConversationTicketsRouteWithResponse(ctx context.Context, agentId string, params *ListAgentConversationTicketsRouteParams, reqEditors ...RequestEditorFn) (*ListAgentConversationTicketsRouteResponse, error) {
 	rsp, err := c.ListAgentConversationTicketsRoute(ctx, agentId, params, reqEditors...)
 	if err != nil {
@@ -203073,13 +205615,15 @@ func (c *ClientWithResponses) ListAgentConversationTicketsRouteWithResponse(ctx 
 	return ParseListAgentConversationTicketsRouteResponse(rsp)
 }
 
-// CreateManualAgentTicketRouteWithBodyWithResponse Create Manual Agent Ticket
+// CreateManualAgentTicketRouteWithBodyWithResponse Create Manual Agent Issue (Deprecated)
 //
 // Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/agents/{agent_id}/triage-tickets (the `CreateManualAgentTicketRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) CreateManualAgentTicketRouteWithBodyWithResponse(ctx context.Context, agentId string, params *CreateManualAgentTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateManualAgentTicketRouteResponse, error) {
 	rsp, err := c.CreateManualAgentTicketRouteWithBody(ctx, agentId, params, contentType, body, reqEditors...)
 	if err != nil {
@@ -203088,13 +205632,14 @@ func (c *ClientWithResponses) CreateManualAgentTicketRouteWithBodyWithResponse(c
 	return ParseCreateManualAgentTicketRouteResponse(rsp)
 }
 
-// CreateManualAgentTicketRouteWithResponse Create Manual Agent Ticket
+// CreateManualAgentTicketRouteWithResponse Create Manual Agent Issue (Deprecated)
 //
 // Manually raise a follow-up issue against an agent, not tied to any conversation (for example a task like 'add the KB about X'). Without a title, one is derived from the comment. Requires viewer access to the agent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/agents/{agent_id}/triage-tickets (the `CreateManualAgentTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) CreateManualAgentTicketRouteWithResponse(ctx context.Context, agentId string, params *CreateManualAgentTicketRouteParams, body CreateManualAgentTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateManualAgentTicketRouteResponse, error) {
 	rsp, err := c.CreateManualAgentTicketRoute(ctx, agentId, params, body, reqEditors...)
 	if err != nil {
@@ -203103,13 +205648,15 @@ func (c *ClientWithResponses) CreateManualAgentTicketRouteWithResponse(ctx conte
 	return ParseCreateManualAgentTicketRouteResponse(rsp)
 }
 
-// GetAssignableUsersRouteWithResponse Get Agent Conversation Ticket Assignable Users
+// GetAssignableUsersRouteWithResponse Get Agent Issue Assignable Users (Deprecated)
 //
 // All non-service-account workspace members, each flagged with whether they currently have at least viewer access to the agent. Members without access are included (not filtered out) so the UI can offer them as an assignee and prompt to grant access first.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/convai/agents/{agent_id}/triage-tickets/assignable-users (the `GetAssignableUsersRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) GetAssignableUsersRouteWithResponse(ctx context.Context, agentId string, params *GetAssignableUsersRouteParams, reqEditors ...RequestEditorFn) (*GetAssignableUsersRouteResponse, error) {
 	rsp, err := c.GetAssignableUsersRoute(ctx, agentId, params, reqEditors...)
 	if err != nil {
@@ -204243,6 +206790,201 @@ func (c *ClientWithResponses) HandleExotelOutboundCallWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseHandleExotelOutboundCallResponse(rsp)
+}
+
+// ListWorkspaceAgentIssuesRouteWithResponse List Workspace Agent Issues
+//
+// List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/convai/issues (the `ListWorkspaceAgentIssuesRoute` operationId).
+func (c *ClientWithResponses) ListWorkspaceAgentIssuesRouteWithResponse(ctx context.Context, params *ListWorkspaceAgentIssuesRouteParams, reqEditors ...RequestEditorFn) (*ListWorkspaceAgentIssuesRouteResponse, error) {
+	rsp, err := c.ListWorkspaceAgentIssuesRoute(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListWorkspaceAgentIssuesRouteResponse(rsp)
+}
+
+// CreateAgentIssueRouteWithBodyWithResponse Create Agent Issue
+//
+// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/issues (the `CreateAgentIssueRoute` operationId).
+func (c *ClientWithResponses) CreateAgentIssueRouteWithBodyWithResponse(ctx context.Context, params *CreateAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAgentIssueRouteResponse, error) {
+	rsp, err := c.CreateAgentIssueRouteWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAgentIssueRouteResponse(rsp)
+}
+
+// CreateAgentIssueRouteWithResponse Create Agent Issue
+//
+// Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/issues (the `CreateAgentIssueRoute` operationId).
+func (c *ClientWithResponses) CreateAgentIssueRouteWithResponse(ctx context.Context, params *CreateAgentIssueRouteParams, body CreateAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAgentIssueRouteResponse, error) {
+	rsp, err := c.CreateAgentIssueRoute(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAgentIssueRouteResponse(rsp)
+}
+
+// DeleteAgentIssueRouteWithResponse Delete Agent Issue
+//
+// Delete an agent issue. Restricted to the issue creator or a workspace admin.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/convai/issues/{issue_id} (the `DeleteAgentIssueRoute` operationId).
+func (c *ClientWithResponses) DeleteAgentIssueRouteWithResponse(ctx context.Context, issueId string, params *DeleteAgentIssueRouteParams, reqEditors ...RequestEditorFn) (*DeleteAgentIssueRouteResponse, error) {
+	rsp, err := c.DeleteAgentIssueRoute(ctx, issueId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAgentIssueRouteResponse(rsp)
+}
+
+// GetAgentIssueRouteWithResponse Get Agent Issue
+//
+// Get an agent issue by ID.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/convai/issues/{issue_id} (the `GetAgentIssueRoute` operationId).
+func (c *ClientWithResponses) GetAgentIssueRouteWithResponse(ctx context.Context, issueId string, params *GetAgentIssueRouteParams, reqEditors ...RequestEditorFn) (*GetAgentIssueRouteResponse, error) {
+	rsp, err := c.GetAgentIssueRoute(ctx, issueId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetAgentIssueRouteResponse(rsp)
+}
+
+// UpdateAgentIssueRouteWithBodyWithResponse Update Agent Issue
+//
+// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/convai/issues/{issue_id} (the `UpdateAgentIssueRoute` operationId).
+func (c *ClientWithResponses) UpdateAgentIssueRouteWithBodyWithResponse(ctx context.Context, issueId string, params *UpdateAgentIssueRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAgentIssueRouteResponse, error) {
+	rsp, err := c.UpdateAgentIssueRouteWithBody(ctx, issueId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAgentIssueRouteResponse(rsp)
+}
+
+// UpdateAgentIssueRouteWithResponse Update Agent Issue
+//
+// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/convai/issues/{issue_id} (the `UpdateAgentIssueRoute` operationId).
+func (c *ClientWithResponses) UpdateAgentIssueRouteWithResponse(ctx context.Context, issueId string, params *UpdateAgentIssueRouteParams, body UpdateAgentIssueRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAgentIssueRouteResponse, error) {
+	rsp, err := c.UpdateAgentIssueRoute(ctx, issueId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAgentIssueRouteResponse(rsp)
+}
+
+// AddAgentIssueCommentRouteWithBodyWithResponse Add Comment To Agent Issue
+//
+// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/comments (the `AddAgentIssueCommentRoute` operationId).
+func (c *ClientWithResponses) AddAgentIssueCommentRouteWithBodyWithResponse(ctx context.Context, issueId string, params *AddAgentIssueCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddAgentIssueCommentRouteResponse, error) {
+	rsp, err := c.AddAgentIssueCommentRouteWithBody(ctx, issueId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddAgentIssueCommentRouteResponse(rsp)
+}
+
+// AddAgentIssueCommentRouteWithResponse Add Comment To Agent Issue
+//
+// Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/comments (the `AddAgentIssueCommentRoute` operationId).
+func (c *ClientWithResponses) AddAgentIssueCommentRouteWithResponse(ctx context.Context, issueId string, params *AddAgentIssueCommentRouteParams, body AddAgentIssueCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddAgentIssueCommentRouteResponse, error) {
+	rsp, err := c.AddAgentIssueCommentRoute(ctx, issueId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddAgentIssueCommentRouteResponse(rsp)
+}
+
+// MergeAgentIssuesRouteWithBodyWithResponse Merge Agent Issues
+//
+// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/merge (the `MergeAgentIssuesRoute` operationId).
+func (c *ClientWithResponses) MergeAgentIssuesRouteWithBodyWithResponse(ctx context.Context, issueId string, params *MergeAgentIssuesRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MergeAgentIssuesRouteResponse, error) {
+	rsp, err := c.MergeAgentIssuesRouteWithBody(ctx, issueId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMergeAgentIssuesRouteResponse(rsp)
+}
+
+// MergeAgentIssuesRouteWithResponse Merge Agent Issues
+//
+// Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/merge (the `MergeAgentIssuesRoute` operationId).
+func (c *ClientWithResponses) MergeAgentIssuesRouteWithResponse(ctx context.Context, issueId string, params *MergeAgentIssuesRouteParams, body MergeAgentIssuesRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*MergeAgentIssuesRouteResponse, error) {
+	rsp, err := c.MergeAgentIssuesRoute(ctx, issueId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMergeAgentIssuesRouteResponse(rsp)
+}
+
+// AddAgentIssueTurnCommentRouteWithBodyWithResponse Add Turn Comment To Agent Issue
+//
+// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/turn-comments (the `AddAgentIssueTurnCommentRoute` operationId).
+func (c *ClientWithResponses) AddAgentIssueTurnCommentRouteWithBodyWithResponse(ctx context.Context, issueId string, params *AddAgentIssueTurnCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddAgentIssueTurnCommentRouteResponse, error) {
+	rsp, err := c.AddAgentIssueTurnCommentRouteWithBody(ctx, issueId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddAgentIssueTurnCommentRouteResponse(rsp)
+}
+
+// AddAgentIssueTurnCommentRouteWithResponse Add Turn Comment To Agent Issue
+//
+// Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/issues/{issue_id}/turn-comments (the `AddAgentIssueTurnCommentRoute` operationId).
+func (c *ClientWithResponses) AddAgentIssueTurnCommentRouteWithResponse(ctx context.Context, issueId string, params *AddAgentIssueTurnCommentRouteParams, body AddAgentIssueTurnCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddAgentIssueTurnCommentRouteResponse, error) {
+	rsp, err := c.AddAgentIssueTurnCommentRoute(ctx, issueId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddAgentIssueTurnCommentRouteResponse(rsp)
 }
 
 // GetKnowledgeBaseListRouteWithResponse Get Knowledge Base List
@@ -206515,13 +209257,15 @@ func (c *ClientWithResponses) GetToolExecutionsRouteWithResponse(ctx context.Con
 	return ParseGetToolExecutionsRouteResponse(rsp)
 }
 
-// ListWorkspaceConversationTicketsRouteWithResponse List Workspace Conversation Tickets
+// ListWorkspaceConversationTicketsRouteWithResponse List Workspace Agent Issues (Deprecated)
 //
 // List agent issues across every agent in the workspace, ordered by most recently created first. Use this to build a workspace-wide view (for example, issues assigned to the caller). Supports the same filters, sorting and search as the per-agent endpoint. Issues for agents the caller cannot access are omitted.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/convai/triage-tickets (the `ListWorkspaceConversationTicketsRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) ListWorkspaceConversationTicketsRouteWithResponse(ctx context.Context, params *ListWorkspaceConversationTicketsRouteParams, reqEditors ...RequestEditorFn) (*ListWorkspaceConversationTicketsRouteResponse, error) {
 	rsp, err := c.ListWorkspaceConversationTicketsRoute(ctx, params, reqEditors...)
 	if err != nil {
@@ -206530,13 +209274,15 @@ func (c *ClientWithResponses) ListWorkspaceConversationTicketsRouteWithResponse(
 	return ParseListWorkspaceConversationTicketsRouteResponse(rsp)
 }
 
-// CreateAgentConversationTicketRouteWithBodyWithResponse Create Agent Conversation Ticket
+// CreateAgentConversationTicketRouteWithBodyWithResponse Create Agent Issue (Deprecated)
 //
 // Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/triage-tickets (the `CreateAgentConversationTicketRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) CreateAgentConversationTicketRouteWithBodyWithResponse(ctx context.Context, params *CreateAgentConversationTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAgentConversationTicketRouteResponse, error) {
 	rsp, err := c.CreateAgentConversationTicketRouteWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
@@ -206545,13 +209291,14 @@ func (c *ClientWithResponses) CreateAgentConversationTicketRouteWithBodyWithResp
 	return ParseCreateAgentConversationTicketRouteResponse(rsp)
 }
 
-// CreateAgentConversationTicketRouteWithResponse Create Agent Conversation Ticket
+// CreateAgentConversationTicketRouteWithResponse Create Agent Issue (Deprecated)
 //
 // Raise an issue about an agent's performance on a conversation, to work on with Architect. Provide an overall comment and/or turn-level comments describing what went wrong.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/triage-tickets (the `CreateAgentConversationTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) CreateAgentConversationTicketRouteWithResponse(ctx context.Context, params *CreateAgentConversationTicketRouteParams, body CreateAgentConversationTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAgentConversationTicketRouteResponse, error) {
 	rsp, err := c.CreateAgentConversationTicketRoute(ctx, params, body, reqEditors...)
 	if err != nil {
@@ -206560,13 +209307,15 @@ func (c *ClientWithResponses) CreateAgentConversationTicketRouteWithResponse(ctx
 	return ParseCreateAgentConversationTicketRouteResponse(rsp)
 }
 
-// DeleteAgentConversationTicketRouteWithResponse Delete Agent Conversation Ticket
+// DeleteAgentConversationTicketRouteWithResponse Delete Agent Issue (Deprecated)
 //
 // Delete an agent issue. Restricted to the issue creator or a workspace admin.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /v1/convai/triage-tickets/{agentqa_ticket_id} (the `DeleteAgentConversationTicketRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) DeleteAgentConversationTicketRouteWithResponse(ctx context.Context, agentqaTicketId string, params *DeleteAgentConversationTicketRouteParams, reqEditors ...RequestEditorFn) (*DeleteAgentConversationTicketRouteResponse, error) {
 	rsp, err := c.DeleteAgentConversationTicketRoute(ctx, agentqaTicketId, params, reqEditors...)
 	if err != nil {
@@ -206575,13 +209324,15 @@ func (c *ClientWithResponses) DeleteAgentConversationTicketRouteWithResponse(ctx
 	return ParseDeleteAgentConversationTicketRouteResponse(rsp)
 }
 
-// GetAgentConversationTicketRouteWithResponse Get Agent Conversation Ticket
+// GetAgentConversationTicketRouteWithResponse Get Agent Issue (Deprecated)
 //
 // Get an agent issue by ID.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /v1/convai/triage-tickets/{agentqa_ticket_id} (the `GetAgentConversationTicketRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) GetAgentConversationTicketRouteWithResponse(ctx context.Context, agentqaTicketId string, params *GetAgentConversationTicketRouteParams, reqEditors ...RequestEditorFn) (*GetAgentConversationTicketRouteResponse, error) {
 	rsp, err := c.GetAgentConversationTicketRoute(ctx, agentqaTicketId, params, reqEditors...)
 	if err != nil {
@@ -206590,13 +209341,15 @@ func (c *ClientWithResponses) GetAgentConversationTicketRouteWithResponse(ctx co
 	return ParseGetAgentConversationTicketRouteResponse(rsp)
 }
 
-// UpdateAgentConversationTicketRouteWithBodyWithResponse Update Agent Conversation Ticket
+// UpdateAgentConversationTicketRouteWithBodyWithResponse Update Agent Issue (Deprecated)
 //
 // Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/convai/triage-tickets/{agentqa_ticket_id} (the `UpdateAgentConversationTicketRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) UpdateAgentConversationTicketRouteWithBodyWithResponse(ctx context.Context, agentqaTicketId string, params *UpdateAgentConversationTicketRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAgentConversationTicketRouteResponse, error) {
 	rsp, err := c.UpdateAgentConversationTicketRouteWithBody(ctx, agentqaTicketId, params, contentType, body, reqEditors...)
 	if err != nil {
@@ -206605,13 +209358,14 @@ func (c *ClientWithResponses) UpdateAgentConversationTicketRouteWithBodyWithResp
 	return ParseUpdateAgentConversationTicketRouteResponse(rsp)
 }
 
-// UpdateAgentConversationTicketRouteWithResponse Update Agent Conversation Ticket
+// UpdateAgentConversationTicketRouteWithResponse Update Agent Issue (Deprecated)
 //
 // Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /v1/convai/triage-tickets/{agentqa_ticket_id} (the `UpdateAgentConversationTicketRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) UpdateAgentConversationTicketRouteWithResponse(ctx context.Context, agentqaTicketId string, params *UpdateAgentConversationTicketRouteParams, body UpdateAgentConversationTicketRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAgentConversationTicketRouteResponse, error) {
 	rsp, err := c.UpdateAgentConversationTicketRoute(ctx, agentqaTicketId, params, body, reqEditors...)
 	if err != nil {
@@ -206620,13 +209374,15 @@ func (c *ClientWithResponses) UpdateAgentConversationTicketRouteWithResponse(ctx
 	return ParseUpdateAgentConversationTicketRouteResponse(rsp)
 }
 
-// AddTicketCommentRouteWithBodyWithResponse Add Comment To Agent Conversation Ticket
+// AddTicketCommentRouteWithBodyWithResponse Add Comment To Agent Issue (Deprecated)
 //
 // Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments (the `AddTicketCommentRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) AddTicketCommentRouteWithBodyWithResponse(ctx context.Context, agentqaTicketId string, params *AddTicketCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddTicketCommentRouteResponse, error) {
 	rsp, err := c.AddTicketCommentRouteWithBody(ctx, agentqaTicketId, params, contentType, body, reqEditors...)
 	if err != nil {
@@ -206635,13 +209391,14 @@ func (c *ClientWithResponses) AddTicketCommentRouteWithBodyWithResponse(ctx cont
 	return ParseAddTicketCommentRouteResponse(rsp)
 }
 
-// AddTicketCommentRouteWithResponse Add Comment To Agent Conversation Ticket
+// AddTicketCommentRouteWithResponse Add Comment To Agent Issue (Deprecated)
 //
 // Append a comment discussing how to resolve the agent issue. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/comments (the `AddTicketCommentRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) AddTicketCommentRouteWithResponse(ctx context.Context, agentqaTicketId string, params *AddTicketCommentRouteParams, body AddTicketCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddTicketCommentRouteResponse, error) {
 	rsp, err := c.AddTicketCommentRoute(ctx, agentqaTicketId, params, body, reqEditors...)
 	if err != nil {
@@ -206650,13 +209407,15 @@ func (c *ClientWithResponses) AddTicketCommentRouteWithResponse(ctx context.Cont
 	return ParseAddTicketCommentRouteResponse(rsp)
 }
 
-// MergeAgentConversationTicketsRouteWithBodyWithResponse Merge Agent Conversation Tickets
+// MergeAgentConversationTicketsRouteWithBodyWithResponse Merge Agent Issues (Deprecated)
 //
 // Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge (the `MergeAgentConversationTicketsRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) MergeAgentConversationTicketsRouteWithBodyWithResponse(ctx context.Context, agentqaTicketId string, params *MergeAgentConversationTicketsRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MergeAgentConversationTicketsRouteResponse, error) {
 	rsp, err := c.MergeAgentConversationTicketsRouteWithBody(ctx, agentqaTicketId, params, contentType, body, reqEditors...)
 	if err != nil {
@@ -206665,13 +209424,14 @@ func (c *ClientWithResponses) MergeAgentConversationTicketsRouteWithBodyWithResp
 	return ParseMergeAgentConversationTicketsRouteResponse(rsp)
 }
 
-// MergeAgentConversationTicketsRouteWithResponse Merge Agent Conversation Tickets
+// MergeAgentConversationTicketsRouteWithResponse Merge Agent Issues (Deprecated)
 //
 // Merge other open issues of the same agent into this pending, in-progress, or resolved one. Their conversations move onto this issue, its priority is raised to the highest among them, and they are kept with status 'merged'. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/merge (the `MergeAgentConversationTicketsRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) MergeAgentConversationTicketsRouteWithResponse(ctx context.Context, agentqaTicketId string, params *MergeAgentConversationTicketsRouteParams, body MergeAgentConversationTicketsRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*MergeAgentConversationTicketsRouteResponse, error) {
 	rsp, err := c.MergeAgentConversationTicketsRoute(ctx, agentqaTicketId, params, body, reqEditors...)
 	if err != nil {
@@ -206680,13 +209440,15 @@ func (c *ClientWithResponses) MergeAgentConversationTicketsRouteWithResponse(ctx
 	return ParseMergeAgentConversationTicketsRouteResponse(rsp)
 }
 
-// AddTurnCommentRouteWithBodyWithResponse Add Turn Comment To Agent Conversation Ticket
+// AddTurnCommentRouteWithBodyWithResponse Add Turn Comment To Agent Issue (Deprecated)
 //
 // Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments (the `AddTurnCommentRoute` operationId).
+//
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) AddTurnCommentRouteWithBodyWithResponse(ctx context.Context, agentqaTicketId string, params *AddTurnCommentRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddTurnCommentRouteResponse, error) {
 	rsp, err := c.AddTurnCommentRouteWithBody(ctx, agentqaTicketId, params, contentType, body, reqEditors...)
 	if err != nil {
@@ -206695,13 +209457,14 @@ func (c *ClientWithResponses) AddTurnCommentRouteWithBodyWithResponse(ctx contex
 	return ParseAddTurnCommentRouteResponse(rsp)
 }
 
-// AddTurnCommentRouteWithResponse Add Turn Comment To Agent Conversation Ticket
+// AddTurnCommentRouteWithResponse Add Turn Comment To Agent Issue (Deprecated)
 //
 // Append a turn-level comment to an agent issue. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /v1/convai/triage-tickets/{agentqa_ticket_id}/turn-comments (the `AddTurnCommentRoute` operationId).
+// Deprecated: this operation has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 func (c *ClientWithResponses) AddTurnCommentRouteWithResponse(ctx context.Context, agentqaTicketId string, params *AddTurnCommentRouteParams, body AddTurnCommentRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*AddTurnCommentRouteResponse, error) {
 	rsp, err := c.AddTurnCommentRoute(ctx, agentqaTicketId, params, body, reqEditors...)
 	if err != nil {
@@ -215783,6 +218546,105 @@ func ParsePostAgentHoldAudioRouteResponse(rsp *http.Response) (*PostAgentHoldAud
 	return response, nil
 }
 
+// ParseListAgentIssuesRouteResponse parses an HTTP response from a ListAgentIssuesRouteWithResponse call
+func ParseListAgentIssuesRouteResponse(rsp *http.Response) (*ListAgentIssuesRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAgentIssuesRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetAgentIssuesPageResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateManualAgentIssueRouteResponse parses an HTTP response from a CreateManualAgentIssueRouteWithResponse call
+func ParseCreateManualAgentIssueRouteResponse(rsp *http.Response) (*CreateManualAgentIssueRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateManualAgentIssueRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentIssueResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAgentIssueAssignableUsersRouteResponse parses an HTTP response from a GetAgentIssueAssignableUsersRouteWithResponse call
+func ParseGetAgentIssueAssignableUsersRouteResponse(rsp *http.Response) (*GetAgentIssueAssignableUsersRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAgentIssueAssignableUsersRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []AssignableUserResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseQueryAgentKnowledgeBaseRagRouteResponse parses an HTTP response from a QueryAgentKnowledgeBaseRagRouteWithResponse call
 func ParseQueryAgentKnowledgeBaseRagRouteResponse(rsp *http.Response) (*QueryAgentKnowledgeBaseRagRouteResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -216256,7 +219118,7 @@ func ParseListAgentConversationTicketsRouteResponse(rsp *http.Response) (*ListAg
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetAgentConversationTicketsPageResponseModel
+		var dest GetAgentIssuesPageResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -216289,7 +219151,7 @@ func ParseCreateManualAgentTicketRouteResponse(rsp *http.Response) (*CreateManua
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AgentConversationTicketResponseModel
+		var dest AgentIssueResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -218264,6 +221126,266 @@ func ParseHandleExotelOutboundCallResponse(rsp *http.Response) (*HandleExotelOut
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ExotelOutboundCallResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListWorkspaceAgentIssuesRouteResponse parses an HTTP response from a ListWorkspaceAgentIssuesRouteWithResponse call
+func ParseListWorkspaceAgentIssuesRouteResponse(rsp *http.Response) (*ListWorkspaceAgentIssuesRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListWorkspaceAgentIssuesRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest GetAgentIssuesPageResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateAgentIssueRouteResponse parses an HTTP response from a CreateAgentIssueRouteWithResponse call
+func ParseCreateAgentIssueRouteResponse(rsp *http.Response) (*CreateAgentIssueRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAgentIssueRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentIssueResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteAgentIssueRouteResponse parses an HTTP response from a DeleteAgentIssueRouteWithResponse call
+func ParseDeleteAgentIssueRouteResponse(rsp *http.Response) (*DeleteAgentIssueRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAgentIssueRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetAgentIssueRouteResponse parses an HTTP response from a GetAgentIssueRouteWithResponse call
+func ParseGetAgentIssueRouteResponse(rsp *http.Response) (*GetAgentIssueRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetAgentIssueRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentIssueResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAgentIssueRouteResponse parses an HTTP response from a UpdateAgentIssueRouteWithResponse call
+func ParseUpdateAgentIssueRouteResponse(rsp *http.Response) (*UpdateAgentIssueRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAgentIssueRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentIssueResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAddAgentIssueCommentRouteResponse parses an HTTP response from a AddAgentIssueCommentRouteWithResponse call
+func ParseAddAgentIssueCommentRouteResponse(rsp *http.Response) (*AddAgentIssueCommentRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddAgentIssueCommentRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentIssueResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseMergeAgentIssuesRouteResponse parses an HTTP response from a MergeAgentIssuesRouteWithResponse call
+func ParseMergeAgentIssuesRouteResponse(rsp *http.Response) (*MergeAgentIssuesRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MergeAgentIssuesRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentIssueResponseModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAddAgentIssueTurnCommentRouteResponse parses an HTTP response from a AddAgentIssueTurnCommentRouteWithResponse call
+func ParseAddAgentIssueTurnCommentRouteResponse(rsp *http.Response) (*AddAgentIssueTurnCommentRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddAgentIssueTurnCommentRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AgentIssueResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -221934,7 +225056,7 @@ func ParseListWorkspaceConversationTicketsRouteResponse(rsp *http.Response) (*Li
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest GetAgentConversationTicketsPageResponseModel
+		var dest GetAgentIssuesPageResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -221967,7 +225089,7 @@ func ParseCreateAgentConversationTicketRouteResponse(rsp *http.Response) (*Creat
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AgentConversationTicketResponseModel
+		var dest AgentIssueResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -222029,7 +225151,7 @@ func ParseGetAgentConversationTicketRouteResponse(rsp *http.Response) (*GetAgent
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AgentConversationTicketResponseModel
+		var dest AgentIssueResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -222062,7 +225184,7 @@ func ParseUpdateAgentConversationTicketRouteResponse(rsp *http.Response) (*Updat
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AgentConversationTicketResponseModel
+		var dest AgentIssueResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -222095,7 +225217,7 @@ func ParseAddTicketCommentRouteResponse(rsp *http.Response) (*AddTicketCommentRo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AgentConversationTicketResponseModel
+		var dest AgentIssueResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -222128,7 +225250,7 @@ func ParseMergeAgentConversationTicketsRouteResponse(rsp *http.Response) (*Merge
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AgentConversationTicketResponseModel
+		var dest AgentIssueResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -222161,7 +225283,7 @@ func ParseAddTurnCommentRouteResponse(rsp *http.Response) (*AddTurnCommentRouteR
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AgentConversationTicketResponseModel
+		var dest AgentIssueResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

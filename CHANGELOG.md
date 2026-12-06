@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.25.0, 2026-12-06
+
+- Breaking: the agent conversation ticket API is now the agent issue API. Removed `AgentConversationTicketPriority`, `AgentConversationTicketSortBy`, `AgentConversationTicketSource` and `AgentConversationTicketStatus` with their constants. Removed `AgentConversationTicketResponseModel`, `CreateAgentConversationTicketRequestModel`, `CreateManualTicketRequestModel`, `PatchAgentConversationTicketRequestModel`, `AddTicketCommentRequestModel`, `MergeAgentConversationTicketsRequestModel`, `TicketCommentResponseModel`, `TicketPriorityChangeResponseModel`, `TicketStatusChangeResponseModel`, `TicketSearchMatchField` (with constants) and `TicketSearchMatchResponseModel`.
+- Breaking: `MergeAgentConversationTicketsRequestModel.SourceTicketIds` changed from `[]string` to `*[]string`.
+- Adds issue models: `AgentIssueResponseModel`, `AgentIssuePriority`, `AgentIssueSortBy`, `AgentIssueSource`, `AgentIssueStatus`, `CreateAgentIssueRequestModel`, `CreateManualIssueRequestModel`, `PatchAgentIssueRequestModel`, `AddIssueCommentRequestModel`, `MergeAgentIssuesRequestModel`, `GetAgentIssuesPageResponseModel`, `IssueCommentResponseModel`, `IssuePriorityChangeResponseModel`, `IssueStatusChangeResponseModel`, `IssueSearchMatchField` and `IssueSearchMatchResponseModel`.
+- Adds issue methods on `Client`: `CreateAgentIssueRoute`, `CreateManualAgentIssueRoute`, `ListAgentIssuesRoute`, `ListWorkspaceAgentIssuesRoute`, `GetAgentIssueRoute`, `UpdateAgentIssueRoute`, `DeleteAgentIssueRoute`, `MergeAgentIssuesRoute`, `AddAgentIssueCommentRoute`, `AddAgentIssueTurnCommentRoute` and `GetAgentIssueAssignableUsersRoute`, with `WithBody` variants, `WithResponse` methods on `ClientWithResponses`, and the params, request, response and parse types.
+- Adds the new methods to `ClientInterface` and `ClientWithResponsesInterface`. Custom implementations, such as mocks, must add them.
+- Adds `MergedIntoIssueId` to `ListAgentConversationTicketsRouteParams` and `ListWorkspaceConversationTicketsRouteParams`, `IssueId` to `BodyCreateAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsPost`, and `SourceIssueIds` to `MergeAgentConversationTicketsRequestModel`.
+- Adds `IncludeEnvelope` to `ConvAIWebhooks`, `IncludePicture` to `GetUserInfoParams`, and `Email` and `Picture` to `UserResponseModel`.
+- Adds `StartCollapsed` to `WidgetConfigInput`, `WidgetConfigOutput` and `WidgetConfigResponseModel`, with the `WidgetStartCollapsed` enum.
+
 ## v0.24.2, 2026-12-05
 
 - Adds the optional `Files` field (`*[]FileContentPart`) on `ClientToolResultItem`, for files such as images that a client tool returns, up to 5.
