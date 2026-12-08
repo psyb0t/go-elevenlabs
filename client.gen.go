@@ -1561,6 +1561,21 @@ func (e AnalysisScope) Valid() bool {
 	}
 }
 
+// Defines values for AnswerKnowledgeGapParamsSmbToolType.
+const (
+	AnswerKnowledgeGapParamsSmbToolTypeAnswerKnowledgeGap AnswerKnowledgeGapParamsSmbToolType = "answer_knowledge_gap"
+)
+
+// Valid indicates whether the value is a known member of the AnswerKnowledgeGapParamsSmbToolType enum.
+func (e AnswerKnowledgeGapParamsSmbToolType) Valid() bool {
+	switch e {
+	case AnswerKnowledgeGapParamsSmbToolTypeAnswerKnowledgeGap:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ApiIntegrationOAuth2AuthCodeResponseAuthType.
 const (
 	ApiIntegrationOAuth2AuthCodeResponseAuthTypeApiIntegrationOauth2AuthCode ApiIntegrationOAuth2AuthCodeResponseAuthType = "api_integration_oauth2_auth_code"
@@ -12469,6 +12484,21 @@ func (e ListHolidaysParamsSmbToolType) Valid() bool {
 	}
 }
 
+// Defines values for ListKnowledgeGapsParamsSmbToolType.
+const (
+	ListKnowledgeGapsParamsSmbToolTypeListKnowledgeGaps ListKnowledgeGapsParamsSmbToolType = "list_knowledge_gaps"
+)
+
+// Valid indicates whether the value is a known member of the ListKnowledgeGapsParamsSmbToolType enum.
+func (e ListKnowledgeGapsParamsSmbToolType) Valid() bool {
+	switch e {
+	case ListKnowledgeGapsParamsSmbToolTypeListKnowledgeGaps:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListLocationsParamsSmbToolType.
 const (
 	ListLocationsParamsSmbToolTypeListLocations ListLocationsParamsSmbToolType = "list_locations"
@@ -12478,6 +12508,21 @@ const (
 func (e ListLocationsParamsSmbToolType) Valid() bool {
 	switch e {
 	case ListLocationsParamsSmbToolTypeListLocations:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListNewActivityParamsSmbToolType.
+const (
+	ListNewActivityParamsSmbToolTypeListNewActivity ListNewActivityParamsSmbToolType = "list_new_activity"
+)
+
+// Valid indicates whether the value is a known member of the ListNewActivityParamsSmbToolType enum.
+func (e ListNewActivityParamsSmbToolType) Valid() bool {
+	switch e {
+	case ListNewActivityParamsSmbToolTypeListNewActivity:
 		return true
 	default:
 		return false
@@ -12862,6 +12907,21 @@ const (
 func (e MTLSAuthResponseAuthType) Valid() bool {
 	switch e {
 	case MTLSAuthResponseAuthTypeMtls:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for MarkActivityReadParamsSmbToolType.
+const (
+	MarkActivityReadParamsSmbToolTypeMarkActivityRead MarkActivityReadParamsSmbToolType = "mark_activity_read"
+)
+
+// Valid indicates whether the value is a known member of the MarkActivityReadParamsSmbToolType enum.
+func (e MarkActivityReadParamsSmbToolType) Valid() bool {
+	switch e {
+	case MarkActivityReadParamsSmbToolTypeMarkActivityRead:
 		return true
 	default:
 		return false
@@ -14548,6 +14608,21 @@ const (
 func (e PhoneVoiceConfigOutputMode) Valid() bool {
 	switch e {
 	case PhoneVoiceConfigOutputModeVoice:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlaceholderBlockType.
+const (
+	PlaceholderBlockTypePlaceholder PlaceholderBlockType = "placeholder"
+)
+
+// Valid indicates whether the value is a known member of the PlaceholderBlockType enum.
+func (e PlaceholderBlockType) Valid() bool {
+	switch e {
+	case PlaceholderBlockTypePlaceholder:
 		return true
 	default:
 		return false
@@ -16336,6 +16411,42 @@ func (e ReportKnowledgeGapParamsSmbToolType) Valid() bool {
 	}
 }
 
+// Defines values for ResellerEmailBrandingLanguage.
+const (
+	ResellerEmailBrandingLanguageEn   ResellerEmailBrandingLanguage = "en"
+	ResellerEmailBrandingLanguagePtBr ResellerEmailBrandingLanguage = "pt-br"
+)
+
+// Valid indicates whether the value is a known member of the ResellerEmailBrandingLanguage enum.
+func (e ResellerEmailBrandingLanguage) Valid() bool {
+	switch e {
+	case ResellerEmailBrandingLanguageEn:
+		return true
+	case ResellerEmailBrandingLanguagePtBr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResellerEmailBrandingUpdateLanguage.
+const (
+	ResellerEmailBrandingUpdateLanguageEn   ResellerEmailBrandingUpdateLanguage = "en"
+	ResellerEmailBrandingUpdateLanguagePtBr ResellerEmailBrandingUpdateLanguage = "pt-br"
+)
+
+// Valid indicates whether the value is a known member of the ResellerEmailBrandingUpdateLanguage enum.
+func (e ResellerEmailBrandingUpdateLanguage) Valid() bool {
+	switch e {
+	case ResellerEmailBrandingUpdateLanguageEn:
+		return true
+	case ResellerEmailBrandingUpdateLanguagePtBr:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ResellerInvoiceLineKind.
 const (
 	ResellerInvoiceLineKindAdjustment ResellerInvoiceLineKind = "adjustment"
@@ -16537,6 +16648,24 @@ func (e ResellerTierResponseCurrency) Valid() bool {
 	case ResellerTierResponseCurrencyVND:
 		return true
 	case ResellerTierResponseCurrencyZAR:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResellerWelcomeEmailResponseLanguage.
+const (
+	ResellerWelcomeEmailResponseLanguageEn   ResellerWelcomeEmailResponseLanguage = "en"
+	ResellerWelcomeEmailResponseLanguagePtBr ResellerWelcomeEmailResponseLanguage = "pt-br"
+)
+
+// Valid indicates whether the value is a known member of the ResellerWelcomeEmailResponseLanguage enum.
+func (e ResellerWelcomeEmailResponseLanguage) Valid() bool {
+	switch e {
+	case ResellerWelcomeEmailResponseLanguageEn:
+		return true
+	case ResellerWelcomeEmailResponseLanguagePtBr:
 		return true
 	default:
 		return false
@@ -19102,6 +19231,21 @@ func (e TestType) Valid() bool {
 	case TestTypeSimulation:
 		return true
 	case TestTypeTool:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TextBlockType.
+const (
+	TextBlockTypeText TextBlockType = "text"
+)
+
+// Valid indicates whether the value is a known member of the TextBlockType enum.
+func (e TextBlockType) Valid() bool {
+	switch e {
+	case TextBlockTypeText:
 		return true
 	default:
 		return false
@@ -24919,6 +25063,60 @@ func (e GetPronunciationDictionariesMetadataParamsSort) Valid() bool {
 	}
 }
 
+// Defines values for SmbGetResellerWelcomeEmailParamsLanguage.
+const (
+	SmbGetResellerWelcomeEmailParamsLanguageEn   SmbGetResellerWelcomeEmailParamsLanguage = "en"
+	SmbGetResellerWelcomeEmailParamsLanguagePtBr SmbGetResellerWelcomeEmailParamsLanguage = "pt-br"
+)
+
+// Valid indicates whether the value is a known member of the SmbGetResellerWelcomeEmailParamsLanguage enum.
+func (e SmbGetResellerWelcomeEmailParamsLanguage) Valid() bool {
+	switch e {
+	case SmbGetResellerWelcomeEmailParamsLanguageEn:
+		return true
+	case SmbGetResellerWelcomeEmailParamsLanguagePtBr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SmbUpdateResellerWelcomeEmailParamsLanguage.
+const (
+	SmbUpdateResellerWelcomeEmailParamsLanguageEn   SmbUpdateResellerWelcomeEmailParamsLanguage = "en"
+	SmbUpdateResellerWelcomeEmailParamsLanguagePtBr SmbUpdateResellerWelcomeEmailParamsLanguage = "pt-br"
+)
+
+// Valid indicates whether the value is a known member of the SmbUpdateResellerWelcomeEmailParamsLanguage enum.
+func (e SmbUpdateResellerWelcomeEmailParamsLanguage) Valid() bool {
+	switch e {
+	case SmbUpdateResellerWelcomeEmailParamsLanguageEn:
+		return true
+	case SmbUpdateResellerWelcomeEmailParamsLanguagePtBr:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SmbResetResellerWelcomeEmailParamsLanguage.
+const (
+	SmbResetResellerWelcomeEmailParamsLanguageEn   SmbResetResellerWelcomeEmailParamsLanguage = "en"
+	SmbResetResellerWelcomeEmailParamsLanguagePtBr SmbResetResellerWelcomeEmailParamsLanguage = "pt-br"
+)
+
+// Valid indicates whether the value is a known member of the SmbResetResellerWelcomeEmailParamsLanguage enum.
+func (e SmbResetResellerWelcomeEmailParamsLanguage) Valid() bool {
+	switch e {
+	case SmbResetResellerWelcomeEmailParamsLanguageEn:
+		return true
+	case SmbResetResellerWelcomeEmailParamsLanguagePtBr:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TextToSpeechFullParamsOutputFormat.
 const (
 	TextToSpeechFullParamsOutputFormatAlaw8000     TextToSpeechFullParamsOutputFormat = "alaw_8000"
@@ -27036,6 +27234,11 @@ type AgentRule struct {
 
 	// Title Title of the rule.
 	Title StrippedStr `json:"title"`
+
+	// UpdatedAtUnix When the rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
+	//
+	// Examples: 1767225600
+	UpdatedAtUnix *UnixTimestamp `json:"updated_at_unix,omitempty"`
 }
 
 // AgentSimulatedChatTestResponseModel defines model for AgentSimulatedChatTestResponseModel.
@@ -27621,6 +27824,14 @@ type AnalysisRunningTotal struct {
 
 // AnalysisScope defines model for AnalysisScope.
 type AnalysisScope string
+
+// AnswerKnowledgeGapParams defines model for AnswerKnowledgeGapParams.
+type AnswerKnowledgeGapParams struct {
+	SmbToolType *AnswerKnowledgeGapParamsSmbToolType `json:"smb_tool_type,omitempty"`
+}
+
+// AnswerKnowledgeGapParamsSmbToolType defines model for AnswerKnowledgeGapParams.SmbToolType.
+type AnswerKnowledgeGapParamsSmbToolType string
 
 // AnyOfJsonSchemaPropertyInput defines model for AnyOfJsonSchemaProperty-Input.
 type AnyOfJsonSchemaPropertyInput struct {
@@ -32097,6 +32308,22 @@ type BodyTextToSpeechStreamWithTimestamps struct {
 //
 // Examples: true
 type BodyTextToSpeechStreamWithTimestampsApplyTextNormalization string
+
+// BookingDetailRow A row in the booking details table (label + value, both block lists).
+type BookingDetailRow struct {
+	Label *[]BookingDetailRow_Label_Item `json:"label,omitempty"`
+	Value *[]BookingDetailRow_Value_Item `json:"value,omitempty"`
+}
+
+// BookingDetailRow_Label_Item defines model for BookingDetailRow.label.Item.
+type BookingDetailRow_Label_Item struct {
+	union json.RawMessage
+}
+
+// BookingDetailRow_Value_Item defines model for BookingDetailRow.value.Item.
+type BookingDetailRow_Value_Item struct {
+	union json.RawMessage
+}
 
 // BooleanSchema defines model for BooleanSchema.
 type BooleanSchema struct {
@@ -41762,6 +41989,14 @@ type ListHolidaysParams struct {
 // ListHolidaysParamsSmbToolType defines model for ListHolidaysParams.SmbToolType.
 type ListHolidaysParamsSmbToolType string
 
+// ListKnowledgeGapsParams defines model for ListKnowledgeGapsParams.
+type ListKnowledgeGapsParams struct {
+	SmbToolType *ListKnowledgeGapsParamsSmbToolType `json:"smb_tool_type,omitempty"`
+}
+
+// ListKnowledgeGapsParamsSmbToolType defines model for ListKnowledgeGapsParams.SmbToolType.
+type ListKnowledgeGapsParamsSmbToolType string
+
 // ListLocationsParams Params + Reception-proxied “run()“ for list_locations.
 type ListLocationsParams struct {
 	SmbToolType *ListLocationsParamsSmbToolType `json:"smb_tool_type,omitempty"`
@@ -41784,6 +42019,14 @@ type ListMCPToolsResponseModel struct {
 	// Tools A list of tools available on the MCP server.
 	Tools []Tool `json:"tools"`
 }
+
+// ListNewActivityParams defines model for ListNewActivityParams.
+type ListNewActivityParams struct {
+	SmbToolType *ListNewActivityParamsSmbToolType `json:"smb_tool_type,omitempty"`
+}
+
+// ListNewActivityParamsSmbToolType defines model for ListNewActivityParams.SmbToolType.
+type ListNewActivityParamsSmbToolType string
 
 // ListOrdersResponse defines model for ListOrdersResponse.
 type ListOrdersResponse struct {
@@ -42818,6 +43061,14 @@ type ManualVerificationResponseModel struct {
 	RequestTimeUnix int `json:"request_time_unix"`
 }
 
+// MarkActivityReadParams defines model for MarkActivityReadParams.
+type MarkActivityReadParams struct {
+	SmbToolType *MarkActivityReadParamsSmbToolType `json:"smb_tool_type,omitempty"`
+}
+
+// MarkActivityReadParamsSmbToolType defines model for MarkActivityReadParams.SmbToolType.
+type MarkActivityReadParamsSmbToolType string
+
 // MatchAnythingParameterEvaluationStrategy defines model for MatchAnythingParameterEvaluationStrategy.
 type MatchAnythingParameterEvaluationStrategy struct {
 	Type MatchAnythingParameterEvaluationStrategyType `json:"type"`
@@ -43639,7 +43890,10 @@ type OpenAIFunctionTool struct {
 	Description *string                 `json:"description,omitempty"`
 	Name        string                  `json:"name"`
 	Parameters  *map[string]interface{} `json:"parameters,omitempty"`
-	Type        *OpenAIFunctionToolType `json:"type,omitempty"`
+
+	// ResponseTimeoutSecs ElevenLabs extension: seconds to wait for this function's output before the call times out. Between 1 and 120, or -1 to wait indefinitely. Defaults to 20.
+	ResponseTimeoutSecs *int                    `json:"response_timeout_secs,omitempty"`
+	Type                *OpenAIFunctionToolType `json:"type,omitempty"`
 }
 
 // OpenAIFunctionToolType defines model for OpenAIFunctionTool.Type.
@@ -44462,6 +44716,15 @@ type PhoneVoiceConfigOutput struct {
 // PhoneVoiceConfigOutputMode defines model for PhoneVoiceConfigOutput.Mode.
 type PhoneVoiceConfigOutputMode string
 
+// PlaceholderBlock defines model for PlaceholderBlock.
+type PlaceholderBlock struct {
+	Key  string                `json:"key"`
+	Type *PlaceholderBlockType `json:"type,omitempty"`
+}
+
+// PlaceholderBlockType defines model for PlaceholderBlock.Type.
+type PlaceholderBlockType string
+
 // PlainPlatformMetadata defines model for PlainPlatformMetadata.
 type PlainPlatformMetadata struct {
 	ConversationInitiationSource *PlainPlatformMetadataConversationInitiationSource `json:"conversation_initiation_source,omitempty"`
@@ -44781,7 +45044,7 @@ type PrivacyConfigInput struct {
 	// RetentionDays The number of days to retain the conversation. -1 indicates there is no retention limit
 	RetentionDays *int `json:"retention_days,omitempty"`
 
-	// UserMemory Whether this agent remembers returning end users, and how much. Only workspace admins can change these settings, though anyone can turn memories off. Not available in zero retention mode.
+	// UserMemory Whether this agent remembers returning end users, and how much. Changing these settings requires permission to edit the agent's memories. Not available in zero retention mode.
 	UserMemory *UserMemorySettingsInput `json:"user_memory,omitempty"`
 
 	// ZeroRetentionMode Whether to enable zero retention mode - no PII data is stored
@@ -44808,7 +45071,7 @@ type PrivacyConfigOutput struct {
 	// RetentionDays The number of days to retain the conversation. -1 indicates there is no retention limit
 	RetentionDays *int `json:"retention_days,omitempty"`
 
-	// UserMemory Whether this agent remembers returning end users, and how much. Only workspace admins can change these settings, though anyone can turn memories off. Not available in zero retention mode.
+	// UserMemory Whether this agent remembers returning end users, and how much. Changing these settings requires permission to edit the agent's memories. Not available in zero retention mode.
 	UserMemory *UserMemorySettingsOutput `json:"user_memory,omitempty"`
 
 	// ZeroRetentionMode Whether to enable zero retention mode - no PII data is stored
@@ -47595,6 +47858,11 @@ type ReceptionProcedure struct {
 
 	// Trigger When the receptionist should run the procedure, in natural language. The receptionist matches caller requests against it, e.g. 'When the caller wants to book an appointment'.
 	Trigger StrippedStr `json:"trigger"`
+
+	// UpdatedAtUnix When the procedure was last edited, as a Unix timestamp in seconds; unset until its first edit.
+	//
+	// Examples: 1767225600
+	UpdatedAtUnix *UnixTimestamp `json:"updated_at_unix,omitempty"`
 }
 
 // ReceptionProcedureResponse A stored procedure plus whether the receptionist can actually run it.
@@ -47626,6 +47894,11 @@ type ReceptionProcedureResponse struct {
 
 	// Trigger When the receptionist should run the procedure, in natural language. The receptionist matches caller requests against it, e.g. 'When the caller wants to book an appointment'.
 	Trigger StrippedStr `json:"trigger"`
+
+	// UpdatedAtUnix When the procedure was last edited, as a Unix timestamp in seconds; unset until its first edit.
+	//
+	// Examples: 1767225600
+	UpdatedAtUnix *UnixTimestamp `json:"updated_at_unix,omitempty"`
 }
 
 // ReceptionProduct Represents a product, menu item, or catalog item.
@@ -47708,7 +47981,11 @@ type ReceptionPronunciationRulesResponse struct {
 
 // ReceptionProvisionResellerWorkspaceRequest defines model for ReceptionProvisionResellerWorkspaceRequest.
 type ReceptionProvisionResellerWorkspaceRequest struct {
-	BusinessName string `json:"business_name"`
+	// BusinessCountry The country the business starts in, as a two-letter ISO 3166-1 code (`GB` for the United Kingdom, not `UK`). For a country Reception has a language for, the receptionist starts in its most common one unless `language` is given, and the business's own prices use the country's currency. A `phone_number` has to be from this country. The owner can change it in sign-up.
+	//
+	// Examples: FR
+	BusinessCountry *CountryCode `json:"business_country,omitempty"`
+	BusinessName    string       `json:"business_name"`
 
 	// ChargeCustomer Bill the workspace's own customer instead of the reseller: it checks out and sees its billing itself, and the reseller earns a commission. Only for a reseller on standard billing.
 	ChargeCustomer *bool `json:"charge_customer,omitempty"`
@@ -47720,6 +47997,11 @@ type ReceptionProvisionResellerWorkspaceRequest struct {
 	//
 	// Examples: 3c1d2b7e-8f4a-4e5b-9c6d-1a2b3c4d5e6f
 	IdempotencyKey *string `json:"idempotency_key,omitempty"`
+
+	// Language The language the receptionist starts in, as one of Reception's language codes, such as `fr`, or `pt-br` for Brazilian Portuguese; not a locale like `fr-CA` or a name like `French`. Needs `business_country`. A language set by your default template takes precedence.
+	//
+	// Examples: fr
+	Language *SupportedLang `json:"language,omitempty"`
 
 	// Members People to invite once the workspace exists, capped by the tier's team size. Best-effort: each outcome is in `member_results`.
 	Members *[]TeamInviteRequest `json:"members,omitempty"`
@@ -48096,6 +48378,11 @@ type ReceptionTransferRule struct {
 	//
 	// Examples: www1234
 	PostDialDigits *string `json:"post_dial_digits,omitempty"`
+
+	// UpdatedAtUnix When the transfer rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
+	//
+	// Examples: 1767225600
+	UpdatedAtUnix *UnixTimestamp `json:"updated_at_unix,omitempty"`
 }
 
 // ReceptionTurnEagerness How quickly the receptionist decides the caller has finished speaking.
@@ -48769,6 +49056,26 @@ type RequiredConstraints struct {
 	AnyOf *[]RequiredConstraint `json:"any_of,omitempty"`
 }
 
+// ResellerEmailBranding Per-reseller email settings. Not on the branding or experience requests: dedicated routes write it.
+type ResellerEmailBranding struct {
+	BrandColor      *string                        `json:"brand_color,omitempty"`
+	ButtonTextColor *string                        `json:"button_text_color,omitempty"`
+	Language        *ResellerEmailBrandingLanguage `json:"language,omitempty"`
+}
+
+// ResellerEmailBrandingLanguage defines model for ResellerEmailBranding.Language.
+type ResellerEmailBrandingLanguage string
+
+// ResellerEmailBrandingUpdate The email branding fields, each checked alone; the PUT merges them over the stored ones.
+type ResellerEmailBrandingUpdate struct {
+	BrandColor      *string                              `json:"brand_color,omitempty"`
+	ButtonTextColor *string                              `json:"button_text_color,omitempty"`
+	Language        *ResellerEmailBrandingUpdateLanguage `json:"language,omitempty"`
+}
+
+// ResellerEmailBrandingUpdateLanguage defines model for ResellerEmailBrandingUpdate.Language.
+type ResellerEmailBrandingUpdateLanguage string
+
 // ResellerInvoiceDetail defines model for ResellerInvoiceDetail.
 type ResellerInvoiceDetail struct {
 	// AmountCents Invoice total, in the currency's minor unit.
@@ -48929,6 +49236,114 @@ type ResellerUpcomingPayment struct {
 type ResellerUpcomingPaymentsResponse struct {
 	Payments []ResellerUpcomingPayment `json:"payments"`
 }
+
+// ResellerWelcomeCopy defines model for ResellerWelcomeCopy.
+type ResellerWelcomeCopy struct {
+	Body         *[]ResellerWelcomeCopy_Body_Item     `json:"body,omitempty"`
+	Closing      *[]ResellerWelcomeCopy_Closing_Item  `json:"closing,omitempty"`
+	CtaLabel     *[]ResellerWelcomeCopy_CtaLabel_Item `json:"cta_label,omitempty"`
+	DetailsTable *[]BookingDetailRow                  `json:"details_table,omitempty"`
+	Greeting     *[]ResellerWelcomeCopy_Greeting_Item `json:"greeting,omitempty"`
+	Heading      *[]ResellerWelcomeCopy_Heading_Item  `json:"heading,omitempty"`
+	Intro        *[]ResellerWelcomeCopy_Intro_Item    `json:"intro,omitempty"`
+	Subject      *[]ResellerWelcomeCopy_Subject_Item  `json:"subject,omitempty"`
+}
+
+// ResellerWelcomeCopy_Body_Item defines model for ResellerWelcomeCopy.body.Item.
+type ResellerWelcomeCopy_Body_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopy_Closing_Item defines model for ResellerWelcomeCopy.closing.Item.
+type ResellerWelcomeCopy_Closing_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopy_CtaLabel_Item defines model for ResellerWelcomeCopy.cta_label.Item.
+type ResellerWelcomeCopy_CtaLabel_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopy_Greeting_Item defines model for ResellerWelcomeCopy.greeting.Item.
+type ResellerWelcomeCopy_Greeting_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopy_Heading_Item defines model for ResellerWelcomeCopy.heading.Item.
+type ResellerWelcomeCopy_Heading_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopy_Intro_Item defines model for ResellerWelcomeCopy.intro.Item.
+type ResellerWelcomeCopy_Intro_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopy_Subject_Item defines model for ResellerWelcomeCopy.subject.Item.
+type ResellerWelcomeCopy_Subject_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopyRequest A partner's welcome copy; subject, heading and button label cannot be blank.
+type ResellerWelcomeCopyRequest struct {
+	Body         *[]ResellerWelcomeCopyRequest_Body_Item     `json:"body,omitempty"`
+	Closing      *[]ResellerWelcomeCopyRequest_Closing_Item  `json:"closing,omitempty"`
+	CtaLabel     *[]ResellerWelcomeCopyRequest_CtaLabel_Item `json:"cta_label,omitempty"`
+	DetailsTable *[]BookingDetailRow                         `json:"details_table,omitempty"`
+	Greeting     *[]ResellerWelcomeCopyRequest_Greeting_Item `json:"greeting,omitempty"`
+	Heading      *[]ResellerWelcomeCopyRequest_Heading_Item  `json:"heading,omitempty"`
+	Intro        *[]ResellerWelcomeCopyRequest_Intro_Item    `json:"intro,omitempty"`
+	Subject      *[]ResellerWelcomeCopyRequest_Subject_Item  `json:"subject,omitempty"`
+}
+
+// ResellerWelcomeCopyRequest_Body_Item defines model for ResellerWelcomeCopyRequest.body.Item.
+type ResellerWelcomeCopyRequest_Body_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopyRequest_Closing_Item defines model for ResellerWelcomeCopyRequest.closing.Item.
+type ResellerWelcomeCopyRequest_Closing_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopyRequest_CtaLabel_Item defines model for ResellerWelcomeCopyRequest.cta_label.Item.
+type ResellerWelcomeCopyRequest_CtaLabel_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopyRequest_Greeting_Item defines model for ResellerWelcomeCopyRequest.greeting.Item.
+type ResellerWelcomeCopyRequest_Greeting_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopyRequest_Heading_Item defines model for ResellerWelcomeCopyRequest.heading.Item.
+type ResellerWelcomeCopyRequest_Heading_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopyRequest_Intro_Item defines model for ResellerWelcomeCopyRequest.intro.Item.
+type ResellerWelcomeCopyRequest_Intro_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeCopyRequest_Subject_Item defines model for ResellerWelcomeCopyRequest.subject.Item.
+type ResellerWelcomeCopyRequest_Subject_Item struct {
+	union json.RawMessage
+}
+
+// ResellerWelcomeEmailResponse defines model for ResellerWelcomeEmailResponse.
+type ResellerWelcomeEmailResponse struct {
+	AllowedPlaceholders []string                             `json:"allowed_placeholders"`
+	Copy                ResellerWelcomeCopy                  `json:"copy"`
+	IsDefault           bool                                 `json:"is_default"`
+	Language            ResellerWelcomeEmailResponseLanguage `json:"language"`
+
+	// Preview What the dashboard preview needs besides the copy, worked out as the send would.
+	Preview WelcomeEmailPreview `json:"preview"`
+}
+
+// ResellerWelcomeEmailResponseLanguage defines model for ResellerWelcomeEmailResponse.Language.
+type ResellerWelcomeEmailResponseLanguage string
 
 // ResellerWorkspaceOnboardingResponse defines model for ResellerWorkspaceOnboardingResponse.
 type ResellerWorkspaceOnboardingResponse struct {
@@ -52207,6 +52622,15 @@ type TestsFeatureUsageCommonModel struct {
 	TestsRanInLast7Days           *bool `json:"tests_ran_in_last_7_days,omitempty"`
 }
 
+// TextBlock defines model for TextBlock.
+type TextBlock struct {
+	Type  *TextBlockType `json:"type,omitempty"`
+	Value string         `json:"value"`
+}
+
+// TextBlockType defines model for TextBlock.Type.
+type TextBlockType string
+
 // TextContentPart defines model for TextContentPart.
 type TextContentPart struct {
 	Text string              `json:"text"`
@@ -54593,7 +55017,7 @@ type UserMemorySettingsInput struct {
 	// Enabled Whether this agent reads and writes what it remembers about its users. User memories are for business or professional use only, and their use is covered by the ElevenLabs Data Processing Addendum. Each agent remembers its users apart: no agent reads what another learned. Memories are built from the agent's stored conversations, so a value its conversation history redaction removes is never remembered. Keeping special category data in memories requires a lawful basis and the notices and consents the DPA and the ElevenAgent Terms require; health data also requires a HIPAA BAA that permits processing it. Tell end users that the agent remembers them across conversations and give them a way to opt out; erase a user's memories with the Erase User Memory endpoint.
 	Enabled *bool `json:"enabled,omitempty"`
 
-	// IdentityPolicy Which end users memories recognize. By default only ids your backend sends; `provider_asserted` (platform-provided ids, matched only within the workspace) can be added. `unverified` and `challenge_verified` are not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require.
+	// IdentityPolicy Which end users memories recognize. By default both ids your backend sends (`workspace_asserted`) and platform-provided ids (`provider_asserted`, such as a caller's phone number, matched only within the workspace). `challenge_verified` (users who pass an identity challenge) can be added. `unverified` is not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require. Platform accounts and phone numbers can be reassigned, so a new holder of one is recognized as the user who had it before. Remove `provider_asserted` to recognize only ids your backend sends.
 	IdentityPolicy *IdentityPolicyInput `json:"identity_policy,omitempty"`
 
 	// Scale How much of the user's history the agent carries into the prompt: remembered facts plus verbatim transcript from earlier conversations. `minimal` keeps the facts and a short window of recent conversation, for high-volume short conversations. `balanced` suits most agents. `maximum` carries as much recent conversation as fits. Larger scales cost more prompt tokens per turn, but tend to remember intricate details better.
@@ -54605,7 +55029,7 @@ type UserMemorySettingsOutput struct {
 	// Enabled Whether this agent reads and writes what it remembers about its users. User memories are for business or professional use only, and their use is covered by the ElevenLabs Data Processing Addendum. Each agent remembers its users apart: no agent reads what another learned. Memories are built from the agent's stored conversations, so a value its conversation history redaction removes is never remembered. Keeping special category data in memories requires a lawful basis and the notices and consents the DPA and the ElevenAgent Terms require; health data also requires a HIPAA BAA that permits processing it. Tell end users that the agent remembers them across conversations and give them a way to opt out; erase a user's memories with the Erase User Memory endpoint.
 	Enabled *bool `json:"enabled,omitempty"`
 
-	// IdentityPolicy Which end users memories recognize. By default only ids your backend sends; `provider_asserted` (platform-provided ids, matched only within the workspace) can be added. `unverified` and `challenge_verified` are not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require.
+	// IdentityPolicy Which end users memories recognize. By default both ids your backend sends (`workspace_asserted`) and platform-provided ids (`provider_asserted`, such as a caller's phone number, matched only within the workspace). `challenge_verified` (users who pass an identity challenge) can be added. `unverified` is not accepted. Whoever is recognized as a user hears what the agent remembers about them, so check identity as strongly as those memories require. Platform accounts and phone numbers can be reassigned, so a new holder of one is recognized as the user who had it before. Remove `provider_asserted` to recognize only ids your backend sends.
 	IdentityPolicy *IdentityPolicyOutput `json:"identity_policy,omitempty"`
 
 	// Scale How much of the user's history the agent carries into the prompt: remembered facts plus verbatim transcript from earlier conversations. `minimal` keeps the facts and a short window of recent conversation, for high-volume short conversations. `balanced` suits most agents. `maximum` carries as much recent conversation as fits. Larger scales cost more prompt tokens per turn, but tend to remember intricate details better.
@@ -55998,6 +56422,16 @@ type WebhookTypes string
 // WebhookUsageType defines model for WebhookUsageType.
 type WebhookUsageType string
 
+// WelcomeEmailPreview What the dashboard preview needs besides the copy, worked out as the send would.
+type WelcomeEmailPreview struct {
+	BrandColor      string            `json:"brand_color"`
+	BrandValues     map[string]string `json:"brand_values"`
+	ButtonTextColor string            `json:"button_text_color"`
+	FromLine        string            `json:"from_line"`
+	LogoUrl         *string           `json:"logo_url"`
+	ProductName     string            `json:"product_name"`
+}
+
 // WhatsAppAccountType defines model for WhatsAppAccountType.
 type WhatsAppAccountType string
 
@@ -56891,6 +57325,18 @@ type WidgetStyles struct {
 	// InputRadius The radius of the input fields.
 	InputRadius *float32 `json:"input_radius,omitempty"`
 
+	// LauncherAccent The launcher accent background color. Defaults to accent.
+	LauncherAccent *string `json:"launcher_accent,omitempty"`
+
+	// LauncherAccentActive The color of the launcher accent background when active (clicked). Defaults to accent_active.
+	LauncherAccentActive *string `json:"launcher_accent_active,omitempty"`
+
+	// LauncherAccentHover The color of the launcher accent background when hovered. Defaults to accent_hover.
+	LauncherAccentHover *string `json:"launcher_accent_hover,omitempty"`
+
+	// LauncherAccentPrimary The color of primary text against the launcher accent background. Defaults to accent_primary.
+	LauncherAccentPrimary *string `json:"launcher_accent_primary,omitempty"`
+
 	// LauncherBase The launcher background color. Defaults to base.
 	LauncherBase *string `json:"launcher_base,omitempty"`
 
@@ -57212,6 +57658,9 @@ type WorkflowEndNodeModelInput struct {
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder *[]string `json:"edge_order,omitempty"`
 
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label,omitempty"`
+
 	// Outcome Whether reaching this End node ends the conversation as a success or a failure.
 	Outcome *WorkflowEndNodeOutcome `json:"outcome,omitempty"`
 
@@ -57227,6 +57676,9 @@ type WorkflowEndNodeModelInputType string
 type WorkflowEndNodeModelOutput struct {
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order"`
+
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label"`
 
 	// Outcome Whether reaching this End node ends the conversation as a success or a failure.
 	Outcome WorkflowEndNodeOutcome `json:"outcome"`
@@ -57332,7 +57784,7 @@ type WorkflowOverrideAgentNodeModelInput struct {
 	EntryBehavior *EntryBehavior `json:"entry_behavior,omitempty"`
 
 	// Label Human-readable label for the node used throughout the UI.
-	Label string `json:"label"`
+	Label *string `json:"label,omitempty"`
 
 	// Position Position of the node in the workflow.
 	Position *PositionInput                           `json:"position,omitempty"`
@@ -57366,7 +57818,7 @@ type WorkflowOverrideAgentNodeModelOutput struct {
 	EntryBehavior EntryBehavior `json:"entry_behavior"`
 
 	// Label Human-readable label for the node used throughout the UI.
-	Label string `json:"label"`
+	Label *string `json:"label"`
 
 	// Position Position of the node in the workflow.
 	Position PositionOutput                           `json:"position"`
@@ -57383,6 +57835,9 @@ type WorkflowPhoneNumberNodeModelInput struct {
 
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder *[]string `json:"edge_order,omitempty"`
+
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label,omitempty"`
 
 	// Position Position of the node in the workflow.
 	Position *PositionInput `json:"position,omitempty"`
@@ -57430,6 +57885,9 @@ type WorkflowPhoneNumberNodeModelOutput struct {
 
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order"`
+
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label"`
 
 	// Position Position of the node in the workflow.
 	Position PositionOutput `json:"position"`
@@ -57514,7 +57972,7 @@ type WorkflowSayNodeModelInput struct {
 	EdgeOrder *[]string `json:"edge_order,omitempty"`
 
 	// Label Human-readable label for the node used throughout the UI.
-	Label string `json:"label"`
+	Label *string `json:"label,omitempty"`
 
 	// Message Message to be said by this node.
 	Message WorkflowSayNodeModelInput_Message `json:"message"`
@@ -57556,7 +58014,7 @@ type WorkflowSayNodeModelOutput struct {
 	EdgeOrder []string `json:"edge_order"`
 
 	// Label Human-readable label for the node used throughout the UI.
-	Label string `json:"label"`
+	Label *string `json:"label"`
 
 	// Message Message to be said by this node.
 	Message WorkflowSayNodeModelOutput_Message `json:"message"`
@@ -57597,6 +58055,9 @@ type WorkflowStandaloneAgentNodeModelInput struct {
 	// EnableTransferredAgentFirstMessage Whether to enable the transferred agent to send its configured first message after the transfer.
 	EnableTransferredAgentFirstMessage *bool `json:"enable_transferred_agent_first_message,omitempty"`
 
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label,omitempty"`
+
 	// NodeId Optional target node ID in the destination agent's workflow. When set, the transfer starts at this node instead of the default entry node.
 	NodeId *string `json:"node_id,omitempty"`
 
@@ -57634,6 +58095,9 @@ type WorkflowStandaloneAgentNodeModelOutput struct {
 	// EnableTransferredAgentFirstMessage Whether to enable the transferred agent to send its configured first message after the transfer.
 	EnableTransferredAgentFirstMessage bool `json:"enable_transferred_agent_first_message"`
 
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label"`
+
 	// NodeId Optional target node ID in the destination agent's workflow. When set, the transfer starts at this node instead of the default entry node.
 	NodeId *string `json:"node_id"`
 
@@ -57659,6 +58123,9 @@ type WorkflowStartNodeModelInput struct {
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder *[]string `json:"edge_order,omitempty"`
 
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label,omitempty"`
+
 	// Position Position of the node in the workflow.
 	Position *PositionInput                   `json:"position,omitempty"`
 	Type     *WorkflowStartNodeModelInputType `json:"type,omitempty"`
@@ -57671,6 +58138,9 @@ type WorkflowStartNodeModelInputType string
 type WorkflowStartNodeModelOutput struct {
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order"`
+
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label"`
 
 	// Position Position of the node in the workflow.
 	Position PositionOutput                   `json:"position"`
@@ -57689,6 +58159,9 @@ type WorkflowStartNodeModelOutputType string
 type WorkflowStartProcedureNodeModelInput struct {
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder *[]string `json:"edge_order,omitempty"`
+
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label,omitempty"`
 
 	// Position Position of the node in the workflow.
 	Position *PositionInput `json:"position,omitempty"`
@@ -57710,6 +58183,9 @@ type WorkflowStartProcedureNodeModelInputType string
 type WorkflowStartProcedureNodeModelOutput struct {
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order"`
+
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label"`
 
 	// Position Position of the node in the workflow.
 	Position PositionOutput `json:"position"`
@@ -57796,6 +58272,9 @@ type WorkflowToolNodeModelInput struct {
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder *[]string `json:"edge_order,omitempty"`
 
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label,omitempty"`
+
 	// Position Position of the node in the workflow.
 	Position *PositionInput `json:"position,omitempty"`
 
@@ -57811,6 +58290,9 @@ type WorkflowToolNodeModelInputType string
 type WorkflowToolNodeModelOutput struct {
 	// EdgeOrder The ids of outgoing edges in the order they should be evaluated.
 	EdgeOrder []string `json:"edge_order"`
+
+	// Label Human-readable label for the node used throughout the UI.
+	Label *string `json:"label"`
 
 	// Position Position of the node in the workflow.
 	Position PositionOutput `json:"position"`
@@ -57869,7 +58351,7 @@ type WorkflowUpdateStateNodeModelInput struct {
 	EdgeOrder *[]string `json:"edge_order,omitempty"`
 
 	// Label Human-readable label for the node used throughout the UI.
-	Label string `json:"label"`
+	Label *string `json:"label,omitempty"`
 
 	// Position Position of the node in the workflow.
 	Position *PositionInput                         `json:"position,omitempty"`
@@ -57888,7 +58370,7 @@ type WorkflowUpdateStateNodeModelOutput struct {
 	EdgeOrder []string `json:"edge_order"`
 
 	// Label Human-readable label for the node used throughout the UI.
-	Label string `json:"label"`
+	Label *string `json:"label"`
 
 	// Position Position of the node in the workflow.
 	Position PositionOutput                         `json:"position"`
@@ -62585,11 +63067,56 @@ type SmbResellerGetBulkOperationParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// SmbGetResellerEmailBrandingParams defines parameters for SmbGetResellerEmailBranding.
+type SmbGetResellerEmailBrandingParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbUpdateResellerEmailBrandingParams defines parameters for SmbUpdateResellerEmailBranding.
+type SmbUpdateResellerEmailBrandingParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // SmbListResellerTierLadderParams defines parameters for SmbListResellerTierLadder.
 type SmbListResellerTierLadderParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
+
+// SmbGetResellerWelcomeEmailParams defines parameters for SmbGetResellerWelcomeEmail.
+type SmbGetResellerWelcomeEmailParams struct {
+	Language *SmbGetResellerWelcomeEmailParamsLanguage `form:"language,omitempty" json:"language,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbGetResellerWelcomeEmailParamsLanguage defines parameters for SmbGetResellerWelcomeEmail.
+type SmbGetResellerWelcomeEmailParamsLanguage string
+
+// SmbUpdateResellerWelcomeEmailParams defines parameters for SmbUpdateResellerWelcomeEmail.
+type SmbUpdateResellerWelcomeEmailParams struct {
+	Language *SmbUpdateResellerWelcomeEmailParamsLanguage `form:"language,omitempty" json:"language,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbUpdateResellerWelcomeEmailParamsLanguage defines parameters for SmbUpdateResellerWelcomeEmail.
+type SmbUpdateResellerWelcomeEmailParamsLanguage string
+
+// SmbResetResellerWelcomeEmailParams defines parameters for SmbResetResellerWelcomeEmail.
+type SmbResetResellerWelcomeEmailParams struct {
+	Language *SmbResetResellerWelcomeEmailParamsLanguage `form:"language,omitempty" json:"language,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbResetResellerWelcomeEmailParamsLanguage defines parameters for SmbResetResellerWelcomeEmail.
+type SmbResetResellerWelcomeEmailParamsLanguage string
 
 // SmbListResellerWorkspacesParams defines parameters for SmbListResellerWorkspaces.
 type SmbListResellerWorkspacesParams struct {
@@ -64786,6 +65313,12 @@ type SmbSetPronunciationRulesJSONRequestBody = ReceptionSetPronunciationRulesReq
 
 // SmbResellerCreateBulkOperationJSONRequestBody defines body for SmbResellerCreateBulkOperation for application/json ContentType.
 type SmbResellerCreateBulkOperationJSONRequestBody = CreateBulkOperationRequest
+
+// SmbUpdateResellerEmailBrandingJSONRequestBody defines body for SmbUpdateResellerEmailBranding for application/json ContentType.
+type SmbUpdateResellerEmailBrandingJSONRequestBody = ResellerEmailBrandingUpdate
+
+// SmbUpdateResellerWelcomeEmailJSONRequestBody defines body for SmbUpdateResellerWelcomeEmail for application/json ContentType.
+type SmbUpdateResellerWelcomeEmailJSONRequestBody = ResellerWelcomeCopyRequest
 
 // SmbResellerProvisionWorkspaceJSONRequestBody defines body for SmbResellerProvisionWorkspace for application/json ContentType.
 type SmbResellerProvisionWorkspaceJSONRequestBody = ReceptionProvisionResellerWorkspaceRequest
@@ -70853,6 +71386,208 @@ func (t BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeys
 }
 
 func (t *BodyEditServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysApiKeyIdPatch_TtsConcurrencyLimit) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the BookingDetailRow_Label_Item as a TextBlock
+func (t BookingDetailRow_Label_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the BookingDetailRow_Label_Item as the provided TextBlock
+func (t *BookingDetailRow_Label_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the BookingDetailRow_Label_Item, using the provided TextBlock
+func (t *BookingDetailRow_Label_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the BookingDetailRow_Label_Item as a PlaceholderBlock
+func (t BookingDetailRow_Label_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the BookingDetailRow_Label_Item as the provided PlaceholderBlock
+func (t *BookingDetailRow_Label_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the BookingDetailRow_Label_Item, using the provided PlaceholderBlock
+func (t *BookingDetailRow_Label_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t BookingDetailRow_Label_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t BookingDetailRow_Label_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t BookingDetailRow_Label_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *BookingDetailRow_Label_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the BookingDetailRow_Value_Item as a TextBlock
+func (t BookingDetailRow_Value_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the BookingDetailRow_Value_Item as the provided TextBlock
+func (t *BookingDetailRow_Value_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the BookingDetailRow_Value_Item, using the provided TextBlock
+func (t *BookingDetailRow_Value_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the BookingDetailRow_Value_Item as a PlaceholderBlock
+func (t BookingDetailRow_Value_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the BookingDetailRow_Value_Item as the provided PlaceholderBlock
+func (t *BookingDetailRow_Value_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the BookingDetailRow_Value_Item, using the provided PlaceholderBlock
+func (t *BookingDetailRow_Value_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t BookingDetailRow_Value_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t BookingDetailRow_Value_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t BookingDetailRow_Value_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *BookingDetailRow_Value_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -85565,6 +86300,1420 @@ func (t *QueryParamsJsonSchemaOutput_Properties_AdditionalProperties) UnmarshalJ
 	return err
 }
 
+// AsTextBlock returns the union data inside the ResellerWelcomeCopy_Body_Item as a TextBlock
+func (t ResellerWelcomeCopy_Body_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopy_Body_Item as the provided TextBlock
+func (t *ResellerWelcomeCopy_Body_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopy_Body_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopy_Body_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopy_Body_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopy_Body_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopy_Body_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Body_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopy_Body_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Body_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopy_Body_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopy_Body_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopy_Body_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopy_Body_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopy_Closing_Item as a TextBlock
+func (t ResellerWelcomeCopy_Closing_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopy_Closing_Item as the provided TextBlock
+func (t *ResellerWelcomeCopy_Closing_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopy_Closing_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopy_Closing_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopy_Closing_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopy_Closing_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopy_Closing_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Closing_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopy_Closing_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Closing_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopy_Closing_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopy_Closing_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopy_Closing_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopy_Closing_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopy_CtaLabel_Item as a TextBlock
+func (t ResellerWelcomeCopy_CtaLabel_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopy_CtaLabel_Item as the provided TextBlock
+func (t *ResellerWelcomeCopy_CtaLabel_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopy_CtaLabel_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopy_CtaLabel_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopy_CtaLabel_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopy_CtaLabel_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopy_CtaLabel_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_CtaLabel_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopy_CtaLabel_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_CtaLabel_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopy_CtaLabel_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopy_CtaLabel_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopy_CtaLabel_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopy_CtaLabel_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopy_Greeting_Item as a TextBlock
+func (t ResellerWelcomeCopy_Greeting_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopy_Greeting_Item as the provided TextBlock
+func (t *ResellerWelcomeCopy_Greeting_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopy_Greeting_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopy_Greeting_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopy_Greeting_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopy_Greeting_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopy_Greeting_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Greeting_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopy_Greeting_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Greeting_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopy_Greeting_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopy_Greeting_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopy_Greeting_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopy_Greeting_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopy_Heading_Item as a TextBlock
+func (t ResellerWelcomeCopy_Heading_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopy_Heading_Item as the provided TextBlock
+func (t *ResellerWelcomeCopy_Heading_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopy_Heading_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopy_Heading_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopy_Heading_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopy_Heading_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopy_Heading_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Heading_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopy_Heading_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Heading_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopy_Heading_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopy_Heading_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopy_Heading_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopy_Heading_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopy_Intro_Item as a TextBlock
+func (t ResellerWelcomeCopy_Intro_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopy_Intro_Item as the provided TextBlock
+func (t *ResellerWelcomeCopy_Intro_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopy_Intro_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopy_Intro_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopy_Intro_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopy_Intro_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopy_Intro_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Intro_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopy_Intro_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Intro_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopy_Intro_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopy_Intro_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopy_Intro_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopy_Intro_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopy_Subject_Item as a TextBlock
+func (t ResellerWelcomeCopy_Subject_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopy_Subject_Item as the provided TextBlock
+func (t *ResellerWelcomeCopy_Subject_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopy_Subject_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopy_Subject_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopy_Subject_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopy_Subject_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopy_Subject_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Subject_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopy_Subject_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopy_Subject_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopy_Subject_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopy_Subject_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopy_Subject_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopy_Subject_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopyRequest_Body_Item as a TextBlock
+func (t ResellerWelcomeCopyRequest_Body_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Body_Item as the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Body_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Body_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Body_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopyRequest_Body_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopyRequest_Body_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Body_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Body_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Body_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Body_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopyRequest_Body_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopyRequest_Body_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopyRequest_Body_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopyRequest_Body_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopyRequest_Closing_Item as a TextBlock
+func (t ResellerWelcomeCopyRequest_Closing_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Closing_Item as the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Closing_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Closing_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Closing_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopyRequest_Closing_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopyRequest_Closing_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Closing_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Closing_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Closing_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Closing_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopyRequest_Closing_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopyRequest_Closing_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopyRequest_Closing_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopyRequest_Closing_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopyRequest_CtaLabel_Item as a TextBlock
+func (t ResellerWelcomeCopyRequest_CtaLabel_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopyRequest_CtaLabel_Item as the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_CtaLabel_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_CtaLabel_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_CtaLabel_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopyRequest_CtaLabel_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopyRequest_CtaLabel_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopyRequest_CtaLabel_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_CtaLabel_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_CtaLabel_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_CtaLabel_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopyRequest_CtaLabel_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopyRequest_CtaLabel_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopyRequest_CtaLabel_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopyRequest_CtaLabel_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopyRequest_Greeting_Item as a TextBlock
+func (t ResellerWelcomeCopyRequest_Greeting_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Greeting_Item as the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Greeting_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Greeting_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Greeting_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopyRequest_Greeting_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopyRequest_Greeting_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Greeting_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Greeting_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Greeting_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Greeting_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopyRequest_Greeting_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopyRequest_Greeting_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopyRequest_Greeting_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopyRequest_Greeting_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopyRequest_Heading_Item as a TextBlock
+func (t ResellerWelcomeCopyRequest_Heading_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Heading_Item as the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Heading_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Heading_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Heading_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopyRequest_Heading_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopyRequest_Heading_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Heading_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Heading_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Heading_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Heading_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopyRequest_Heading_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopyRequest_Heading_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopyRequest_Heading_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopyRequest_Heading_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopyRequest_Intro_Item as a TextBlock
+func (t ResellerWelcomeCopyRequest_Intro_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Intro_Item as the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Intro_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Intro_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Intro_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopyRequest_Intro_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopyRequest_Intro_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Intro_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Intro_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Intro_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Intro_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopyRequest_Intro_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopyRequest_Intro_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopyRequest_Intro_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopyRequest_Intro_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTextBlock returns the union data inside the ResellerWelcomeCopyRequest_Subject_Item as a TextBlock
+func (t ResellerWelcomeCopyRequest_Subject_Item) AsTextBlock() (TextBlock, error) {
+	var body TextBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTextBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Subject_Item as the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Subject_Item) FromTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	t.union = b
+	return err
+}
+
+// MergeTextBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Subject_Item, using the provided TextBlock
+func (t *ResellerWelcomeCopyRequest_Subject_Item) MergeTextBlock(v TextBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"text"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsPlaceholderBlock returns the union data inside the ResellerWelcomeCopyRequest_Subject_Item as a PlaceholderBlock
+func (t ResellerWelcomeCopyRequest_Subject_Item) AsPlaceholderBlock() (PlaceholderBlock, error) {
+	var body PlaceholderBlock
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPlaceholderBlock overwrites any union data inside the ResellerWelcomeCopyRequest_Subject_Item as the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Subject_Item) FromPlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	t.union = b
+	return err
+}
+
+// MergePlaceholderBlock performs a merge with any union data inside the ResellerWelcomeCopyRequest_Subject_Item, using the provided PlaceholderBlock
+func (t *ResellerWelcomeCopyRequest_Subject_Item) MergePlaceholderBlock(v PlaceholderBlock) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"placeholder"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ResellerWelcomeCopyRequest_Subject_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t ResellerWelcomeCopyRequest_Subject_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "placeholder":
+		return t.AsPlaceholderBlock()
+	case "text":
+		return t.AsTextBlock()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t ResellerWelcomeCopyRequest_Subject_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ResellerWelcomeCopyRequest_Subject_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsCustomSIPHeader returns the union data inside the SIPColdConferenceTransferConfigInput_CustomSipHeaders_Item as a CustomSIPHeader
 func (t SIPColdConferenceTransferConfigInput_CustomSipHeaders_Item) AsCustomSIPHeader() (CustomSIPHeader, error) {
 	var body CustomSIPHeader
@@ -88793,6 +90942,142 @@ func (t *SMBToolConfig_Params) MergeListHolidaysParams(v ListHolidaysParams) err
 	return err
 }
 
+// AsListKnowledgeGapsParams returns the union data inside the SMBToolConfig_Params as a ListKnowledgeGapsParams
+func (t SMBToolConfig_Params) AsListKnowledgeGapsParams() (ListKnowledgeGapsParams, error) {
+	var body ListKnowledgeGapsParams
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListKnowledgeGapsParams overwrites any union data inside the SMBToolConfig_Params as the provided ListKnowledgeGapsParams
+func (t *SMBToolConfig_Params) FromListKnowledgeGapsParams(v ListKnowledgeGapsParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"list_knowledge_gaps"}`))
+	t.union = b
+	return err
+}
+
+// MergeListKnowledgeGapsParams performs a merge with any union data inside the SMBToolConfig_Params, using the provided ListKnowledgeGapsParams
+func (t *SMBToolConfig_Params) MergeListKnowledgeGapsParams(v ListKnowledgeGapsParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"list_knowledge_gaps"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsAnswerKnowledgeGapParams returns the union data inside the SMBToolConfig_Params as a AnswerKnowledgeGapParams
+func (t SMBToolConfig_Params) AsAnswerKnowledgeGapParams() (AnswerKnowledgeGapParams, error) {
+	var body AnswerKnowledgeGapParams
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAnswerKnowledgeGapParams overwrites any union data inside the SMBToolConfig_Params as the provided AnswerKnowledgeGapParams
+func (t *SMBToolConfig_Params) FromAnswerKnowledgeGapParams(v AnswerKnowledgeGapParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"answer_knowledge_gap"}`))
+	t.union = b
+	return err
+}
+
+// MergeAnswerKnowledgeGapParams performs a merge with any union data inside the SMBToolConfig_Params, using the provided AnswerKnowledgeGapParams
+func (t *SMBToolConfig_Params) MergeAnswerKnowledgeGapParams(v AnswerKnowledgeGapParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"answer_knowledge_gap"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsListNewActivityParams returns the union data inside the SMBToolConfig_Params as a ListNewActivityParams
+func (t SMBToolConfig_Params) AsListNewActivityParams() (ListNewActivityParams, error) {
+	var body ListNewActivityParams
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromListNewActivityParams overwrites any union data inside the SMBToolConfig_Params as the provided ListNewActivityParams
+func (t *SMBToolConfig_Params) FromListNewActivityParams(v ListNewActivityParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"list_new_activity"}`))
+	t.union = b
+	return err
+}
+
+// MergeListNewActivityParams performs a merge with any union data inside the SMBToolConfig_Params, using the provided ListNewActivityParams
+func (t *SMBToolConfig_Params) MergeListNewActivityParams(v ListNewActivityParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"list_new_activity"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsMarkActivityReadParams returns the union data inside the SMBToolConfig_Params as a MarkActivityReadParams
+func (t SMBToolConfig_Params) AsMarkActivityReadParams() (MarkActivityReadParams, error) {
+	var body MarkActivityReadParams
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMarkActivityReadParams overwrites any union data inside the SMBToolConfig_Params as the provided MarkActivityReadParams
+func (t *SMBToolConfig_Params) FromMarkActivityReadParams(v MarkActivityReadParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"mark_activity_read"}`))
+	t.union = b
+	return err
+}
+
+// MergeMarkActivityReadParams performs a merge with any union data inside the SMBToolConfig_Params, using the provided MarkActivityReadParams
+func (t *SMBToolConfig_Params) MergeMarkActivityReadParams(v MarkActivityReadParams) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"mark_activity_read"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsCreateHolidayParams returns the union data inside the SMBToolConfig_Params as a CreateHolidayParams
 func (t SMBToolConfig_Params) AsCreateHolidayParams() (CreateHolidayParams, error) {
 	var body CreateHolidayParams
@@ -90033,6 +92318,8 @@ func (t SMBToolConfig_Params) ValueByDiscriminator() (interface{}, error) {
 	switch discriminator {
 	case "ListAssetsParamsSchema":
 		return t.AsListAssetsParamsSchema()
+	case "answer_knowledge_gap":
+		return t.AsAnswerKnowledgeGapParams()
 	case "cancel_calendar_event":
 		return t.AsCancelCalendarEventParams()
 	case "cancel_group_session_for_all":
@@ -90143,8 +92430,12 @@ func (t SMBToolConfig_Params) ValueByDiscriminator() (interface{}, error) {
 		return t.AsListGroupSessionsParams()
 	case "list_holidays":
 		return t.AsListHolidaysParams()
+	case "list_knowledge_gaps":
+		return t.AsListKnowledgeGapsParams()
 	case "list_locations":
 		return t.AsListLocationsParams()
+	case "list_new_activity":
+		return t.AsListNewActivityParams()
 	case "list_products":
 		return t.AsListProductsParams()
 	case "list_services":
@@ -90153,6 +92444,8 @@ func (t SMBToolConfig_Params) ValueByDiscriminator() (interface{}, error) {
 		return t.AsListStaffParams()
 	case "list_transfer_rules":
 		return t.AsListTransferRulesParams()
+	case "mark_activity_read":
+		return t.AsMarkActivityReadParams()
 	case "opt_in_sms_reminder":
 		return t.AsOptInSmsReminderParams()
 	case "opt_out_sms_reminder":
@@ -109116,12 +111409,69 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/reception/reseller/bulk-operations/{batch_id} (the `SmbResellerGetBulkOperation` operationId).
 	SmbResellerGetBulkOperation(ctx context.Context, batchId string, params *SmbResellerGetBulkOperationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SmbGetResellerEmailBranding Get Reseller Email Branding
+	//
+	// The language and colors of the emails sent for you.
+	//
+	// Corresponds with GET /v1/reception/reseller/email-branding (the `SmbGetResellerEmailBranding` operationId).
+	SmbGetResellerEmailBranding(ctx context.Context, params *SmbGetResellerEmailBrandingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbUpdateResellerEmailBrandingWithBody Update Reseller Email Branding
+	//
+	// Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/reception/reseller/email-branding (the `SmbUpdateResellerEmailBranding` operationId).
+	SmbUpdateResellerEmailBrandingWithBody(ctx context.Context, params *SmbUpdateResellerEmailBrandingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbUpdateResellerEmailBranding Update Reseller Email Branding
+	//
+	// Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/reception/reseller/email-branding (the `SmbUpdateResellerEmailBranding` operationId).
+	SmbUpdateResellerEmailBranding(ctx context.Context, params *SmbUpdateResellerEmailBrandingParams, body SmbUpdateResellerEmailBrandingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SmbListResellerTierLadder List Reseller Tiers
 	//
 	// The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
 	//
 	// Corresponds with GET /v1/reception/reseller/tier-ladder (the `SmbListResellerTierLadder` operationId).
 	SmbListResellerTierLadder(ctx context.Context, params *SmbListResellerTierLadderParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbGetResellerWelcomeEmail Get Reseller Welcome Email
+	//
+	// The welcome email sent to businesses you create for `language` (the current email language when left out), and whether it is the default
+	//
+	// Corresponds with GET /v1/reception/reseller/welcome-email (the `SmbGetResellerWelcomeEmail` operationId).
+	SmbGetResellerWelcomeEmail(ctx context.Context, params *SmbGetResellerWelcomeEmailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbUpdateResellerWelcomeEmailWithBody Update Reseller Welcome Email
+	//
+	// Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /v1/reception/reseller/welcome-email (the `SmbUpdateResellerWelcomeEmail` operationId).
+	SmbUpdateResellerWelcomeEmailWithBody(ctx context.Context, params *SmbUpdateResellerWelcomeEmailParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbUpdateResellerWelcomeEmail Update Reseller Welcome Email
+	//
+	// Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /v1/reception/reseller/welcome-email (the `SmbUpdateResellerWelcomeEmail` operationId).
+	SmbUpdateResellerWelcomeEmail(ctx context.Context, params *SmbUpdateResellerWelcomeEmailParams, body SmbUpdateResellerWelcomeEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbResetResellerWelcomeEmail Reset Reseller Welcome Email
+	//
+	// Go back to the default welcome email for `language` (the current email language when left out).
+	//
+	// Corresponds with POST /v1/reception/reseller/welcome-email/reset (the `SmbResetResellerWelcomeEmail` operationId).
+	SmbResetResellerWelcomeEmail(ctx context.Context, params *SmbResetResellerWelcomeEmailParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SmbListResellerWorkspaces List Reseller Workspaces
 	//
@@ -121888,6 +124238,61 @@ func (c *Client) SmbResellerGetBulkOperation(ctx context.Context, batchId string
 	return c.Client.Do(req)
 }
 
+// SmbGetResellerEmailBranding Get Reseller Email Branding
+//
+// The language and colors of the emails sent for you.
+//
+// Corresponds with GET /v1/reception/reseller/email-branding (the `SmbGetResellerEmailBranding` operationId).
+func (c *Client) SmbGetResellerEmailBranding(ctx context.Context, params *SmbGetResellerEmailBrandingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbGetResellerEmailBrandingRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbUpdateResellerEmailBrandingWithBody Update Reseller Email Branding
+//
+// Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/reception/reseller/email-branding (the `SmbUpdateResellerEmailBranding` operationId).
+func (c *Client) SmbUpdateResellerEmailBrandingWithBody(ctx context.Context, params *SmbUpdateResellerEmailBrandingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbUpdateResellerEmailBrandingRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbUpdateResellerEmailBranding Update Reseller Email Branding
+//
+// Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/reception/reseller/email-branding (the `SmbUpdateResellerEmailBranding` operationId).
+func (c *Client) SmbUpdateResellerEmailBranding(ctx context.Context, params *SmbUpdateResellerEmailBrandingParams, body SmbUpdateResellerEmailBrandingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbUpdateResellerEmailBrandingRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SmbListResellerTierLadder List Reseller Tiers
 //
 // The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
@@ -121895,6 +124300,78 @@ func (c *Client) SmbResellerGetBulkOperation(ctx context.Context, batchId string
 // Corresponds with GET /v1/reception/reseller/tier-ladder (the `SmbListResellerTierLadder` operationId).
 func (c *Client) SmbListResellerTierLadder(ctx context.Context, params *SmbListResellerTierLadderParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSmbListResellerTierLadderRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbGetResellerWelcomeEmail Get Reseller Welcome Email
+//
+// # The welcome email sent to businesses you create for `language` (the current email language when left out), and whether it is the default
+//
+// Corresponds with GET /v1/reception/reseller/welcome-email (the `SmbGetResellerWelcomeEmail` operationId).
+func (c *Client) SmbGetResellerWelcomeEmail(ctx context.Context, params *SmbGetResellerWelcomeEmailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbGetResellerWelcomeEmailRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbUpdateResellerWelcomeEmailWithBody Update Reseller Welcome Email
+//
+// Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /v1/reception/reseller/welcome-email (the `SmbUpdateResellerWelcomeEmail` operationId).
+func (c *Client) SmbUpdateResellerWelcomeEmailWithBody(ctx context.Context, params *SmbUpdateResellerWelcomeEmailParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbUpdateResellerWelcomeEmailRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbUpdateResellerWelcomeEmail Update Reseller Welcome Email
+//
+// Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /v1/reception/reseller/welcome-email (the `SmbUpdateResellerWelcomeEmail` operationId).
+func (c *Client) SmbUpdateResellerWelcomeEmail(ctx context.Context, params *SmbUpdateResellerWelcomeEmailParams, body SmbUpdateResellerWelcomeEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbUpdateResellerWelcomeEmailRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbResetResellerWelcomeEmail Reset Reseller Welcome Email
+//
+// Go back to the default welcome email for `language` (the current email language when left out).
+//
+// Corresponds with POST /v1/reception/reseller/welcome-email/reset (the `SmbResetResellerWelcomeEmail` operationId).
+func (c *Client) SmbResetResellerWelcomeEmail(ctx context.Context, params *SmbResetResellerWelcomeEmailParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResetResellerWelcomeEmailRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -156389,6 +158866,103 @@ func NewSmbResellerGetBulkOperationRequest(server string, batchId string, params
 	return req, nil
 }
 
+// NewSmbGetResellerEmailBrandingRequest constructs an http.Request for the SmbGetResellerEmailBranding method
+func NewSmbGetResellerEmailBrandingRequest(server string, params *SmbGetResellerEmailBrandingParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/email-branding")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbUpdateResellerEmailBrandingRequest calls the generic SmbUpdateResellerEmailBranding builder with application/json body
+func NewSmbUpdateResellerEmailBrandingRequest(server string, params *SmbUpdateResellerEmailBrandingParams, body SmbUpdateResellerEmailBrandingJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSmbUpdateResellerEmailBrandingRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSmbUpdateResellerEmailBrandingRequestWithBody constructs an http.Request for the SmbUpdateResellerEmailBranding method, with any body, and a specified content type
+func NewSmbUpdateResellerEmailBrandingRequestWithBody(server string, params *SmbUpdateResellerEmailBrandingParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/email-branding")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewSmbListResellerTierLadderRequest constructs an http.Request for the SmbListResellerTierLadder method
 func NewSmbListResellerTierLadderRequest(server string, params *SmbListResellerTierLadderParams) (*http.Request, error) {
 	var err error
@@ -156409,6 +158983,226 @@ func NewSmbListResellerTierLadderRequest(server string, params *SmbListResellerT
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbGetResellerWelcomeEmailRequest constructs an http.Request for the SmbGetResellerWelcomeEmail method
+func NewSmbGetResellerWelcomeEmailRequest(server string, params *SmbGetResellerWelcomeEmailParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/welcome-email")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Language != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "language", *params.Language, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbUpdateResellerWelcomeEmailRequest calls the generic SmbUpdateResellerWelcomeEmail builder with application/json body
+func NewSmbUpdateResellerWelcomeEmailRequest(server string, params *SmbUpdateResellerWelcomeEmailParams, body SmbUpdateResellerWelcomeEmailJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSmbUpdateResellerWelcomeEmailRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewSmbUpdateResellerWelcomeEmailRequestWithBody constructs an http.Request for the SmbUpdateResellerWelcomeEmail method, with any body, and a specified content type
+func NewSmbUpdateResellerWelcomeEmailRequestWithBody(server string, params *SmbUpdateResellerWelcomeEmailParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/welcome-email")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Language != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "language", *params.Language, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbResetResellerWelcomeEmailRequest constructs an http.Request for the SmbResetResellerWelcomeEmail method
+func NewSmbResetResellerWelcomeEmailRequest(server string, params *SmbResetResellerWelcomeEmailParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/welcome-email/reset")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Language != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "language", *params.Language, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -173528,6 +176322,33 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/reception/reseller/bulk-operations/{batch_id} (the `SmbResellerGetBulkOperation` operationId).
 	SmbResellerGetBulkOperationWithResponse(ctx context.Context, batchId string, params *SmbResellerGetBulkOperationParams, reqEditors ...RequestEditorFn) (*SmbResellerGetBulkOperationResponse, error)
 
+	// SmbGetResellerEmailBrandingWithResponse Get Reseller Email Branding
+	//
+	// The language and colors of the emails sent for you.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/reseller/email-branding (the `SmbGetResellerEmailBranding` operationId).
+	SmbGetResellerEmailBrandingWithResponse(ctx context.Context, params *SmbGetResellerEmailBrandingParams, reqEditors ...RequestEditorFn) (*SmbGetResellerEmailBrandingResponse, error)
+
+	// SmbUpdateResellerEmailBrandingWithBodyWithResponse Update Reseller Email Branding
+	//
+	// Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/reception/reseller/email-branding (the `SmbUpdateResellerEmailBranding` operationId).
+	SmbUpdateResellerEmailBrandingWithBodyWithResponse(ctx context.Context, params *SmbUpdateResellerEmailBrandingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbUpdateResellerEmailBrandingResponse, error)
+
+	// SmbUpdateResellerEmailBrandingWithResponse Update Reseller Email Branding
+	//
+	// Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/reception/reseller/email-branding (the `SmbUpdateResellerEmailBranding` operationId).
+	SmbUpdateResellerEmailBrandingWithResponse(ctx context.Context, params *SmbUpdateResellerEmailBrandingParams, body SmbUpdateResellerEmailBrandingJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbUpdateResellerEmailBrandingResponse, error)
+
 	// SmbListResellerTierLadderWithResponse List Reseller Tiers
 	//
 	// The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
@@ -173536,6 +176357,42 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/reception/reseller/tier-ladder (the `SmbListResellerTierLadder` operationId).
 	SmbListResellerTierLadderWithResponse(ctx context.Context, params *SmbListResellerTierLadderParams, reqEditors ...RequestEditorFn) (*SmbListResellerTierLadderResponse, error)
+
+	// SmbGetResellerWelcomeEmailWithResponse Get Reseller Welcome Email
+	//
+	// The welcome email sent to businesses you create for `language` (the current email language when left out), and whether it is the default
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/reseller/welcome-email (the `SmbGetResellerWelcomeEmail` operationId).
+	SmbGetResellerWelcomeEmailWithResponse(ctx context.Context, params *SmbGetResellerWelcomeEmailParams, reqEditors ...RequestEditorFn) (*SmbGetResellerWelcomeEmailResponse, error)
+
+	// SmbUpdateResellerWelcomeEmailWithBodyWithResponse Update Reseller Welcome Email
+	//
+	// Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/reception/reseller/welcome-email (the `SmbUpdateResellerWelcomeEmail` operationId).
+	SmbUpdateResellerWelcomeEmailWithBodyWithResponse(ctx context.Context, params *SmbUpdateResellerWelcomeEmailParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbUpdateResellerWelcomeEmailResponse, error)
+
+	// SmbUpdateResellerWelcomeEmailWithResponse Update Reseller Welcome Email
+	//
+	// Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /v1/reception/reseller/welcome-email (the `SmbUpdateResellerWelcomeEmail` operationId).
+	SmbUpdateResellerWelcomeEmailWithResponse(ctx context.Context, params *SmbUpdateResellerWelcomeEmailParams, body SmbUpdateResellerWelcomeEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbUpdateResellerWelcomeEmailResponse, error)
+
+	// SmbResetResellerWelcomeEmailWithResponse Reset Reseller Welcome Email
+	//
+	// Go back to the default welcome email for `language` (the current email language when left out).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/reception/reseller/welcome-email/reset (the `SmbResetResellerWelcomeEmail` operationId).
+	SmbResetResellerWelcomeEmailWithResponse(ctx context.Context, params *SmbResetResellerWelcomeEmailParams, reqEditors ...RequestEditorFn) (*SmbResetResellerWelcomeEmailResponse, error)
 
 	// SmbListResellerWorkspacesWithResponse List Reseller Workspaces
 	//
@@ -195757,6 +198614,102 @@ func (r SmbResellerGetBulkOperationResponse) ContentType() string {
 	return ""
 }
 
+type SmbGetResellerEmailBrandingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResellerEmailBranding
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbGetResellerEmailBrandingResponse) GetJSON200() *ResellerEmailBranding {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbGetResellerEmailBrandingResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbGetResellerEmailBrandingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbGetResellerEmailBrandingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbGetResellerEmailBrandingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbGetResellerEmailBrandingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbUpdateResellerEmailBrandingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResellerEmailBranding
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbUpdateResellerEmailBrandingResponse) GetJSON200() *ResellerEmailBranding {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbUpdateResellerEmailBrandingResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbUpdateResellerEmailBrandingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbUpdateResellerEmailBrandingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbUpdateResellerEmailBrandingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbUpdateResellerEmailBrandingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SmbListResellerTierLadderResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -195799,6 +198752,150 @@ func (r SmbListResellerTierLadderResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SmbListResellerTierLadderResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbGetResellerWelcomeEmailResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResellerWelcomeEmailResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbGetResellerWelcomeEmailResponse) GetJSON200() *ResellerWelcomeEmailResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbGetResellerWelcomeEmailResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbGetResellerWelcomeEmailResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbGetResellerWelcomeEmailResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbGetResellerWelcomeEmailResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbGetResellerWelcomeEmailResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbUpdateResellerWelcomeEmailResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResellerWelcomeEmailResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbUpdateResellerWelcomeEmailResponse) GetJSON200() *ResellerWelcomeEmailResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbUpdateResellerWelcomeEmailResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbUpdateResellerWelcomeEmailResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbUpdateResellerWelcomeEmailResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbUpdateResellerWelcomeEmailResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbUpdateResellerWelcomeEmailResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbResetResellerWelcomeEmailResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResellerWelcomeEmailResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbResetResellerWelcomeEmailResponse) GetJSON200() *ResellerWelcomeEmailResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResetResellerWelcomeEmailResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResetResellerWelcomeEmailResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResetResellerWelcomeEmailResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResetResellerWelcomeEmailResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResetResellerWelcomeEmailResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -212856,6 +215953,51 @@ func (c *ClientWithResponses) SmbResellerGetBulkOperationWithResponse(ctx contex
 	return ParseSmbResellerGetBulkOperationResponse(rsp)
 }
 
+// SmbGetResellerEmailBrandingWithResponse Get Reseller Email Branding
+//
+// The language and colors of the emails sent for you.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/reseller/email-branding (the `SmbGetResellerEmailBranding` operationId).
+func (c *ClientWithResponses) SmbGetResellerEmailBrandingWithResponse(ctx context.Context, params *SmbGetResellerEmailBrandingParams, reqEditors ...RequestEditorFn) (*SmbGetResellerEmailBrandingResponse, error) {
+	rsp, err := c.SmbGetResellerEmailBranding(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbGetResellerEmailBrandingResponse(rsp)
+}
+
+// SmbUpdateResellerEmailBrandingWithBodyWithResponse Update Reseller Email Branding
+//
+// Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/reception/reseller/email-branding (the `SmbUpdateResellerEmailBranding` operationId).
+func (c *ClientWithResponses) SmbUpdateResellerEmailBrandingWithBodyWithResponse(ctx context.Context, params *SmbUpdateResellerEmailBrandingParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbUpdateResellerEmailBrandingResponse, error) {
+	rsp, err := c.SmbUpdateResellerEmailBrandingWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbUpdateResellerEmailBrandingResponse(rsp)
+}
+
+// SmbUpdateResellerEmailBrandingWithResponse Update Reseller Email Branding
+//
+// Update the language and colors of the emails sent for you. Fields left out keep their stored values; send null to clear a color. The support email has its own route (PUT /reseller/support-email). Refused while branding is off, when every email is Reception's, in English.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/reception/reseller/email-branding (the `SmbUpdateResellerEmailBranding` operationId).
+func (c *ClientWithResponses) SmbUpdateResellerEmailBrandingWithResponse(ctx context.Context, params *SmbUpdateResellerEmailBrandingParams, body SmbUpdateResellerEmailBrandingJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbUpdateResellerEmailBrandingResponse, error) {
+	rsp, err := c.SmbUpdateResellerEmailBranding(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbUpdateResellerEmailBrandingResponse(rsp)
+}
+
 // SmbListResellerTierLadderWithResponse List Reseller Tiers
 //
 // The tiers you can sell, cheapest first. The first is the trial. Retired tiers are left out.
@@ -212869,6 +216011,66 @@ func (c *ClientWithResponses) SmbListResellerTierLadderWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseSmbListResellerTierLadderResponse(rsp)
+}
+
+// SmbGetResellerWelcomeEmailWithResponse Get Reseller Welcome Email
+//
+// # The welcome email sent to businesses you create for `language` (the current email language when left out), and whether it is the default
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/reseller/welcome-email (the `SmbGetResellerWelcomeEmail` operationId).
+func (c *ClientWithResponses) SmbGetResellerWelcomeEmailWithResponse(ctx context.Context, params *SmbGetResellerWelcomeEmailParams, reqEditors ...RequestEditorFn) (*SmbGetResellerWelcomeEmailResponse, error) {
+	rsp, err := c.SmbGetResellerWelcomeEmail(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbGetResellerWelcomeEmailResponse(rsp)
+}
+
+// SmbUpdateResellerWelcomeEmailWithBodyWithResponse Update Reseller Welcome Email
+//
+// Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/reception/reseller/welcome-email (the `SmbUpdateResellerWelcomeEmail` operationId).
+func (c *ClientWithResponses) SmbUpdateResellerWelcomeEmailWithBodyWithResponse(ctx context.Context, params *SmbUpdateResellerWelcomeEmailParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SmbUpdateResellerWelcomeEmailResponse, error) {
+	rsp, err := c.SmbUpdateResellerWelcomeEmailWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbUpdateResellerWelcomeEmailResponse(rsp)
+}
+
+// SmbUpdateResellerWelcomeEmailWithResponse Update Reseller Welcome Email
+//
+// Replace the welcome email sent to businesses you create, for `language` (the current email language when left out). Each language keeps its own text.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /v1/reception/reseller/welcome-email (the `SmbUpdateResellerWelcomeEmail` operationId).
+func (c *ClientWithResponses) SmbUpdateResellerWelcomeEmailWithResponse(ctx context.Context, params *SmbUpdateResellerWelcomeEmailParams, body SmbUpdateResellerWelcomeEmailJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbUpdateResellerWelcomeEmailResponse, error) {
+	rsp, err := c.SmbUpdateResellerWelcomeEmail(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbUpdateResellerWelcomeEmailResponse(rsp)
+}
+
+// SmbResetResellerWelcomeEmailWithResponse Reset Reseller Welcome Email
+//
+// Go back to the default welcome email for `language` (the current email language when left out).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/reception/reseller/welcome-email/reset (the `SmbResetResellerWelcomeEmail` operationId).
+func (c *ClientWithResponses) SmbResetResellerWelcomeEmailWithResponse(ctx context.Context, params *SmbResetResellerWelcomeEmailParams, reqEditors ...RequestEditorFn) (*SmbResetResellerWelcomeEmailResponse, error) {
+	rsp, err := c.SmbResetResellerWelcomeEmail(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResetResellerWelcomeEmailResponse(rsp)
 }
 
 // SmbListResellerWorkspacesWithResponse List Reseller Workspaces
@@ -230478,6 +233680,72 @@ func ParseSmbResellerGetBulkOperationResponse(rsp *http.Response) (*SmbResellerG
 	return response, nil
 }
 
+// ParseSmbGetResellerEmailBrandingResponse parses an HTTP response from a SmbGetResellerEmailBrandingWithResponse call
+func ParseSmbGetResellerEmailBrandingResponse(rsp *http.Response) (*SmbGetResellerEmailBrandingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbGetResellerEmailBrandingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResellerEmailBranding
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbUpdateResellerEmailBrandingResponse parses an HTTP response from a SmbUpdateResellerEmailBrandingWithResponse call
+func ParseSmbUpdateResellerEmailBrandingResponse(rsp *http.Response) (*SmbUpdateResellerEmailBrandingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbUpdateResellerEmailBrandingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResellerEmailBranding
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSmbListResellerTierLadderResponse parses an HTTP response from a SmbListResellerTierLadderWithResponse call
 func ParseSmbListResellerTierLadderResponse(rsp *http.Response) (*SmbListResellerTierLadderResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -230494,6 +233762,105 @@ func ParseSmbListResellerTierLadderResponse(rsp *http.Response) (*SmbListReselle
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []ResellerTierResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbGetResellerWelcomeEmailResponse parses an HTTP response from a SmbGetResellerWelcomeEmailWithResponse call
+func ParseSmbGetResellerWelcomeEmailResponse(rsp *http.Response) (*SmbGetResellerWelcomeEmailResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbGetResellerWelcomeEmailResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResellerWelcomeEmailResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbUpdateResellerWelcomeEmailResponse parses an HTTP response from a SmbUpdateResellerWelcomeEmailWithResponse call
+func ParseSmbUpdateResellerWelcomeEmailResponse(rsp *http.Response) (*SmbUpdateResellerWelcomeEmailResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbUpdateResellerWelcomeEmailResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResellerWelcomeEmailResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbResetResellerWelcomeEmailResponse parses an HTTP response from a SmbResetResellerWelcomeEmailWithResponse call
+func ParseSmbResetResellerWelcomeEmailResponse(rsp *http.Response) (*SmbResetResellerWelcomeEmailResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResetResellerWelcomeEmailResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResellerWelcomeEmailResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

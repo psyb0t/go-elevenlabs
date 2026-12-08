@@ -2,6 +2,18 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.26.0, 2026-12-08
+
+- Breaking: `Label` changed from `string` to `*string` on `WorkflowOverrideAgentNodeModelInput`, `WorkflowOverrideAgentNodeModelOutput`, `WorkflowSayNodeModelInput`, `WorkflowSayNodeModelOutput`, `WorkflowUpdateStateNodeModelInput` and `WorkflowUpdateStateNodeModelOutput`.
+- Adds optional `Label` to `WorkflowEndNodeModel`, `WorkflowPhoneNumberNodeModel`, `WorkflowStandaloneAgentNodeModel`, `WorkflowStartNodeModel`, `WorkflowStartProcedureNodeModel` and `WorkflowToolNodeModel`, each in `Input` and `Output` forms.
+- Adds reseller email methods on `Client`: `SmbGetResellerEmailBranding`, `SmbUpdateResellerEmailBranding`, `SmbGetResellerWelcomeEmail`, `SmbUpdateResellerWelcomeEmail` and `SmbResetResellerWelcomeEmail`, with `WithBody` variants, `WithResponse` methods on `ClientWithResponses`, and the params, request, response and parse types.
+- Adds the new methods to `ClientInterface` and `ClientWithResponsesInterface`. Custom implementations, such as mocks, must add them.
+- Adds models `ResellerEmailBranding`, `ResellerEmailBrandingUpdate`, `ResellerWelcomeCopy`, `ResellerWelcomeCopyRequest`, `ResellerWelcomeEmailResponse` and `WelcomeEmailPreview`, with `en` and `pt-br` language enums.
+- Adds SMB tool params `AnswerKnowledgeGapParams`, `ListKnowledgeGapsParams`, `ListNewActivityParams` and `MarkActivityReadParams`, with the matching `From`, `Merge` and `As` methods on `SMBToolConfig_Params`.
+- Adds `PlaceholderBlock`, `TextBlock` and `BookingDetailRow`.
+- Adds `UpdatedAtUnix` to `AgentRule`, `ReceptionProcedure`, `ReceptionProcedureResponse` and `ReceptionTransferRule`.
+- Adds `BusinessCountry` and `Language` to `ReceptionProvisionResellerWorkspaceRequest`, `ResponseTimeoutSecs` to `OpenAIFunctionTool`, and `LauncherAccent`, `LauncherAccentActive`, `LauncherAccentHover` and `LauncherAccentPrimary` to `WidgetStyles`.
+
 ## v0.25.0, 2026-12-06
 
 - Breaking: the agent conversation ticket API is now the agent issue API. Removed `AgentConversationTicketPriority`, `AgentConversationTicketSortBy`, `AgentConversationTicketSource` and `AgentConversationTicketStatus` with their constants. Removed `AgentConversationTicketResponseModel`, `CreateAgentConversationTicketRequestModel`, `CreateManualTicketRequestModel`, `PatchAgentConversationTicketRequestModel`, `AddTicketCommentRequestModel`, `MergeAgentConversationTicketsRequestModel`, `TicketCommentResponseModel`, `TicketPriorityChangeResponseModel`, `TicketStatusChangeResponseModel`, `TicketSearchMatchField` (with constants) and `TicketSearchMatchResponseModel`.
