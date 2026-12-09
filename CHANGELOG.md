@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.26.1, 2026-12-09
+
+- Adds `ChannelPool` and `UsageChannel` (`UsageChannelChatMessage`, `UsageChannelHumanFirst`, `UsageChannelPhone`, `UsageChannelWebVoice`, accepted by `Valid`), and `ChannelPools` on `ResellerTierEconomics`. It is empty when the tier has included minutes.
+- Adds `Entries` to `KnowledgeBaseToolResultModel`, a list of `KnowledgeBaseToolResultModel_Entries_Item` that holds `KnowledgeBaseChunkEntry` or `KnowledgeBaseDocumentEntry` values, with the `KnowledgeBaseChunkEntryType` and `KnowledgeBaseDocumentEntryType` enums.
+- Adds `PreToolSpeech` to `SubagentConfigInput` and `SubagentConfigOutput`, with the `SubagentConfigInputPreToolSpeech` and `SubagentConfigOutputPreToolSpeech` enums (`Force` and `Off` values).
+- Adds `AudioAsUrl` to `ConvAIWebhooks`, which sends post-call audio as a download link instead of base64.
+- Updates doc comments on `ResellerTierEconomics.IncludedMinutesPerMonth`, `ResellerTierEconomics.OveragePricePerMinuteUsd` and `SubmitCampaignRequest.Variant`.
+
 ## v0.26.0, 2026-12-08
 
 - Breaking: `Label` changed from `string` to `*string` on `WorkflowOverrideAgentNodeModelInput`, `WorkflowOverrideAgentNodeModelOutput`, `WorkflowSayNodeModelInput`, `WorkflowSayNodeModelOutput`, `WorkflowUpdateStateNodeModelInput` and `WorkflowUpdateStateNodeModelOutput`.

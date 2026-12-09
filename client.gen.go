@@ -11527,6 +11527,21 @@ func (e KnowledgeBaseBulkDeleteSuccessfulResponseModelStatus) Valid() bool {
 	}
 }
 
+// Defines values for KnowledgeBaseChunkEntryType.
+const (
+	KnowledgeBaseChunkEntryTypeChunk KnowledgeBaseChunkEntryType = "chunk"
+)
+
+// Valid indicates whether the value is a known member of the KnowledgeBaseChunkEntryType enum.
+func (e KnowledgeBaseChunkEntryType) Valid() bool {
+	switch e {
+	case KnowledgeBaseChunkEntryTypeChunk:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for KnowledgeBaseDependentType.
 const (
 	KnowledgeBaseDependentTypeAll        KnowledgeBaseDependentType = "all"
@@ -11542,6 +11557,21 @@ func (e KnowledgeBaseDependentType) Valid() bool {
 	case KnowledgeBaseDependentTypeDirect:
 		return true
 	case KnowledgeBaseDependentTypeTransitive:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for KnowledgeBaseDocumentEntryType.
+const (
+	KnowledgeBaseDocumentEntryTypeDocument KnowledgeBaseDocumentEntryType = "document"
+)
+
+// Valid indicates whether the value is a known member of the KnowledgeBaseDocumentEntryType enum.
+func (e KnowledgeBaseDocumentEntryType) Valid() bool {
+	switch e {
+	case KnowledgeBaseDocumentEntryTypeDocument:
 		return true
 	default:
 		return false
@@ -18235,6 +18265,42 @@ func (e SubAgentOutputExecutionMode) Valid() bool {
 	}
 }
 
+// Defines values for SubagentConfigInputPreToolSpeech.
+const (
+	SubagentConfigInputPreToolSpeechForce SubagentConfigInputPreToolSpeech = "force"
+	SubagentConfigInputPreToolSpeechOff   SubagentConfigInputPreToolSpeech = "off"
+)
+
+// Valid indicates whether the value is a known member of the SubagentConfigInputPreToolSpeech enum.
+func (e SubagentConfigInputPreToolSpeech) Valid() bool {
+	switch e {
+	case SubagentConfigInputPreToolSpeechForce:
+		return true
+	case SubagentConfigInputPreToolSpeechOff:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SubagentConfigOutputPreToolSpeech.
+const (
+	SubagentConfigOutputPreToolSpeechForce SubagentConfigOutputPreToolSpeech = "force"
+	SubagentConfigOutputPreToolSpeechOff   SubagentConfigOutputPreToolSpeech = "off"
+)
+
+// Valid indicates whether the value is a known member of the SubagentConfigOutputPreToolSpeech enum.
+func (e SubagentConfigOutputPreToolSpeech) Valid() bool {
+	switch e {
+	case SubagentConfigOutputPreToolSpeechForce:
+		return true
+	case SubagentConfigOutputPreToolSpeechOff:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SubmitBusinessInfoParamsSmbToolType.
 const (
 	SubmitBusinessInfoParamsSmbToolTypeSubmitBusinessInfo SubmitBusinessInfoParamsSmbToolType = "submit_business_info"
@@ -21541,6 +21607,30 @@ func (e UsageAggregationInterval) Valid() bool {
 	case UsageAggregationIntervalMonth:
 		return true
 	case UsageAggregationIntervalWeek:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UsageChannel.
+const (
+	UsageChannelChatMessage UsageChannel = "chat_message"
+	UsageChannelHumanFirst  UsageChannel = "human_first"
+	UsageChannelPhone       UsageChannel = "phone"
+	UsageChannelWebVoice    UsageChannel = "web_voice"
+)
+
+// Valid indicates whether the value is a known member of the UsageChannel enum.
+func (e UsageChannel) Valid() bool {
+	switch e {
+	case UsageChannelChatMessage:
+		return true
+	case UsageChannelHumanFirst:
+		return true
+	case UsageChannelPhone:
+		return true
+	case UsageChannelWebVoice:
 		return true
 	default:
 		return false
@@ -33231,6 +33321,17 @@ type ChangeResellerTierRequest struct {
 // ChangeResellerTierRequestBillingPeriod defines model for ChangeResellerTierRequest.BillingPeriod.
 type ChangeResellerTierRequestBillingPeriod string
 
+// ChannelPool An allowance; each of its channels draws one unit per minute or message.
+type ChannelPool struct {
+	Channels []UsageChannel `json:"channels"`
+
+	// IncludedUnits Minutes for voice pools, messages for chat.
+	IncludedUnits float32 `json:"included_units"`
+
+	// OveragePricePerUnitUsd Shown per minute or message past the allowance; never billed by us. Null for a hard cap.
+	OveragePricePerUnitUsd *float32 `json:"overage_price_per_unit_usd,omitempty"`
+}
+
 // ChapterContentBlockExtendableNodeResponseModel Not used. Make sure you anticipate new types in the future.
 type ChapterContentBlockExtendableNodeResponseModel struct {
 	Type ChapterContentBlockExtendableNodeResponseModelType `json:"type"`
@@ -34004,6 +34105,9 @@ type ConvAIUserSecretDBModel struct {
 
 // ConvAIWebhooks defines model for ConvAIWebhooks.
 type ConvAIWebhooks struct {
+	// AudioAsUrl When true, post-call audio webhooks carry a download link to the stored recording (`audio_url`, valid for 24 hours) instead of the base64 MP3 (`full_audio`). Cannot be enabled in zero retention mode or with conversation encryption. The MP3 is still sent when the recording is not stored, and for unredacted audio.
+	AudioAsUrl *bool `json:"audio_as_url,omitempty"`
+
 	// Events List of event types to send via webhook. Options: transcript, audio, call_initiation_failure, answering_machine_detection, unredacted_transcript, unredacted_audio.
 	Events *[]WebhookEventType `json:"events,omitempty"`
 
@@ -41113,6 +41217,17 @@ type KnowledgeBaseBulkDeleteSuccessfulResponseModel struct {
 // KnowledgeBaseBulkDeleteSuccessfulResponseModelStatus defines model for KnowledgeBaseBulkDeleteSuccessfulResponseModel.Status.
 type KnowledgeBaseBulkDeleteSuccessfulResponseModelStatus string
 
+// KnowledgeBaseChunkEntry defines model for KnowledgeBaseChunkEntry.
+type KnowledgeBaseChunkEntry struct {
+	Content    string                      `json:"content"`
+	DocumentId string                      `json:"document_id"`
+	SourceUrl  *string                     `json:"source_url,omitempty"`
+	Type       KnowledgeBaseChunkEntryType `json:"type"`
+}
+
+// KnowledgeBaseChunkEntryType defines model for KnowledgeBaseChunkEntry.Type.
+type KnowledgeBaseChunkEntryType string
+
 // KnowledgeBaseContentSearchResponseModel defines model for KnowledgeBaseContentSearchResponseModel.
 type KnowledgeBaseContentSearchResponseModel struct {
 	NextCursor *string                            `json:"next_cursor,omitempty"`
@@ -41151,6 +41266,19 @@ type KnowledgeBaseDocumentChunksResponseModel struct {
 	Chunks     []KnowledgeBaseDocumentChunkResponseModel `json:"chunks"`
 	NextCursor *string                                   `json:"next_cursor,omitempty"`
 }
+
+// KnowledgeBaseDocumentEntry defines model for KnowledgeBaseDocumentEntry.
+type KnowledgeBaseDocumentEntry struct {
+	Content    string `json:"content"`
+	DocumentId string `json:"document_id"`
+
+	// Truncated Whether the document was cut to the configured character limit.
+	Truncated *bool                          `json:"truncated,omitempty"`
+	Type      KnowledgeBaseDocumentEntryType `json:"type"`
+}
+
+// KnowledgeBaseDocumentEntryType defines model for KnowledgeBaseDocumentEntry.Type.
+type KnowledgeBaseDocumentEntryType string
 
 // KnowledgeBaseDocumentMetadataResponseModel defines model for KnowledgeBaseDocumentMetadataResponseModel.
 type KnowledgeBaseDocumentMetadataResponseModel struct {
@@ -41263,10 +41391,18 @@ type KnowledgeBaseToolInfo struct {
 
 // KnowledgeBaseToolResultModel defines model for KnowledgeBaseToolResultModel.
 type KnowledgeBaseToolResultModel struct {
-	ChunkCount *int                                    `json:"chunk_count,omitempty"`
-	Message    *string                                 `json:"message,omitempty"`
-	ResultType *KnowledgeBaseToolResultModelResultType `json:"result_type,omitempty"`
-	Status     *KnowledgeBaseToolStatus                `json:"status,omitempty"`
+	ChunkCount *int `json:"chunk_count,omitempty"`
+
+	// Entries Document content returned by the cat and keyword strategies.
+	Entries    *[]KnowledgeBaseToolResultModel_Entries_Item `json:"entries,omitempty"`
+	Message    *string                                      `json:"message,omitempty"`
+	ResultType *KnowledgeBaseToolResultModelResultType      `json:"result_type,omitempty"`
+	Status     *KnowledgeBaseToolStatus                     `json:"status,omitempty"`
+}
+
+// KnowledgeBaseToolResultModel_Entries_Item defines model for KnowledgeBaseToolResultModel.entries.Item.
+type KnowledgeBaseToolResultModel_Entries_Item struct {
+	union json.RawMessage
 }
 
 // KnowledgeBaseToolResultModelResultType defines model for KnowledgeBaseToolResultModel.ResultType.
@@ -49155,12 +49291,15 @@ type ResellerTierEconomics struct {
 	// Examples: 100
 	AssistantDailyMessages int `json:"assistant_daily_messages"`
 
+	// ChannelPools Monthly allowances per channel, in place of the included minutes, counted in minutes or messages, each with its overage price or none for a hard cap. Empty when the tier has included minutes.
+	ChannelPools *[]ChannelPool `json:"channel_pools,omitempty"`
+
 	// ConcurrentCalls Calls a workspace on this tier can take at the same time.
 	//
 	// Examples: 3
 	ConcurrentCalls int `json:"concurrent_calls"`
 
-	// IncludedMinutesPerMonth Phone minutes included each month. A web minute draws half a minute, a chat message a tenth.
+	// IncludedMinutesPerMonth Phone minutes included each month. A web minute draws half a minute, a chat message a tenth. 0 when channel_pools is set.
 	//
 	// Examples: 300
 	IncludedMinutesPerMonth float32 `json:"included_minutes_per_month"`
@@ -49190,7 +49329,7 @@ type ResellerTierEconomics struct {
 	// Examples: 99
 	MonthlyPriceUsd float32 `json:"monthly_price_usd"`
 
-	// OveragePricePerMinuteUsd Charged per minute past the included ones. Null for the trial.
+	// OveragePricePerMinuteUsd Charged per minute past the included ones. Null for the trial and when channel_pools is set.
 	//
 	// Examples: 0.35
 	OveragePricePerMinuteUsd *float32 `json:"overage_price_per_minute_usd"`
@@ -51235,18 +51374,30 @@ type SubagentConfigInput struct {
 	// Agents Agents this agent can hand a single turn to.
 	Agents *[]SubAgentInput `json:"agents,omitempty"`
 
+	// PreToolSpeech Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.
+	PreToolSpeech *SubagentConfigInputPreToolSpeech `json:"pre_tool_speech,omitempty"`
+
 	// SelfSubagent Lets this agent hand a single turn to a fresh copy of itself.
 	SelfSubagent *SelfSubagent `json:"self_subagent,omitempty"`
 }
+
+// SubagentConfigInputPreToolSpeech Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.
+type SubagentConfigInputPreToolSpeech string
 
 // SubagentConfigOutput defines model for SubagentConfig-Output.
 type SubagentConfigOutput struct {
 	// Agents Agents this agent can hand a single turn to.
 	Agents *[]SubAgentOutput `json:"agents,omitempty"`
 
+	// PreToolSpeech Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.
+	PreToolSpeech *SubagentConfigOutputPreToolSpeech `json:"pre_tool_speech,omitempty"`
+
 	// SelfSubagent Lets this agent hand a single turn to a fresh copy of itself.
 	SelfSubagent *SelfSubagent `json:"self_subagent,omitempty"`
 }
+
+// SubagentConfigOutputPreToolSpeech Whether the agent says a short line before it runs a sub-agent. 'force' always asks it to, 'off' never does.
+type SubagentConfigOutputPreToolSpeech string
 
 // SubmitBusinessInfoParams Finalize the onboarding interview: create a text knowledge source and mark done.
 type SubmitBusinessInfoParams struct {
@@ -51310,7 +51461,7 @@ type SubmitCampaignRequest struct {
 	// Timezone IANA timezone to read the calling windows in, overriding the policy's.
 	Timezone *string `json:"timezone,omitempty"`
 
-	// Variant `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for phone campaigns.
+	// Variant `simple` runs one attempt per recipient with always-on calling windows and nothing collected, and cannot be combined with `policy`. `advanced` uses `policy` or the workspace configuration, and is the default for voice campaigns.
 	Variant *CampaignVariant `json:"variant,omitempty"`
 }
 
@@ -54918,6 +55069,9 @@ type UrlSecretAuthResponseAuthType string
 
 // UsageAggregationInterval The time interval over which to aggregate the usage data.
 type UsageAggregationInterval string
+
+// UsageChannel defines model for UsageChannel.
+type UsageChannel string
 
 // UsageCharactersResponseModel defines model for UsageCharactersResponseModel.
 type UsageCharactersResponseModel struct {
@@ -78796,6 +78950,107 @@ func (t KnowledgeBaseSummaryBatchSuccessfulResponseModel_Data) MarshalJSON() ([]
 }
 
 func (t *KnowledgeBaseSummaryBatchSuccessfulResponseModel_Data) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsKnowledgeBaseDocumentEntry returns the union data inside the KnowledgeBaseToolResultModel_Entries_Item as a KnowledgeBaseDocumentEntry
+func (t KnowledgeBaseToolResultModel_Entries_Item) AsKnowledgeBaseDocumentEntry() (KnowledgeBaseDocumentEntry, error) {
+	var body KnowledgeBaseDocumentEntry
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromKnowledgeBaseDocumentEntry overwrites any union data inside the KnowledgeBaseToolResultModel_Entries_Item as the provided KnowledgeBaseDocumentEntry
+func (t *KnowledgeBaseToolResultModel_Entries_Item) FromKnowledgeBaseDocumentEntry(v KnowledgeBaseDocumentEntry) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"document"}`))
+	t.union = b
+	return err
+}
+
+// MergeKnowledgeBaseDocumentEntry performs a merge with any union data inside the KnowledgeBaseToolResultModel_Entries_Item, using the provided KnowledgeBaseDocumentEntry
+func (t *KnowledgeBaseToolResultModel_Entries_Item) MergeKnowledgeBaseDocumentEntry(v KnowledgeBaseDocumentEntry) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"document"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsKnowledgeBaseChunkEntry returns the union data inside the KnowledgeBaseToolResultModel_Entries_Item as a KnowledgeBaseChunkEntry
+func (t KnowledgeBaseToolResultModel_Entries_Item) AsKnowledgeBaseChunkEntry() (KnowledgeBaseChunkEntry, error) {
+	var body KnowledgeBaseChunkEntry
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromKnowledgeBaseChunkEntry overwrites any union data inside the KnowledgeBaseToolResultModel_Entries_Item as the provided KnowledgeBaseChunkEntry
+func (t *KnowledgeBaseToolResultModel_Entries_Item) FromKnowledgeBaseChunkEntry(v KnowledgeBaseChunkEntry) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"chunk"}`))
+	t.union = b
+	return err
+}
+
+// MergeKnowledgeBaseChunkEntry performs a merge with any union data inside the KnowledgeBaseToolResultModel_Entries_Item, using the provided KnowledgeBaseChunkEntry
+func (t *KnowledgeBaseToolResultModel_Entries_Item) MergeKnowledgeBaseChunkEntry(v KnowledgeBaseChunkEntry) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"chunk"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t KnowledgeBaseToolResultModel_Entries_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t KnowledgeBaseToolResultModel_Entries_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "chunk":
+		return t.AsKnowledgeBaseChunkEntry()
+	case "document":
+		return t.AsKnowledgeBaseDocumentEntry()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t KnowledgeBaseToolResultModel_Entries_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *KnowledgeBaseToolResultModel_Entries_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
