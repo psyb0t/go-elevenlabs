@@ -19411,6 +19411,21 @@ func (e TicketAIAgentAssigneeResponseType) Valid() bool {
 	}
 }
 
+// Defines values for TicketArchivedEventResponseType.
+const (
+	TicketArchivedEventResponseTypeTicketArchived TicketArchivedEventResponseType = "ticket_archived"
+)
+
+// Valid indicates whether the value is a known member of the TicketArchivedEventResponseType enum.
+func (e TicketArchivedEventResponseType) Valid() bool {
+	switch e {
+	case TicketArchivedEventResponseTypeTicketArchived:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TicketAssigneeChangedEventResponseType.
 const (
 	TicketAssigneeChangedEventResponseTypeAssigneeChanged TicketAssigneeChangedEventResponseType = "assignee_changed"
@@ -21520,6 +21535,21 @@ const (
 func (e UpdateStateToolSuccessModelOutputStatus) Valid() bool {
 	switch e {
 	case UpdateStateToolSuccessModelOutputStatusSuccess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateTicketRequestArchived.
+const (
+	UpdateTicketRequestArchivedTrue UpdateTicketRequestArchived = true
+)
+
+// Valid indicates whether the value is a known member of the UpdateTicketRequestArchived enum.
+func (e UpdateTicketRequestArchived) Valid() bool {
+	switch e {
+	case UpdateTicketRequestArchivedTrue:
 		return true
 	default:
 		return false
@@ -34115,7 +34145,15 @@ type ConvAIWebhooks struct {
 	ExcludeTranscript *bool `json:"exclude_transcript,omitempty"`
 
 	// IncludeEnvelope When the transcript format is OpenTelemetry, send the webhook envelope around the OTLP export. Set false to POST the export itself. Stored as true for every other transcript format.
-	IncludeEnvelope   *bool   `json:"include_envelope,omitempty"`
+	IncludeEnvelope *bool `json:"include_envelope,omitempty"`
+
+	// LitePayload When true, JSON post-call transcription and analysis webhooks send a smaller payload with the same structure. It leaves out:
+	// - null, `{}` and `[]` fields, and `false` booleans in transcript turns (a missing boolean means `false`);
+	// - fields that repeat another one, such as the `analysis` `*_list` copies (the keyed results and `scoped` stay), `detailed_model_usage`, `system__conversation_history`, the `system__time` variables, and a tool result's parsed `result`;
+	// - `metadata.features_usage` and each data collection item's `json_schema.description`.
+	//
+	// Combines with `exclude_transcript`. Ignored for the OpenTelemetry format.
+	LitePayload       *bool   `json:"lite_payload,omitempty"`
 	PostCallWebhookId *string `json:"post_call_webhook_id,omitempty"`
 
 	// SendAudio DEPRECATED: Use 'events' field instead. Whether to send audio data with post-call webhooks for ConvAI conversations
@@ -35190,8 +35228,11 @@ type ConversationSummaryResponseModel struct {
 	AgentId string `json:"agent_id"`
 
 	// AgentMessageCount Number of agent transcript turns with text; tool-only turns are not counted. `null` for older conversations before this field whose transcript was deleted.
-	AgentMessageCount            *int                          `json:"agent_message_count,omitempty"`
-	AgentName                    *string                       `json:"agent_name,omitempty"`
+	AgentMessageCount *int    `json:"agent_message_count,omitempty"`
+	AgentName         *string `json:"agent_name,omitempty"`
+
+	// AgentPhoneNumber The agent's phone number for a call, SMS, or WhatsApp conversation, when available.
+	AgentPhoneNumber             *string                       `json:"agent_phone_number,omitempty"`
 	BranchId                     *string                       `json:"branch_id,omitempty"`
 	CallDurationSecs             int                           `json:"call_duration_secs"`
 	CallSuccessScore             *float32                      `json:"call_success_score,omitempty"`
@@ -35224,8 +35265,11 @@ type ConversationSummaryResponseModel struct {
 	TranscriptSummary *string   `json:"transcript_summary,omitempty"`
 
 	// UserMessageCount Number of user transcript turns with text; tool-only turns are not counted. `null` for older conversations before this field whose transcript was deleted.
-	UserMessageCount *int    `json:"user_message_count,omitempty"`
-	VersionId        *string `json:"version_id,omitempty"`
+	UserMessageCount *int `json:"user_message_count,omitempty"`
+
+	// UserPhoneNumber The user's phone number for a call, SMS, or WhatsApp conversation, when available. For calls, this is the inbound caller or outbound destination.
+	UserPhoneNumber *string `json:"user_phone_number,omitempty"`
+	VersionId       *string `json:"version_id,omitempty"`
 }
 
 // ConversationSummaryResponseModelStatus defines model for ConversationSummaryResponseModel.Status.
@@ -48151,6 +48195,9 @@ type ReceptionProvisionResellerWorkspaceRequest struct {
 	// Subscription Paid tier to subscribe to. Omitted leaves the workspace with no subscription.
 	Subscription *ProvisionResellerWorkspaceSubscription `json:"subscription,omitempty"`
 
+	// TemplateId The template the receptionist starts from, used with `complete_onboarding`. It must be one businesses can choose, for the business's vertical or `other`. Without it, the receptionist starts from your default for the vertical.
+	TemplateId *string `json:"template_id,omitempty"`
+
 	// Vertical The business's vertical, used with `complete_onboarding`. Without it, onboarding picks the vertical as usual.
 	Vertical *ReceptionVertical `json:"vertical,omitempty"`
 }
@@ -49489,6 +49536,13 @@ type ResellerWorkspaceOnboardingResponse struct {
 	// CustomerFacingAgentId The receptionist onboarding created or promoted.
 	CustomerFacingAgentId     string `json:"customer_facing_agent_id"`
 	OnboardingCompletedAtUnix *int   `json:"onboarding_completed_at_unix"`
+}
+
+// ResellerWorkspaceSoftDeleteResponse defines model for ResellerWorkspaceSoftDeleteResponse.
+type ResellerWorkspaceSoftDeleteResponse struct {
+	// IsDeleted Always true: the workspace no longer appears in the reseller's workspace list.
+	IsDeleted   bool   `json:"is_deleted"`
+	WorkspaceId string `json:"workspace_id"`
 }
 
 // ResellerWorkspaceSort defines model for ResellerWorkspaceSort.
@@ -52839,6 +52893,23 @@ type TicketAIAgentAssigneeResponse struct {
 // TicketAIAgentAssigneeResponseType defines model for TicketAIAgentAssigneeResponse.Type.
 type TicketAIAgentAssigneeResponseType string
 
+// TicketArchivedEventResponse defines model for TicketArchivedEventResponse.
+type TicketArchivedEventResponse struct {
+	Author            TicketArchivedEventResponse_Author `json:"author"`
+	CreatedAtUnixSecs int                                `json:"created_at_unix_secs"`
+	Id                string                             `json:"id"`
+	Type              TicketArchivedEventResponseType    `json:"type"`
+	Visibility        TicketEventVisibility              `json:"visibility"`
+}
+
+// TicketArchivedEventResponse_Author defines model for TicketArchivedEventResponse.Author.
+type TicketArchivedEventResponse_Author struct {
+	union json.RawMessage
+}
+
+// TicketArchivedEventResponseType defines model for TicketArchivedEventResponse.Type.
+type TicketArchivedEventResponseType string
+
 // TicketAssigneeChangedEventResponse defines model for TicketAssigneeChangedEventResponse.
 type TicketAssigneeChangedEventResponse struct {
 	After *struct {
@@ -54898,6 +54969,7 @@ type UpdateTestSuiteInvocationRequestModel struct {
 
 // UpdateTicketRequest defines model for UpdateTicketRequest.
 type UpdateTicketRequest struct {
+	Archived *UpdateTicketRequestArchived `json:"archived,omitempty"`
 	Assignee *struct {
 		union json.RawMessage
 	} `json:"assignee,omitempty"`
@@ -54911,6 +54983,9 @@ type UpdateTicketRequest struct {
 	Subscribers *[]TicketSubscriberRequest `json:"subscribers,omitempty"`
 	TagIds      *[]string                  `json:"tag_ids,omitempty"`
 }
+
+// UpdateTicketRequestArchived defines model for UpdateTicketRequest.Archived.
+type UpdateTicketRequestArchived bool
 
 // UpdateTicketSLAPolicyRequest defines model for UpdateTicketSLAPolicyRequest.
 type UpdateTicketSLAPolicyRequest struct {
@@ -63296,6 +63371,12 @@ type SmbResellerProvisionWorkspaceParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// SmbResellerSoftDeleteWorkspaceParams defines parameters for SmbResellerSoftDeleteWorkspace.
+type SmbResellerSoftDeleteWorkspaceParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // SmbResellerUpdateWorkspaceParams defines parameters for SmbResellerUpdateWorkspace.
 type SmbResellerUpdateWorkspaceParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
@@ -64035,12 +64116,6 @@ type ListTicketsParams struct {
 
 // CreateTicketParams defines parameters for CreateTicket.
 type CreateTicketParams struct {
-	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
-	XiApiKey *string `json:"xi-api-key,omitempty"`
-}
-
-// DeleteTicketParams defines parameters for DeleteTicket.
-type DeleteTicketParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
@@ -77550,6 +77625,40 @@ func (t *GetTicketResponse_Events_Item) MergeTicketDeletedEventResponse(v Ticket
 	return err
 }
 
+// AsTicketArchivedEventResponse returns the union data inside the GetTicketResponse_Events_Item as a TicketArchivedEventResponse
+func (t GetTicketResponse_Events_Item) AsTicketArchivedEventResponse() (TicketArchivedEventResponse, error) {
+	var body TicketArchivedEventResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketArchivedEventResponse overwrites any union data inside the GetTicketResponse_Events_Item as the provided TicketArchivedEventResponse
+func (t *GetTicketResponse_Events_Item) FromTicketArchivedEventResponse(v TicketArchivedEventResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ticket_archived"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketArchivedEventResponse performs a merge with any union data inside the GetTicketResponse_Events_Item, using the provided TicketArchivedEventResponse
+func (t *GetTicketResponse_Events_Item) MergeTicketArchivedEventResponse(v TicketArchivedEventResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ticket_archived"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsTicketAssigneeChangedEventResponse returns the union data inside the GetTicketResponse_Events_Item as a TicketAssigneeChangedEventResponse
 func (t GetTicketResponse_Events_Item) AsTicketAssigneeChangedEventResponse() (TicketAssigneeChangedEventResponse, error) {
 	var body TicketAssigneeChangedEventResponse
@@ -77854,6 +77963,8 @@ func (t GetTicketResponse_Events_Item) ValueByDiscriminator() (interface{}, erro
 		return t.AsTicketSubscribersChangedEventResponse()
 	case "tag_ids_changed":
 		return t.AsTicketTagIdsChangedEventResponse()
+	case "ticket_archived":
+		return t.AsTicketArchivedEventResponse()
 	case "ticket_created":
 		return t.AsTicketCreatedEventResponse()
 	case "ticket_deleted":
@@ -95652,6 +95763,143 @@ func (t *TextToSpeechGenerationRequest) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsTicketEventRequesterAuthorResponse returns the union data inside the TicketArchivedEventResponse_Author as a TicketEventRequesterAuthorResponse
+func (t TicketArchivedEventResponse_Author) AsTicketEventRequesterAuthorResponse() (TicketEventRequesterAuthorResponse, error) {
+	var body TicketEventRequesterAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventRequesterAuthorResponse overwrites any union data inside the TicketArchivedEventResponse_Author as the provided TicketEventRequesterAuthorResponse
+func (t *TicketArchivedEventResponse_Author) FromTicketEventRequesterAuthorResponse(v TicketEventRequesterAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventRequesterAuthorResponse performs a merge with any union data inside the TicketArchivedEventResponse_Author, using the provided TicketEventRequesterAuthorResponse
+func (t *TicketArchivedEventResponse_Author) MergeTicketEventRequesterAuthorResponse(v TicketEventRequesterAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventAIAgentAuthorResponse returns the union data inside the TicketArchivedEventResponse_Author as a TicketEventAIAgentAuthorResponse
+func (t TicketArchivedEventResponse_Author) AsTicketEventAIAgentAuthorResponse() (TicketEventAIAgentAuthorResponse, error) {
+	var body TicketEventAIAgentAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventAIAgentAuthorResponse overwrites any union data inside the TicketArchivedEventResponse_Author as the provided TicketEventAIAgentAuthorResponse
+func (t *TicketArchivedEventResponse_Author) FromTicketEventAIAgentAuthorResponse(v TicketEventAIAgentAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ai_agent"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventAIAgentAuthorResponse performs a merge with any union data inside the TicketArchivedEventResponse_Author, using the provided TicketEventAIAgentAuthorResponse
+func (t *TicketArchivedEventResponse_Author) MergeTicketEventAIAgentAuthorResponse(v TicketEventAIAgentAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ai_agent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventHumanAgentAuthorResponse returns the union data inside the TicketArchivedEventResponse_Author as a TicketEventHumanAgentAuthorResponse
+func (t TicketArchivedEventResponse_Author) AsTicketEventHumanAgentAuthorResponse() (TicketEventHumanAgentAuthorResponse, error) {
+	var body TicketEventHumanAgentAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventHumanAgentAuthorResponse overwrites any union data inside the TicketArchivedEventResponse_Author as the provided TicketEventHumanAgentAuthorResponse
+func (t *TicketArchivedEventResponse_Author) FromTicketEventHumanAgentAuthorResponse(v TicketEventHumanAgentAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"human_agent"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventHumanAgentAuthorResponse performs a merge with any union data inside the TicketArchivedEventResponse_Author, using the provided TicketEventHumanAgentAuthorResponse
+func (t *TicketArchivedEventResponse_Author) MergeTicketEventHumanAgentAuthorResponse(v TicketEventHumanAgentAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"human_agent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t TicketArchivedEventResponse_Author) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t TicketArchivedEventResponse_Author) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "ai_agent":
+		return t.AsTicketEventAIAgentAuthorResponse()
+	case "human_agent":
+		return t.AsTicketEventHumanAgentAuthorResponse()
+	case "requester":
+		return t.AsTicketEventRequesterAuthorResponse()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t TicketArchivedEventResponse_Author) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *TicketArchivedEventResponse_Author) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsTicketEventRequesterAuthorResponse returns the union data inside the TicketAssigneeChangedEventResponse_Author as a TicketEventRequesterAuthorResponse
 func (t TicketAssigneeChangedEventResponse_Author) AsTicketEventRequesterAuthorResponse() (TicketEventRequesterAuthorResponse, error) {
 	var body TicketEventRequesterAuthorResponse
@@ -111753,6 +112001,13 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/reception/reseller/workspaces (the `SmbResellerProvisionWorkspace` operationId).
 	SmbResellerProvisionWorkspace(ctx context.Context, params *SmbResellerProvisionWorkspaceParams, body SmbResellerProvisionWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SmbResellerSoftDeleteWorkspace Soft Delete Reseller Workspace
+	//
+	// Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+	//
+	// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id} (the `SmbResellerSoftDeleteWorkspace` operationId).
+	SmbResellerSoftDeleteWorkspace(ctx context.Context, workspaceId string, params *SmbResellerSoftDeleteWorkspaceParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SmbResellerUpdateWorkspaceWithBody Update Reseller Workspace
 	//
 	// Update a customer workspace. Only the fields sent are changed.
@@ -112715,13 +112970,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/support/tickets (the `CreateTicket` operationId).
 	CreateTicket(ctx context.Context, params *CreateTicketParams, body CreateTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteTicket Delete Ticket
-	//
-	// Delete ticket.
-	//
-	// Corresponds with DELETE /v1/support/tickets/{ticket_id} (the `DeleteTicket` operationId).
-	DeleteTicket(ctx context.Context, ticketId string, params *DeleteTicketParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTicket Get Ticket
 	//
@@ -124692,6 +124940,23 @@ func (c *Client) SmbResellerProvisionWorkspace(ctx context.Context, params *SmbR
 	return c.Client.Do(req)
 }
 
+// SmbResellerSoftDeleteWorkspace Soft Delete Reseller Workspace
+//
+// Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+//
+// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id} (the `SmbResellerSoftDeleteWorkspace` operationId).
+func (c *Client) SmbResellerSoftDeleteWorkspace(ctx context.Context, workspaceId string, params *SmbResellerSoftDeleteWorkspaceParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbResellerSoftDeleteWorkspaceRequest(c.Server, workspaceId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SmbResellerUpdateWorkspaceWithBody Update Reseller Workspace
 //
 // Update a customer workspace. Only the fields sent are changed.
@@ -126815,23 +127080,6 @@ func (c *Client) CreateTicketWithBody(ctx context.Context, params *CreateTicketP
 // Corresponds with POST /v1/support/tickets (the `CreateTicket` operationId).
 func (c *Client) CreateTicket(ctx context.Context, params *CreateTicketParams, body CreateTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateTicketRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteTicket Delete Ticket
-//
-// Delete ticket.
-//
-// Corresponds with DELETE /v1/support/tickets/{ticket_id} (the `DeleteTicket` operationId).
-func (c *Client) DeleteTicket(ctx context.Context, ticketId string, params *DeleteTicketParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteTicketRequest(c.Server, ticketId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -159640,6 +159888,55 @@ func NewSmbResellerProvisionWorkspaceRequestWithBody(server string, params *SmbR
 	return req, nil
 }
 
+// NewSmbResellerSoftDeleteWorkspaceRequest constructs an http.Request for the SmbResellerSoftDeleteWorkspace method
+func NewSmbResellerSoftDeleteWorkspaceRequest(server string, workspaceId string, params *SmbResellerSoftDeleteWorkspaceParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewSmbResellerUpdateWorkspaceRequest calls the generic SmbResellerUpdateWorkspace builder with application/json body
 func NewSmbResellerUpdateWorkspaceRequest(server string, workspaceId string, params *SmbResellerUpdateWorkspaceParams, body SmbResellerUpdateWorkspaceJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -165200,55 +165497,6 @@ func NewCreateTicketRequestWithBody(server string, params *CreateTicketParams, c
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	if params != nil {
-
-		if params.XiApiKey != nil {
-			var headerParam0 string
-
-			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
-			if err != nil {
-				return nil, err
-			}
-
-			req.Header.Set("xi-api-key", headerParam0)
-		}
-
-	}
-
-	return req, nil
-}
-
-// NewDeleteTicketRequest constructs an http.Request for the DeleteTicket method
-func NewDeleteTicketRequest(server string, ticketId string, params *DeleteTicketParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ticket_id", ticketId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/support/tickets/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	if params != nil {
 
@@ -176676,6 +176924,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/reception/reseller/workspaces (the `SmbResellerProvisionWorkspace` operationId).
 	SmbResellerProvisionWorkspaceWithResponse(ctx context.Context, params *SmbResellerProvisionWorkspaceParams, body SmbResellerProvisionWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerProvisionWorkspaceResponse, error)
 
+	// SmbResellerSoftDeleteWorkspaceWithResponse Soft Delete Reseller Workspace
+	//
+	// Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id} (the `SmbResellerSoftDeleteWorkspace` operationId).
+	SmbResellerSoftDeleteWorkspaceWithResponse(ctx context.Context, workspaceId string, params *SmbResellerSoftDeleteWorkspaceParams, reqEditors ...RequestEditorFn) (*SmbResellerSoftDeleteWorkspaceResponse, error)
+
 	// SmbResellerUpdateWorkspaceWithBodyWithResponse Update Reseller Workspace
 	//
 	// Update a customer workspace. Only the fields sent are changed.
@@ -177728,15 +177985,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/support/tickets (the `CreateTicket` operationId).
 	CreateTicketWithResponse(ctx context.Context, params *CreateTicketParams, body CreateTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTicketResponse, error)
-
-	// DeleteTicketWithResponse Delete Ticket
-	//
-	// Delete ticket.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /v1/support/tickets/{ticket_id} (the `DeleteTicket` operationId).
-	DeleteTicketWithResponse(ctx context.Context, ticketId string, params *DeleteTicketParams, reqEditors ...RequestEditorFn) (*DeleteTicketResponse, error)
 
 	// GetTicketWithResponse Get Ticket
 	//
@@ -199253,6 +199501,54 @@ func (r SmbResellerProvisionWorkspaceResponse) ContentType() string {
 	return ""
 }
 
+type SmbResellerSoftDeleteWorkspaceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResellerWorkspaceSoftDeleteResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbResellerSoftDeleteWorkspaceResponse) GetJSON200() *ResellerWorkspaceSoftDeleteResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbResellerSoftDeleteWorkspaceResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbResellerSoftDeleteWorkspaceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbResellerSoftDeleteWorkspaceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbResellerSoftDeleteWorkspaceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbResellerSoftDeleteWorkspaceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SmbResellerUpdateWorkspaceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -203203,47 +203499,6 @@ func (r CreateTicketResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateTicketResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteTicketResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r DeleteTicketResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteTicketResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteTicketResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteTicketResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteTicketResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -216373,6 +216628,21 @@ func (c *ClientWithResponses) SmbResellerProvisionWorkspaceWithResponse(ctx cont
 	return ParseSmbResellerProvisionWorkspaceResponse(rsp)
 }
 
+// SmbResellerSoftDeleteWorkspaceWithResponse Soft Delete Reseller Workspace
+//
+// Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id} (the `SmbResellerSoftDeleteWorkspace` operationId).
+func (c *ClientWithResponses) SmbResellerSoftDeleteWorkspaceWithResponse(ctx context.Context, workspaceId string, params *SmbResellerSoftDeleteWorkspaceParams, reqEditors ...RequestEditorFn) (*SmbResellerSoftDeleteWorkspaceResponse, error) {
+	rsp, err := c.SmbResellerSoftDeleteWorkspace(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbResellerSoftDeleteWorkspaceResponse(rsp)
+}
+
 // SmbResellerUpdateWorkspaceWithBodyWithResponse Update Reseller Workspace
 //
 // Update a customer workspace. Only the fields sent are changed.
@@ -218126,21 +218396,6 @@ func (c *ClientWithResponses) CreateTicketWithResponse(ctx context.Context, para
 		return nil, err
 	}
 	return ParseCreateTicketResponse(rsp)
-}
-
-// DeleteTicketWithResponse Delete Ticket
-//
-// Delete ticket.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /v1/support/tickets/{ticket_id} (the `DeleteTicket` operationId).
-func (c *ClientWithResponses) DeleteTicketWithResponse(ctx context.Context, ticketId string, params *DeleteTicketParams, reqEditors ...RequestEditorFn) (*DeleteTicketResponse, error) {
-	rsp, err := c.DeleteTicket(ctx, ticketId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteTicketResponse(rsp)
 }
 
 // GetTicketWithResponse Get Ticket
@@ -234199,6 +234454,39 @@ func ParseSmbResellerProvisionWorkspaceResponse(rsp *http.Response) (*SmbReselle
 	return response, nil
 }
 
+// ParseSmbResellerSoftDeleteWorkspaceResponse parses an HTTP response from a SmbResellerSoftDeleteWorkspaceWithResponse call
+func ParseSmbResellerSoftDeleteWorkspaceResponse(rsp *http.Response) (*SmbResellerSoftDeleteWorkspaceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbResellerSoftDeleteWorkspaceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResellerWorkspaceSoftDeleteResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSmbResellerUpdateWorkspaceResponse parses an HTTP response from a SmbResellerUpdateWorkspaceWithResponse call
 func ParseSmbResellerUpdateWorkspaceResponse(rsp *http.Response) (*SmbResellerUpdateWorkspaceResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -236928,35 +237216,6 @@ func ParseCreateTicketResponse(rsp *http.Response) (*CreateTicketResponse, error
 	return response, nil
 }
 
-// ParseDeleteTicketResponse parses an HTTP response from a DeleteTicketWithResponse call
-func ParseDeleteTicketResponse(rsp *http.Response) (*DeleteTicketResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteTicketResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetTicketResponse2 parses an HTTP response from a GetTicketWithResponse call
 func ParseGetTicketResponse2(rsp *http.Response) (*GetTicketResponse2, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -238056,9 +238315,6 @@ func ParseGetPvcVoiceCaptchaResponse(rsp *http.Response) (*GetPvcVoiceCaptchaRes
 	}
 
 	switch {
-	case rsp.StatusCode == 200:
-		break // No content-type
-
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

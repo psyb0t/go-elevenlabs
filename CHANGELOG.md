@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.27.0, 2026-12-10
+
+- Breaking: removes `DeleteTicket` from `Client` and `ClientInterface`, `DeleteTicketWithResponse` from `ClientWithResponses` and `ClientWithResponsesInterface`, and the `DeleteTicketParams`, `DeleteTicketResponse`, `NewDeleteTicketRequest` and `ParseDeleteTicketResponse` identifiers.
+- Adds `SmbResellerSoftDeleteWorkspace` and `SmbResellerSoftDeleteWorkspaceWithResponse`, with `SmbResellerSoftDeleteWorkspaceParams`, `SmbResellerSoftDeleteWorkspaceResponse`, `NewSmbResellerSoftDeleteWorkspaceRequest`, `ParseSmbResellerSoftDeleteWorkspaceResponse` and `ResellerWorkspaceSoftDeleteResponse`. It calls `DELETE /v1/reception/reseller/workspaces/{workspace_id}`.
+- Adds `TicketArchivedEventResponse` and `TicketArchivedEventResponseType`, with `AsTicketArchivedEventResponse`, `FromTicketArchivedEventResponse` and `MergeTicketArchivedEventResponse` on `GetTicketResponse_Events_Item`.
+- Adds `LitePayload` to `ConvAIWebhooks`.
+- Adds `AgentPhoneNumber` and `UserPhoneNumber` to `ConversationSummaryResponseModel`.
+- Adds `TemplateId` to `ReceptionProvisionResellerWorkspaceRequest`.
+
 ## v0.26.1, 2026-12-09
 
 - Adds `ChannelPool` and `UsageChannel` (`UsageChannelChatMessage`, `UsageChannelHumanFirst`, `UsageChannelPhone`, `UsageChannelWebVoice`, accepted by `Valid`), and `ChannelPools` on `ResellerTierEconomics`. It is empty when the tier has included minutes.
