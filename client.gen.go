@@ -2020,6 +2020,12 @@ const (
 	AuditActivityNameDomainVerificationManagement                   AuditActivityName = "Domain Verification Management"
 	AuditActivityNameDomainVerificationRemoval                      AuditActivityName = "Domain Verification Removal"
 	AuditActivityNameDomainVerificationStatusUpdate                 AuditActivityName = "Domain Verification Status Update"
+	AuditActivityNameElevenAIAccountCreated                         AuditActivityName = "ElevenAI Account Created"
+	AuditActivityNameElevenAIMeetingAccessUpdated                   AuditActivityName = "ElevenAI Meeting Access Updated"
+	AuditActivityNameElevenAIMeetingAutoShared                      AuditActivityName = "ElevenAI Meeting Auto Shared"
+	AuditActivityNameElevenAIMeetingPublished                       AuditActivityName = "ElevenAI Meeting Published"
+	AuditActivityNameElevenAIMeetingShareLinkRotated                AuditActivityName = "ElevenAI Meeting Share Link Rotated"
+	AuditActivityNameElevenAIMeetingUnpublished                     AuditActivityName = "ElevenAI Meeting Unpublished"
 	AuditActivityNameEncryptionKeyDeleted                           AuditActivityName = "Encryption Key Deleted"
 	AuditActivityNameEncryptionKeyPaused                            AuditActivityName = "Encryption Key Paused"
 	AuditActivityNameEncryptionKeyRegistered                        AuditActivityName = "Encryption Key Registered"
@@ -2201,6 +2207,18 @@ func (e AuditActivityName) Valid() bool {
 	case AuditActivityNameDomainVerificationRemoval:
 		return true
 	case AuditActivityNameDomainVerificationStatusUpdate:
+		return true
+	case AuditActivityNameElevenAIAccountCreated:
+		return true
+	case AuditActivityNameElevenAIMeetingAccessUpdated:
+		return true
+	case AuditActivityNameElevenAIMeetingAutoShared:
+		return true
+	case AuditActivityNameElevenAIMeetingPublished:
+		return true
+	case AuditActivityNameElevenAIMeetingShareLinkRotated:
+		return true
+	case AuditActivityNameElevenAIMeetingUnpublished:
 		return true
 	case AuditActivityNameEncryptionKeyDeleted:
 		return true
@@ -3493,6 +3511,60 @@ func (e BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostFileFormat) Vali
 	}
 }
 
+// Defines values for BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent.
+const (
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentAmerican     BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent = "american"
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentAustralian   BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent = "australian"
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentBritish      BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent = "british"
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentCanadian     BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent = "canadian"
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentIndian       BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent = "indian"
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentNigerian     BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent = "nigerian"
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentScottish     BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent = "scottish"
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentSouthAfrican BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent = "south_african"
+)
+
+// Valid indicates whether the value is a known member of the BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent enum.
+func (e BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent) Valid() bool {
+	switch e {
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentAmerican:
+		return true
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentAustralian:
+		return true
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentBritish:
+		return true
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentCanadian:
+		return true
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentIndian:
+		return true
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentNigerian:
+		return true
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentScottish:
+		return true
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccentSouthAfrican:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode.
+const (
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerModeSinging BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode = "singing"
+	BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerModeSpeech  BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode = "speech"
+)
+
+// Valid indicates whether the value is a known member of the BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode enum.
+func (e BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode) Valid() bool {
+	switch e {
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerModeSinging:
+		return true
+	case BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerModeSpeech:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat.
 const (
 	BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormatOther      BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat = "other"
@@ -3505,6 +3577,60 @@ func (e BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat) Valid() bool {
 	case BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormatOther:
 		return true
 	case BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormatPcmS16le16:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent.
+const (
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentAmerican     BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent = "american"
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentAustralian   BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent = "australian"
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentBritish      BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent = "british"
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentCanadian     BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent = "canadian"
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentIndian       BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent = "indian"
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentNigerian     BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent = "nigerian"
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentScottish     BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent = "scottish"
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentSouthAfrican BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent = "south_african"
+)
+
+// Valid indicates whether the value is a known member of the BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent enum.
+func (e BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent) Valid() bool {
+	switch e {
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentAmerican:
+		return true
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentAustralian:
+		return true
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentBritish:
+		return true
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentCanadian:
+		return true
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentIndian:
+		return true
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentNigerian:
+		return true
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentScottish:
+		return true
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccentSouthAfrican:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode.
+const (
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerModeSinging BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode = "singing"
+	BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerModeSpeech  BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode = "speech"
+)
+
+// Valid indicates whether the value is a known member of the BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode enum.
+func (e BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode) Valid() bool {
+	switch e {
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerModeSinging:
+		return true
+	case BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerModeSpeech:
 		return true
 	default:
 		return false
@@ -12139,6 +12265,30 @@ func (e LLM) Valid() bool {
 	}
 }
 
+// Defines values for LLMChargeType.
+const (
+	LLMChargeTypeLlmInputCacheReadTokens  LLMChargeType = "llm_input_cache_read_tokens"
+	LLMChargeTypeLlmInputCacheWriteTokens LLMChargeType = "llm_input_cache_write_tokens"
+	LLMChargeTypeLlmInputTokens           LLMChargeType = "llm_input_tokens"
+	LLMChargeTypeLlmOutputTokens          LLMChargeType = "llm_output_tokens"
+)
+
+// Valid indicates whether the value is a known member of the LLMChargeType enum.
+func (e LLMChargeType) Valid() bool {
+	switch e {
+	case LLMChargeTypeLlmInputCacheReadTokens:
+		return true
+	case LLMChargeTypeLlmInputCacheWriteTokens:
+		return true
+	case LLMChargeTypeLlmInputTokens:
+		return true
+	case LLMChargeTypeLlmOutputTokens:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LLMLiteralJsonSchemaPropertyType0.
 const (
 	LLMLiteralJsonSchemaPropertyType0Boolean LLMLiteralJsonSchemaPropertyType0 = "boolean"
@@ -14809,6 +14959,81 @@ func (e PodcastURLSourceType) Valid() bool {
 	}
 }
 
+// Defines values for PostCallWebhookDeliveryReason.
+const (
+	PostCallWebhookDeliveryReasonConfigurationError  PostCallWebhookDeliveryReason = "configuration_error"
+	PostCallWebhookDeliveryReasonConnectionError     PostCallWebhookDeliveryReason = "connection_error"
+	PostCallWebhookDeliveryReasonHttpError           PostCallWebhookDeliveryReason = "http_error"
+	PostCallWebhookDeliveryReasonInternalError       PostCallWebhookDeliveryReason = "internal_error"
+	PostCallWebhookDeliveryReasonNoAudio             PostCallWebhookDeliveryReason = "no_audio"
+	PostCallWebhookDeliveryReasonNotConfigured       PostCallWebhookDeliveryReason = "not_configured"
+	PostCallWebhookDeliveryReasonPersistentSession   PostCallWebhookDeliveryReason = "persistent_session"
+	PostCallWebhookDeliveryReasonRedactionFailed     PostCallWebhookDeliveryReason = "redaction_failed"
+	PostCallWebhookDeliveryReasonRetryQueueFull      PostCallWebhookDeliveryReason = "retry_queue_full"
+	PostCallWebhookDeliveryReasonTimeout             PostCallWebhookDeliveryReason = "timeout"
+	PostCallWebhookDeliveryReasonWebhookAutoDisabled PostCallWebhookDeliveryReason = "webhook_auto_disabled"
+	PostCallWebhookDeliveryReasonWebhookDisabled     PostCallWebhookDeliveryReason = "webhook_disabled"
+	PostCallWebhookDeliveryReasonWebhookNotFound     PostCallWebhookDeliveryReason = "webhook_not_found"
+)
+
+// Valid indicates whether the value is a known member of the PostCallWebhookDeliveryReason enum.
+func (e PostCallWebhookDeliveryReason) Valid() bool {
+	switch e {
+	case PostCallWebhookDeliveryReasonConfigurationError:
+		return true
+	case PostCallWebhookDeliveryReasonConnectionError:
+		return true
+	case PostCallWebhookDeliveryReasonHttpError:
+		return true
+	case PostCallWebhookDeliveryReasonInternalError:
+		return true
+	case PostCallWebhookDeliveryReasonNoAudio:
+		return true
+	case PostCallWebhookDeliveryReasonNotConfigured:
+		return true
+	case PostCallWebhookDeliveryReasonPersistentSession:
+		return true
+	case PostCallWebhookDeliveryReasonRedactionFailed:
+		return true
+	case PostCallWebhookDeliveryReasonRetryQueueFull:
+		return true
+	case PostCallWebhookDeliveryReasonTimeout:
+		return true
+	case PostCallWebhookDeliveryReasonWebhookAutoDisabled:
+		return true
+	case PostCallWebhookDeliveryReasonWebhookDisabled:
+		return true
+	case PostCallWebhookDeliveryReasonWebhookNotFound:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PostCallWebhookDeliveryStatus.
+const (
+	PostCallWebhookDeliveryStatusDelivered PostCallWebhookDeliveryStatus = "delivered"
+	PostCallWebhookDeliveryStatusFailed    PostCallWebhookDeliveryStatus = "failed"
+	PostCallWebhookDeliveryStatusRetrying  PostCallWebhookDeliveryStatus = "retrying"
+	PostCallWebhookDeliveryStatusSkipped   PostCallWebhookDeliveryStatus = "skipped"
+)
+
+// Valid indicates whether the value is a known member of the PostCallWebhookDeliveryStatus enum.
+func (e PostCallWebhookDeliveryStatus) Valid() bool {
+	switch e {
+	case PostCallWebhookDeliveryStatusDelivered:
+		return true
+	case PostCallWebhookDeliveryStatusFailed:
+		return true
+	case PostCallWebhookDeliveryStatusRetrying:
+		return true
+	case PostCallWebhookDeliveryStatusSkipped:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PostDialDigitsDynamicVariableType.
 const (
 	PostDialDigitsDynamicVariableTypeDynamic PostDialDigitsDynamicVariableType = "dynamic"
@@ -15898,6 +16123,39 @@ func (e ReceptionCustomerFacingAgentDeactivationReason) Valid() bool {
 	case ReceptionCustomerFacingAgentDeactivationReasonTierDowngrade:
 		return true
 	case ReceptionCustomerFacingAgentDeactivationReasonUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReceptionGrantReason.
+const (
+	ReceptionGrantReasonAdmin             ReceptionGrantReason = "admin"
+	ReceptionGrantReasonAnnualRefresh     ReceptionGrantReason = "annual_refresh"
+	ReceptionGrantReasonNewSubscription   ReceptionGrantReason = "new_subscription"
+	ReceptionGrantReasonRenewal           ReceptionGrantReason = "renewal"
+	ReceptionGrantReasonSubscriptionEnded ReceptionGrantReason = "subscription_ended"
+	ReceptionGrantReasonTierChange        ReceptionGrantReason = "tier_change"
+	ReceptionGrantReasonTrial             ReceptionGrantReason = "trial"
+)
+
+// Valid indicates whether the value is a known member of the ReceptionGrantReason enum.
+func (e ReceptionGrantReason) Valid() bool {
+	switch e {
+	case ReceptionGrantReasonAdmin:
+		return true
+	case ReceptionGrantReasonAnnualRefresh:
+		return true
+	case ReceptionGrantReasonNewSubscription:
+		return true
+	case ReceptionGrantReasonRenewal:
+		return true
+	case ReceptionGrantReasonSubscriptionEnded:
+		return true
+	case ReceptionGrantReasonTierChange:
+		return true
+	case ReceptionGrantReasonTrial:
 		return true
 	default:
 		return false
@@ -17872,6 +18130,51 @@ func (e SpeakerSeparationResponseModelStatus) Valid() bool {
 	case SpeakerSeparationResponseModelStatusNotStarted:
 		return true
 	case SpeakerSeparationResponseModelStatusPending:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SpeechEnginePublicJwkAlg.
+const (
+	SpeechEnginePublicJwkAlgMLDSA44 SpeechEnginePublicJwkAlg = "ML-DSA-44"
+)
+
+// Valid indicates whether the value is a known member of the SpeechEnginePublicJwkAlg enum.
+func (e SpeechEnginePublicJwkAlg) Valid() bool {
+	switch e {
+	case SpeechEnginePublicJwkAlgMLDSA44:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SpeechEnginePublicJwkKty.
+const (
+	SpeechEnginePublicJwkKtyAKP SpeechEnginePublicJwkKty = "AKP"
+)
+
+// Valid indicates whether the value is a known member of the SpeechEnginePublicJwkKty enum.
+func (e SpeechEnginePublicJwkKty) Valid() bool {
+	switch e {
+	case SpeechEnginePublicJwkKtyAKP:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SpeechEnginePublicJwkUse.
+const (
+	SpeechEnginePublicJwkUseSig SpeechEnginePublicJwkUse = "sig"
+)
+
+// Valid indicates whether the value is a known member of the SpeechEnginePublicJwkUse enum.
+func (e SpeechEnginePublicJwkUse) Valid() bool {
+	switch e {
+	case SpeechEnginePublicJwkUseSig:
 		return true
 	default:
 		return false
@@ -28846,7 +29149,7 @@ type BaseTurnConfig struct {
 	// InterruptionIgnoreTermLanguages Language codes for which preset ignore-term categories have been activated. Stored explicitly so display is not inferred from term overlap.
 	InterruptionIgnoreTermLanguages *[]string `json:"interruption_ignore_term_languages,omitempty"`
 
-	// InterruptionIgnoreTerms List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.
+	// InterruptionIgnoreTerms Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing "okay" and "got it" matches "Okay, got it."
 	InterruptionIgnoreTerms *[]string `json:"interruption_ignore_terms,omitempty"`
 
 	// MergeWithDefaultIgnoreTerms When enabled, the curated default terms for interruption_ignore_term_languages are used in addition to interruption_ignore_terms.
@@ -31734,16 +32037,36 @@ type BodyVideoToMusicV1MusicVideoToMusicPost struct {
 
 // BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPost defines model for Body_Voice_Changer_Streaming_v1_voice_changer__voice_id__stream_post.
 type BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPost struct {
+	// AccentStrength Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+	//
+	// Examples: 1
+	AccentStrength *float32 `json:"accent_strength,omitempty"`
+
 	// Audio The audio file which holds the content and emotion that will control the generated speech.
 	Audio openapi_types.File `json:"audio"`
+
+	// CadenceStrength Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+	//
+	// Examples: 0
+	CadenceStrength *float32 `json:"cadence_strength,omitempty"`
 
 	// FileFormat The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
 	//
 	// Examples: pcm_s16le_16, other
 	FileFormat *BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostFileFormat `json:"file_format,omitempty"`
 
+	// MelodyStrength Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+	//
+	// Examples: 1
+	MelodyStrength *float32 `json:"melody_strength,omitempty"`
+
 	// ModelId Identifier of the model that will be used, you can query them using GET /v1/models. The model needs to have support for speech to speech, you can check this using the can_do_voice_conversion property.
 	ModelId *string `json:"model_id,omitempty"`
+
+	// PitchShiftSemitones Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+	//
+	// Examples: 0
+	PitchShiftSemitones *float32 `json:"pitch_shift_semitones,omitempty"`
 
 	// RemoveBackgroundNoise If set, will remove the background noise from your audio input using our audio isolation model. Only applies to Voice Changer.
 	//
@@ -31754,6 +32077,16 @@ type BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPost struct {
 	//
 	// Examples: 12345
 	Seed *int `json:"seed,omitempty"`
+
+	// TargetAccent Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+	//
+	// Examples: british
+	TargetAccent *BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent `json:"target_accent,omitempty"`
+
+	// VoiceChangerMode Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+	//
+	// Examples: singing
+	VoiceChangerMode *BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode `json:"voice_changer_mode,omitempty"`
 
 	// VoiceSettings Voice settings overriding stored settings for the given voice. They are applied only on the given request. Needs to be send as a JSON encoded string.
 	VoiceSettings *string `json:"voice_settings,omitempty"`
@@ -31762,18 +32095,46 @@ type BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPost struct {
 // BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostFileFormat defines model for BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPost.FileFormat.
 type BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostFileFormat string
 
+// BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent defines model for BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPost.TargetAccent.
+type BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostTargetAccent string
+
+// BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+//
+// Examples: singing
+type BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPostVoiceChangerMode string
+
 // BodyVoiceChangerV1VoiceChangerVoiceIdPost defines model for Body_Voice_Changer_v1_voice_changer__voice_id__post.
 type BodyVoiceChangerV1VoiceChangerVoiceIdPost struct {
+	// AccentStrength Only usable with Voice Changer v2 models. How far the output takes on an accent, from 0 (the speaker's accent, unchanged) to 1 (full): the target voice's own, or target_accent when set.
+	//
+	// Examples: 1
+	AccentStrength *float32 `json:"accent_strength,omitempty"`
+
 	// Audio The audio file which holds the content and emotion that will control the generated speech.
 	Audio openapi_types.File `json:"audio"`
+
+	// CadenceStrength Only usable with Voice Changer v2 models. How far the timing takes on the voice's own, from 0 (the speaker's timing) to 1 (the voice's speaking rate and pause length). Changes the output's duration. Speech only; singing keeps the song's timing.
+	//
+	// Examples: 0
+	CadenceStrength *float32 `json:"cadence_strength,omitempty"`
 
 	// FileFormat The format of input audio. Options are 'pcm_s16le_16' or 'other' For `pcm_s16le_16`, the input audio must be 16-bit PCM at a 16kHz sample rate, single channel (mono), and little-endian byte order. Latency will be lower than with passing an encoded waveform.
 	//
 	// Examples: pcm_s16le_16, other
 	FileFormat *BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat `json:"file_format,omitempty"`
 
+	// MelodyStrength Only usable with Voice Changer v2 models, in speech. Where the melody comes from, from 0 (the speaker's contour, in the voice's register) to 1 (a melody in the voice's own intonation). Unset uses the model's default, the speaker's contour.
+	//
+	// Examples: 1
+	MelodyStrength *float32 `json:"melody_strength,omitempty"`
+
 	// ModelId Identifier of the model that will be used, you can query them using GET /v1/models. The model needs to have support for speech to speech, you can check this using the can_do_voice_conversion property.
 	ModelId *string `json:"model_id,omitempty"`
+
+	// PitchShiftSemitones Only usable with Voice Changer v2 models. Transposes the converted performance by this many semitones, on top of voice_changer_mode.
+	//
+	// Examples: 0
+	PitchShiftSemitones *float32 `json:"pitch_shift_semitones,omitempty"`
 
 	// RemoveBackgroundNoise If set, will remove the background noise from your audio input using our audio isolation model. Only applies to Voice Changer.
 	//
@@ -31785,12 +32146,30 @@ type BodyVoiceChangerV1VoiceChangerVoiceIdPost struct {
 	// Examples: 12345
 	Seed *int `json:"seed,omitempty"`
 
+	// TargetAccent Only usable with Voice Changer v2 models. An accent to apply instead of the target voice's own, at accent_strength: one of american, british, australian, canadian, indian, nigerian, scottish, south_african.
+	//
+	// Examples: british
+	TargetAccent *BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent `json:"target_accent,omitempty"`
+
+	// VoiceChangerMode Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+	//
+	// Examples: singing
+	VoiceChangerMode *BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode `json:"voice_changer_mode,omitempty"`
+
 	// VoiceSettings Voice settings overriding stored settings for the given voice. They are applied only on the given request. Needs to be send as a JSON encoded string.
 	VoiceSettings *string `json:"voice_settings,omitempty"`
 }
 
 // BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat defines model for BodyVoiceChangerV1VoiceChangerVoiceIdPost.FileFormat.
 type BodyVoiceChangerV1VoiceChangerVoiceIdPostFileFormat string
+
+// BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent defines model for BodyVoiceChangerV1VoiceChangerVoiceIdPost.TargetAccent.
+type BodyVoiceChangerV1VoiceChangerVoiceIdPostTargetAccent string
+
+// BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode Only usable with Voice Changer v2 models. "speech" matches the source register to the voice; "singing" keeps the sung key (octave lock) and renders with the singing model.
+//
+// Examples: singing
+type BodyVoiceChangerV1VoiceChangerVoiceIdPostVoiceChangerMode string
 
 // BodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPost defines model for Body_create_service_account_api_key_v1_service_accounts__service_account_user_id__api_keys_post.
 type BodyCreateServiceAccountApiKeyV1ServiceAccountsServiceAccountUserIdApiKeysPost struct {
@@ -34544,6 +34923,9 @@ type ConversationHistoryMetadataCommonModel struct {
 		union json.RawMessage
 	} `json:"phone_call,omitempty"`
 
+	// PostCallWebhooks Delivery status of each post-call webhook event the conversation's webhook settings send. Unset until the conversation's post-call webhooks run, and for conversations from before this field was added.
+	PostCallWebhooks *map[string]PostCallWebhookDelivery `json:"post_call_webhooks,omitempty"`
+
 	// QueueWaitSecs Seconds the caller was held in the concurrency wait queue. Excluded from call_duration_secs and from billed time. None when the conversation was never queued.
 	QueueWaitSecs     *float32                                `json:"queue_wait_secs,omitempty"`
 	RagUsage          *ConversationHistoryRagUsageCommonModel `json:"rag_usage,omitempty"`
@@ -35333,11 +35715,14 @@ type ConversationTurn struct {
 
 // ConversationTurnMetrics defines model for ConversationTurnMetrics.
 type ConversationTurnMetrics struct {
-	ConvaiAsrProvider *string                  `json:"convai_asr_provider,omitempty"`
-	ConvaiTtsCascade  *string                  `json:"convai_tts_cascade,omitempty"`
-	ConvaiTtsModel    *string                  `json:"convai_tts_model,omitempty"`
-	Metrics           *map[string]MetricRecord `json:"metrics,omitempty"`
-	VoiceId           *string                  `json:"voice_id,omitempty"`
+	ConvaiAsrProvider *string `json:"convai_asr_provider,omitempty"`
+	ConvaiTtsCascade  *string `json:"convai_tts_cascade,omitempty"`
+	ConvaiTtsModel    *string `json:"convai_tts_model,omitempty"`
+
+	// Language Language of the message in this turn. Set on agent turns with generated speech, to the language the agent was speaking in.
+	Language *string                  `json:"language,omitempty"`
+	Metrics  *map[string]MetricRecord `json:"metrics,omitempty"`
+	VoiceId  *string                  `json:"voice_id,omitempty"`
 }
 
 // ConversationUserResponseModel defines model for ConversationUserResponseModel.
@@ -35568,7 +35953,7 @@ type CreateAgentTestResponseModel struct {
 
 // CreateAssetParams defines model for CreateAssetParams.
 type CreateAssetParams struct {
-	// PerResourceTimezones Whether to offer an available_hours timezone, set from the workspace's enable_per_resource_timezones.
+	// PerResourceTimezones Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones.
 	PerResourceTimezones *bool                         `json:"per_resource_timezones,omitempty"`
 	SmbToolType          *CreateAssetParamsSmbToolType `json:"smb_tool_type,omitempty"`
 }
@@ -36187,7 +36572,7 @@ type CreateSpeechEngineRequest struct {
 
 // CreateStaffParams Create a new staff member in the system.
 type CreateStaffParams struct {
-	// PerResourceTimezones Whether to offer a working_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
+	// PerResourceTimezones Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
 	PerResourceTimezones *bool                         `json:"per_resource_timezones,omitempty"`
 	SmbToolType          *CreateStaffParamsSmbToolType `json:"smb_tool_type,omitempty"`
 }
@@ -41479,6 +41864,9 @@ type LLMCategoryUsage struct {
 	IrreversibleGeneration *LLMUsageOutput `json:"irreversible_generation,omitempty"`
 }
 
+// LLMChargeType defines model for LLMChargeType.
+type LLMChargeType string
+
 // LLMDeprecationConfigModel defines model for LLMDeprecationConfigModel.
 type LLMDeprecationConfigModel struct {
 	// FallbackCompleteDays Number of days before the provider deprecation date when all traffic is routed to the replacement model.
@@ -45134,6 +45522,31 @@ type PostAgentHoldAudioResponseModel struct {
 	HoldAudio AgentHoldAudioConfig `json:"hold_audio"`
 }
 
+// PostCallWebhookDelivery defines model for PostCallWebhookDelivery.
+type PostCallWebhookDelivery struct {
+	// Attempts Number of the latest delivery attempt, including a retry skipped or failed before sending; 0 when the first attempt was skipped or failed before sending.
+	Attempts int `json:"attempts"`
+
+	// HttpStatusCode The status code the endpoint answered with.
+	HttpStatusCode *int `json:"http_status_code"`
+
+	// Reason Why the webhook was skipped or its last attempt failed.
+	Reason *PostCallWebhookDeliveryReason `json:"reason"`
+	Status PostCallWebhookDeliveryStatus  `json:"status"`
+
+	// UpdatedAtUnixSecs When this status was recorded.
+	UpdatedAtUnixSecs int `json:"updated_at_unix_secs"`
+
+	// WebhookId The webhook the event is sent to; unset when none is configured.
+	WebhookId *string `json:"webhook_id"`
+}
+
+// PostCallWebhookDeliveryReason defines model for PostCallWebhookDeliveryReason.
+type PostCallWebhookDeliveryReason string
+
+// PostCallWebhookDeliveryStatus defines model for PostCallWebhookDeliveryStatus.
+type PostCallWebhookDeliveryStatus string
+
 // PostDialDigitsDynamicVariable defines model for PostDialDigitsDynamicVariable.
 type PostDialDigitsDynamicVariable struct {
 	Type *PostDialDigitsDynamicVariableType `json:"type,omitempty"`
@@ -46782,6 +47195,9 @@ type RagConfigInput struct {
 	EmbeddingModel *EmbeddingModelEnum `json:"embedding_model,omitempty"`
 	Enabled        *bool               `json:"enabled,omitempty"`
 
+	// IncludeSourceUrls When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+	IncludeSourceUrls *bool `json:"include_source_urls,omitempty"`
+
 	// KnowledgeBaseToolInfo When set, the agent uses the knowledge_base tool instead of the legacy knowledge_base_rag tool. None means the agent is not opted in.
 	KnowledgeBaseToolInfo *KnowledgeBaseToolInfo `json:"knowledge_base_tool_info,omitempty"`
 
@@ -46815,6 +47231,9 @@ type RagConfigInput struct {
 type RagConfigOutput struct {
 	EmbeddingModel *EmbeddingModelEnum `json:"embedding_model,omitempty"`
 	Enabled        *bool               `json:"enabled,omitempty"`
+
+	// IncludeSourceUrls When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+	IncludeSourceUrls *bool `json:"include_source_urls,omitempty"`
 
 	// KnowledgeBaseToolInfo When set, the agent uses the knowledge_base tool instead of the legacy knowledge_base_rag tool. None means the agent is not opted in.
 	KnowledgeBaseToolInfo *KnowledgeBaseToolInfo `json:"knowledge_base_tool_info,omitempty"`
@@ -46850,6 +47269,9 @@ type RagConfigWorkflowOverrideInput struct {
 	EmbeddingModel *EmbeddingModelEnum `json:"embedding_model,omitempty"`
 	Enabled        *bool               `json:"enabled,omitempty"`
 
+	// IncludeSourceUrls When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+	IncludeSourceUrls *bool `json:"include_source_urls,omitempty"`
+
 	// KnowledgeBaseToolInfo When set, the agent uses the knowledge_base tool instead of the legacy knowledge_base_rag tool. None means the agent is not opted in.
 	KnowledgeBaseToolInfo *KnowledgeBaseToolInfo `json:"knowledge_base_tool_info,omitempty"`
 
@@ -46883,6 +47305,9 @@ type RagConfigWorkflowOverrideInput struct {
 type RagConfigWorkflowOverrideOutput struct {
 	EmbeddingModel *EmbeddingModelEnum `json:"embedding_model,omitempty"`
 	Enabled        *bool               `json:"enabled,omitempty"`
+
+	// IncludeSourceUrls When true, knowledge base content keeps its markdown links, and retrieved chunks from URL-sourced documents are annotated with the canonical page URL so the agent can cite it. When false, markdown links are replaced by their text.
+	IncludeSourceUrls *bool `json:"include_source_urls,omitempty"`
 
 	// KnowledgeBaseToolInfo When set, the agent uses the knowledge_base tool instead of the legacy knowledge_base_rag tool. None means the agent is not opted in.
 	KnowledgeBaseToolInfo *KnowledgeBaseToolInfo `json:"knowledge_base_tool_info,omitempty"`
@@ -47653,7 +48078,7 @@ type ReceptionCustomerFacingConfigOutput struct {
 	// ReasoningEffort Reasoning effort for the receptionist's model, up to `medium` and only among the efforts the model supports. Null uses the model's default.
 	ReasoningEffort *LLMReasoningEffort `json:"reasoning_effort,omitempty"`
 
-	// RecordAfterTransfers Keep recording after a call is transferred and add that audio to the call recording.
+	// RecordAfterTransfers Legacy per-receptionist switch for recording after a transfer, superseded by the workspace's agent-info record_after_transfers. Only read to seed that setting for agent info saved before it existed; changing it here has no effect.
 	RecordAfterTransfers *bool `json:"record_after_transfers,omitempty"`
 
 	// ToneTraits Personality traits for the receptionist, e.g. `['professional', 'concise']`.
@@ -47723,7 +48148,7 @@ type ReceptionCustomerFacingConfigPatch struct {
 	// ReasoningEffort Reasoning effort for the receptionist's model, up to `medium` and only among the efforts the model supports. Null uses the model's default.
 	ReasoningEffort *LLMReasoningEffort `json:"reasoning_effort,omitempty"`
 
-	// RecordAfterTransfers Keep recording after a call is transferred and add that audio to the call recording.
+	// RecordAfterTransfers Legacy per-receptionist switch for recording after a transfer, superseded by the workspace's agent-info record_after_transfers. Only read to seed that setting for agent info saved before it existed; changing it here has no effect.
 	RecordAfterTransfers *bool `json:"record_after_transfers,omitempty"`
 
 	// ToneTraits Personality traits for the receptionist, e.g. `['professional', 'concise']`.
@@ -47737,6 +48162,9 @@ type ReceptionCustomerFacingConfigPatch struct {
 	// Examples: 21m00Tcm4TlvDq8ikWAM
 	VoiceId *string `json:"voice_id,omitempty"`
 }
+
+// ReceptionGrantReason Why a period ended. Stripe values map from “invoice.billing_reason“.
+type ReceptionGrantReason string
 
 // ReceptionGroupMembership Membership of an item in a single user-defined group, with its display rank inside that group.
 type ReceptionGroupMembership struct {
@@ -48202,6 +48630,34 @@ type ReceptionProvisionResellerWorkspaceRequest struct {
 	Vertical *ReceptionVertical `json:"vertical,omitempty"`
 }
 
+// ReceptionResellerBillingPeriod defines model for ReceptionResellerBillingPeriod.
+type ReceptionResellerBillingPeriod struct {
+	BillingCycleId string `json:"billing_cycle_id"`
+
+	// BillingPeriod An annual term has one period per monthly allowance.
+	BillingPeriod *BillingPeriod `json:"billing_period"`
+
+	// ClosedBy Why a period ended. Stripe values map from ``invoice.billing_reason``.
+	ClosedBy ReceptionGrantReason `json:"closed_by"`
+
+	// Counters As of the close.
+	Counters ResellerPeriodCounters `json:"counters"`
+
+	// EndUnix When the period closed; earlier than scheduled after a tier change.
+	EndUnix   int                `json:"end_unix"`
+	StartUnix int                `json:"start_unix"`
+	Tier      ResellerPeriodTier `json:"tier"`
+}
+
+// ReceptionResellerWorkspaceBillingPeriods defines model for ReceptionResellerWorkspaceBillingPeriods.
+type ReceptionResellerWorkspaceBillingPeriods struct {
+	BusinessName string `json:"business_name"`
+
+	// Periods Closed periods, newest first.
+	Periods     []ReceptionResellerBillingPeriod `json:"periods"`
+	WorkspaceId string                           `json:"workspace_id"`
+}
+
 // ReceptionResellerWorkspaceTeamResponse defines model for ReceptionResellerWorkspaceTeamResponse.
 type ReceptionResellerWorkspaceTeamResponse struct {
 	Invites        []ReceptionTeamInviteResponse `json:"invites"`
@@ -48210,6 +48666,13 @@ type ReceptionResellerWorkspaceTeamResponse struct {
 
 	// SeatsUsed Members plus pending invites, as the invite check counts them.
 	SeatsUsed int `json:"seats_used"`
+}
+
+// ReceptionResellerWorkspacesBillingPeriodsResponse defines model for ReceptionResellerWorkspacesBillingPeriodsResponse.
+type ReceptionResellerWorkspacesBillingPeriodsResponse struct {
+	HasMore    *bool                                      `json:"has_more,omitempty"`
+	NextCursor *string                                    `json:"next_cursor,omitempty"`
+	Workspaces []ReceptionResellerWorkspaceBillingPeriods `json:"workspaces"`
 }
 
 // ReceptionService Represents a bookable service (e.g., haircut, massage, consultation).
@@ -49239,6 +49702,30 @@ type RequiredConstraints struct {
 	AnyOf *[]RequiredConstraint `json:"any_of,omitempty"`
 }
 
+// ResellerChannelPoolAllowance defines model for ResellerChannelPoolAllowance.
+type ResellerChannelPoolAllowance struct {
+	Channels []UsageChannel `json:"channels"`
+
+	// IncludedUnits Minutes, or messages for chat.
+	IncludedUnits float32 `json:"included_units"`
+}
+
+// ResellerChannelPoolCounter defines model for ResellerChannelPoolCounter.
+type ResellerChannelPoolCounter struct {
+	Channels []UsageChannel `json:"channels"`
+
+	// UnitsUsed Minutes, or messages for chat.
+	UnitsUsed float32 `json:"units_used"`
+}
+
+// ResellerChannelUsage defines model for ResellerChannelUsage.
+type ResellerChannelUsage struct {
+	Channel UsageChannel `json:"channel"`
+
+	// Quantity Minutes, or messages for chat_message.
+	Quantity float32 `json:"quantity"`
+}
+
 // ResellerEmailBranding Per-reseller email settings. Not on the branding or experience requests: dedicated routes write it.
 type ResellerEmailBranding struct {
 	BrandColor      *string                        `json:"brand_color,omitempty"`
@@ -49324,6 +49811,44 @@ type ResellerInvoicesResponse struct {
 	HasMore    *bool                    `json:"has_more,omitempty"`
 	Invoices   []ResellerInvoiceSummary `json:"invoices"`
 	NextCursor *string                  `json:"next_cursor,omitempty"`
+}
+
+// ResellerLLMTokenUsage defines model for ResellerLLMTokenUsage.
+type ResellerLLMTokenUsage struct {
+	ChargeType LLMChargeType `json:"charge_type"`
+
+	// Quantity Tokens, summed across models.
+	Quantity float32 `json:"quantity"`
+}
+
+// ResellerPeriodCounters defines model for ResellerPeriodCounters.
+type ResellerPeriodCounters struct {
+	ChannelPools []ResellerChannelPoolCounter `json:"channel_pools"`
+
+	// CreditsUsed Null on a per-channel tier.
+	CreditsUsed *float32 `json:"credits_used"`
+
+	// OverageCredits Credits past the allowance billed as overage; null on a per-channel tier.
+	OverageCredits *float32 `json:"overage_credits"`
+}
+
+// ResellerPeriodTier defines model for ResellerPeriodTier.
+type ResellerPeriodTier struct {
+	// ChannelPools Allowances per channel; empty on a shared-pool tier.
+	ChannelPools []ResellerChannelPoolAllowance `json:"channel_pools"`
+
+	// Credits Credits the shared pool granted, rollover included; null on a per-channel tier.
+	Credits  *float32 `json:"credits"`
+	TierId   string   `json:"tier_id"`
+	TierName string   `json:"tier_name"`
+}
+
+// ResellerReceptionistUsage defines model for ResellerReceptionistUsage.
+type ResellerReceptionistUsage struct {
+	// AgentId The receptionist; null for usage recorded before receptionists were stored.
+	AgentId   *string                 `json:"agent_id"`
+	Channels  []ResellerChannelUsage  `json:"channels"`
+	LlmTokens []ResellerLLMTokenUsage `json:"llm_tokens"`
 }
 
 // ResellerTierEconomics A tier's prices and the limits shown on its tier card.
@@ -49608,6 +50133,20 @@ type ResellerWorkspaceSummary struct {
 	WorkspaceId  string                         `json:"workspace_id"`
 }
 
+// ResellerWorkspaceUsage defines model for ResellerWorkspaceUsage.
+type ResellerWorkspaceUsage struct {
+	BusinessName string                  `json:"business_name"`
+	Channels     []ResellerChannelUsage  `json:"channels"`
+	LlmTokens    []ResellerLLMTokenUsage `json:"llm_tokens"`
+
+	// PhoneNumbers Numbers assigned to the business's receptionists now.
+	PhoneNumbers []string `json:"phone_numbers"`
+
+	// Receptionists The business's totals split by receptionist.
+	Receptionists []ResellerReceptionistUsage `json:"receptionists"`
+	WorkspaceId   string                      `json:"workspace_id"`
+}
+
 // ResellerWorkspacesResponse defines model for ResellerWorkspacesResponse.
 type ResellerWorkspacesResponse struct {
 	HasMore    *bool   `json:"has_more,omitempty"`
@@ -49616,6 +50155,15 @@ type ResellerWorkspacesResponse struct {
 	// Total Workspaces matching the search, across every page.
 	Total      int                        `json:"total"`
 	Workspaces []ResellerWorkspaceSummary `json:"workspaces"`
+}
+
+// ResellerWorkspacesUsageResponse defines model for ResellerWorkspacesUsageResponse.
+type ResellerWorkspacesUsageResponse struct {
+	EndUnix    int                      `json:"end_unix"`
+	HasMore    *bool                    `json:"has_more,omitempty"`
+	NextCursor *string                  `json:"next_cursor,omitempty"`
+	StartUnix  int                      `json:"start_unix"`
+	Workspaces []ResellerWorkspaceUsage `json:"workspaces"`
 }
 
 // ResourceAccessInfo defines model for ResourceAccessInfo.
@@ -50887,6 +51435,33 @@ type SpeechEngineConversationInitiationClientDataConfig struct {
 	FirstMessage *bool `json:"first_message,omitempty"`
 }
 
+// SpeechEnginePublicJwk RFC 9964 public AKP JWK for verifying upstream Speech Engine ML-DSA-44 JWTs.
+type SpeechEnginePublicJwk struct {
+	// Alg JWT signing algorithm (NIST FIPS 204 / RFC 9964).
+	Alg *SpeechEnginePublicJwkAlg `json:"alg,omitempty"`
+
+	// Kid Key identifier matching the JWT header `kid`.
+	Kid string `json:"kid"`
+
+	// Kty JSON Web Key type (RFC 9964 Algorithm Key Pair).
+	Kty *SpeechEnginePublicJwkKty `json:"kty,omitempty"`
+
+	// Pub Base64url-encoded 1,312-byte ML-DSA-44 public key (NIST FIPS 204 / RFC 9964).
+	Pub string `json:"pub"`
+
+	// Use Public key use.
+	Use *SpeechEnginePublicJwkUse `json:"use,omitempty"`
+}
+
+// SpeechEnginePublicJwkAlg JWT signing algorithm (NIST FIPS 204 / RFC 9964).
+type SpeechEnginePublicJwkAlg string
+
+// SpeechEnginePublicJwkKty JSON Web Key type (RFC 9964 Algorithm Key Pair).
+type SpeechEnginePublicJwkKty string
+
+// SpeechEnginePublicJwkUse Public key use.
+type SpeechEnginePublicJwkUse string
+
 // SpeechEngineResponse defines model for SpeechEngineResponse.
 type SpeechEngineResponse struct {
 	// AccessInfo The access information of the speech engine for the user
@@ -50937,6 +51512,9 @@ type SpeechEngineResponse struct {
 	// Turn Turn detection configuration
 	Turn BaseTurnConfig `json:"turn"`
 
+	// UpstreamAuth Public ML-DSA-44 verification keys (RFC 9964 AKP JWKs) for authenticating inbound Speech Engine WebSocket connections from ElevenLabs via the `X-ElevenLabs-Speech-Engine-Signature` ML-DSA-44 JWT header.
+	UpstreamAuth *SpeechEngineUpstreamAuthConfig `json:"upstream_auth,omitempty"`
+
 	// Vad Configuration for voice activity detection
 	Vad VADConfig `json:"vad"`
 }
@@ -50963,6 +51541,15 @@ type SpeechEngineSummaryResponse struct {
 
 	// VoiceId Voice ID assigned to this speech engine
 	VoiceId string `json:"voice_id"`
+}
+
+// SpeechEngineUpstreamAuthConfig Public verification metadata for authenticating inbound Speech Engine connections from ElevenLabs.
+type SpeechEngineUpstreamAuthConfig struct {
+	// Issuer Expected JWT `iss` claim for `X-ElevenLabs-Speech-Engine-Signature` tokens minted by this stack for the workspace.
+	Issuer *string `json:"issuer,omitempty"`
+
+	// Keys Active ML-DSA-44 public JWKs (RFC 9964 `kty: AKP`) used to verify the ML-DSA-44 JWT carried in the `X-ElevenLabs-Speech-Engine-Signature` header on inbound Speech Engine WebSocket connections.
+	Keys *[]SpeechEnginePublicJwk `json:"keys,omitempty"`
 }
 
 // SpeechHistoryItemResponseModel defines model for SpeechHistoryItemResponseModel.
@@ -53983,7 +54570,7 @@ type TurnConfig struct {
 	// InterruptionIgnoreTermLanguages Language codes for which preset ignore-term categories have been activated. Stored explicitly so display is not inferred from term overlap.
 	InterruptionIgnoreTermLanguages *[]string `json:"interruption_ignore_term_languages,omitempty"`
 
-	// InterruptionIgnoreTerms List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.
+	// InterruptionIgnoreTerms Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing "okay" and "got it" matches "Okay, got it."
 	InterruptionIgnoreTerms *[]string `json:"interruption_ignore_terms,omitempty"`
 
 	// MergeWithDefaultIgnoreTerms When enabled, the curated default terms for interruption_ignore_term_languages are used in addition to interruption_ignore_terms.
@@ -54052,7 +54639,7 @@ type TurnConfigWorkflowOverride struct {
 	// InterruptionIgnoreTermLanguages Language codes for which preset ignore-term categories have been activated. Stored explicitly so display is not inferred from term overlap.
 	InterruptionIgnoreTermLanguages *[]string `json:"interruption_ignore_term_languages,omitempty"`
 
-	// InterruptionIgnoreTerms List of terms that should not trigger an interruption when spoken by the user (e.g. 'gotcha', 'understood'). Uses case-insensitive exact matching.
+	// InterruptionIgnoreTerms Words or phrases a listener can say while the agent keeps speaking. A short utterance matches when it consists entirely of listed terms, including repetitions or combinations. Matching is case-insensitive. For example, listing "okay" and "got it" matches "Okay, got it."
 	InterruptionIgnoreTerms *[]string `json:"interruption_ignore_terms,omitempty"`
 
 	// MergeWithDefaultIgnoreTerms When enabled, the curated default terms for interruption_ignore_term_languages are used in addition to interruption_ignore_terms.
@@ -54479,7 +55066,7 @@ type UpdateAnalysisItemAttachmentsResponseModel_Results_Item struct {
 
 // UpdateAssetParams defines model for UpdateAssetParams.
 type UpdateAssetParams struct {
-	// PerResourceTimezones Whether to offer an available_hours timezone, set from the workspace's enable_per_resource_timezones.
+	// PerResourceTimezones Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones.
 	PerResourceTimezones *bool                         `json:"per_resource_timezones,omitempty"`
 	SmbToolType          *UpdateAssetParamsSmbToolType `json:"smb_tool_type,omitempty"`
 }
@@ -54877,7 +55464,7 @@ type UpdateSpeechEngineRequest struct {
 
 // UpdateStaffParams Update an existing staff member's information.
 type UpdateStaffParams struct {
-	// PerResourceTimezones Whether to offer a working_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
+	// PerResourceTimezones Whether to offer an operating_hours timezone, set from the workspace's enable_per_resource_timezones. While that is off every staff member uses the workspace timezone, so the key is not offered.
 	PerResourceTimezones *bool                         `json:"per_resource_timezones,omitempty"`
 	SmbToolType          *UpdateStaffParamsSmbToolType `json:"smb_tool_type,omitempty"`
 }
@@ -63371,6 +63958,42 @@ type SmbResellerProvisionWorkspaceParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// SmbListResellerWorkspacesBillingPeriodsParams defines parameters for SmbListResellerWorkspacesBillingPeriods.
+type SmbListResellerWorkspacesBillingPeriodsParams struct {
+	// Periods The latest N closed periods per workspace. Give this or `ended_after_unix`
+	Periods *int `form:"periods,omitempty" json:"periods,omitempty"`
+
+	// EndedAfterUnix Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+	EndedAfterUnix *int `form:"ended_after_unix,omitempty" json:"ended_after_unix,omitempty"`
+
+	// Cursor Pagination cursor from previous response
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// PageSize Number of workspaces per page
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbListResellerWorkspacesUsageParams defines parameters for SmbListResellerWorkspacesUsage.
+type SmbListResellerWorkspacesUsageParams struct {
+	// StartUnix Start of the usage window, inclusive
+	StartUnix int `form:"start_unix" json:"start_unix"`
+
+	// EndUnix End of the usage window, exclusive
+	EndUnix int `form:"end_unix" json:"end_unix"`
+
+	// Cursor Pagination cursor from previous response
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// PageSize Number of workspaces per page
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // SmbResellerSoftDeleteWorkspaceParams defines parameters for SmbResellerSoftDeleteWorkspace.
 type SmbResellerSoftDeleteWorkspaceParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
@@ -63379,6 +64002,18 @@ type SmbResellerSoftDeleteWorkspaceParams struct {
 
 // SmbResellerUpdateWorkspaceParams defines parameters for SmbResellerUpdateWorkspace.
 type SmbResellerUpdateWorkspaceParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbGetResellerWorkspaceBillingPeriodsParams defines parameters for SmbGetResellerWorkspaceBillingPeriods.
+type SmbGetResellerWorkspaceBillingPeriodsParams struct {
+	// Periods The latest N closed periods per workspace. Give this or `ended_after_unix`
+	Periods *int `form:"periods,omitempty" json:"periods,omitempty"`
+
+	// EndedAfterUnix Closed periods that ended at or after this time, at most 366 days ago. Give this or `periods`
+	EndedAfterUnix *int `form:"ended_after_unix,omitempty" json:"ended_after_unix,omitempty"`
+
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
@@ -63445,6 +64080,18 @@ type SmbResellerRevokeWorkspaceInviteParams struct {
 
 // SmbResellerRemoveWorkspaceMemberParams defines parameters for SmbResellerRemoveWorkspaceMember.
 type SmbResellerRemoveWorkspaceMemberParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// SmbGetResellerWorkspaceUsageParams defines parameters for SmbGetResellerWorkspaceUsage.
+type SmbGetResellerWorkspaceUsageParams struct {
+	// StartUnix Start of the usage window, inclusive
+	StartUnix int `form:"start_unix" json:"start_unix"`
+
+	// EndUnix End of the usage window, exclusive
+	EndUnix int `form:"end_unix" json:"end_unix"`
+
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
@@ -112001,6 +112648,20 @@ type ClientInterface interface {
 	// Corresponds with POST /v1/reception/reseller/workspaces (the `SmbResellerProvisionWorkspace` operationId).
 	SmbResellerProvisionWorkspace(ctx context.Context, params *SmbResellerProvisionWorkspaceParams, body SmbResellerProvisionWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// SmbListResellerWorkspacesBillingPeriods List Reseller Workspaces Billing Periods
+	//
+	// Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/billing-periods (the `SmbListResellerWorkspacesBillingPeriods` operationId).
+	SmbListResellerWorkspacesBillingPeriods(ctx context.Context, params *SmbListResellerWorkspacesBillingPeriodsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbListResellerWorkspacesUsage List Reseller Workspaces Usage
+	//
+	// Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/usage (the `SmbListResellerWorkspacesUsage` operationId).
+	SmbListResellerWorkspacesUsage(ctx context.Context, params *SmbListResellerWorkspacesUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SmbResellerSoftDeleteWorkspace Soft Delete Reseller Workspace
 	//
 	// Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
@@ -112025,6 +112686,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/reception/reseller/workspaces/{workspace_id} (the `SmbResellerUpdateWorkspace` operationId).
 	SmbResellerUpdateWorkspace(ctx context.Context, workspaceId string, params *SmbResellerUpdateWorkspaceParams, body SmbResellerUpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbGetResellerWorkspaceBillingPeriods Get Reseller Workspace Billing Periods
+	//
+	// Closed billing periods for one workspace.
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/billing-periods (the `SmbGetResellerWorkspaceBillingPeriods` operationId).
+	SmbGetResellerWorkspaceBillingPeriods(ctx context.Context, workspaceId string, params *SmbGetResellerWorkspaceBillingPeriodsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SmbResellerCompleteWorkspaceOnboarding Complete Reseller Workspace Onboarding
 	//
@@ -112157,6 +112825,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id} (the `SmbResellerRemoveWorkspaceMember` operationId).
 	SmbResellerRemoveWorkspaceMember(ctx context.Context, workspaceId string, userId string, params *SmbResellerRemoveWorkspaceMemberParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SmbGetResellerWorkspaceUsage Get Reseller Workspace Usage
+	//
+	// Usage per channel for one workspace over the window.
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/usage (the `SmbGetResellerWorkspaceUsage` operationId).
+	SmbGetResellerWorkspaceUsage(ctx context.Context, workspaceId string, params *SmbGetResellerWorkspaceUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SmbListServices Get All Services
 	//
@@ -124940,6 +125615,40 @@ func (c *Client) SmbResellerProvisionWorkspace(ctx context.Context, params *SmbR
 	return c.Client.Do(req)
 }
 
+// SmbListResellerWorkspacesBillingPeriods List Reseller Workspaces Billing Periods
+//
+// Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/billing-periods (the `SmbListResellerWorkspacesBillingPeriods` operationId).
+func (c *Client) SmbListResellerWorkspacesBillingPeriods(ctx context.Context, params *SmbListResellerWorkspacesBillingPeriodsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbListResellerWorkspacesBillingPeriodsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbListResellerWorkspacesUsage List Reseller Workspaces Usage
+//
+// Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/usage (the `SmbListResellerWorkspacesUsage` operationId).
+func (c *Client) SmbListResellerWorkspacesUsage(ctx context.Context, params *SmbListResellerWorkspacesUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbListResellerWorkspacesUsageRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SmbResellerSoftDeleteWorkspace Soft Delete Reseller Workspace
 //
 // Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
@@ -124985,6 +125694,23 @@ func (c *Client) SmbResellerUpdateWorkspaceWithBody(ctx context.Context, workspa
 // Corresponds with PATCH /v1/reception/reseller/workspaces/{workspace_id} (the `SmbResellerUpdateWorkspace` operationId).
 func (c *Client) SmbResellerUpdateWorkspace(ctx context.Context, workspaceId string, params *SmbResellerUpdateWorkspaceParams, body SmbResellerUpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSmbResellerUpdateWorkspaceRequest(c.Server, workspaceId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbGetResellerWorkspaceBillingPeriods Get Reseller Workspace Billing Periods
+//
+// Closed billing periods for one workspace.
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/billing-periods (the `SmbGetResellerWorkspaceBillingPeriods` operationId).
+func (c *Client) SmbGetResellerWorkspaceBillingPeriods(ctx context.Context, workspaceId string, params *SmbGetResellerWorkspaceBillingPeriodsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbGetResellerWorkspaceBillingPeriodsRequest(c.Server, workspaceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -125277,6 +126003,23 @@ func (c *Client) SmbResellerRevokeWorkspaceInvite(ctx context.Context, workspace
 // Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id} (the `SmbResellerRemoveWorkspaceMember` operationId).
 func (c *Client) SmbResellerRemoveWorkspaceMember(ctx context.Context, workspaceId string, userId string, params *SmbResellerRemoveWorkspaceMemberParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSmbResellerRemoveWorkspaceMemberRequest(c.Server, workspaceId, userId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SmbGetResellerWorkspaceUsage Get Reseller Workspace Usage
+//
+// Usage per channel for one workspace over the window.
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/usage (the `SmbGetResellerWorkspaceUsage` operationId).
+func (c *Client) SmbGetResellerWorkspaceUsage(ctx context.Context, workspaceId string, params *SmbGetResellerWorkspaceUsageParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSmbGetResellerWorkspaceUsageRequest(c.Server, workspaceId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -159888,6 +160631,208 @@ func NewSmbResellerProvisionWorkspaceRequestWithBody(server string, params *SmbR
 	return req, nil
 }
 
+// NewSmbListResellerWorkspacesBillingPeriodsRequest constructs an http.Request for the SmbListResellerWorkspacesBillingPeriods method
+func NewSmbListResellerWorkspacesBillingPeriodsRequest(server string, params *SmbListResellerWorkspacesBillingPeriodsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/billing-periods")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Periods != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "periods", *params.Periods, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndedAfterUnix != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ended_after_unix", *params.EndedAfterUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbListResellerWorkspacesUsageRequest constructs an http.Request for the SmbListResellerWorkspacesUsage method
+func NewSmbListResellerWorkspacesUsageRequest(server string, params *SmbListResellerWorkspacesUsageParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/usage")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_unix", params.StartUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end_unix", params.EndUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewSmbResellerSoftDeleteWorkspaceRequest constructs an http.Request for the SmbResellerSoftDeleteWorkspace method
 func NewSmbResellerSoftDeleteWorkspaceRequest(server string, workspaceId string, params *SmbResellerSoftDeleteWorkspaceParams) (*http.Request, error) {
 	var err error
@@ -159980,6 +160925,94 @@ func NewSmbResellerUpdateWorkspaceRequestWithBody(server string, workspaceId str
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbGetResellerWorkspaceBillingPeriodsRequest constructs an http.Request for the SmbGetResellerWorkspaceBillingPeriods method
+func NewSmbGetResellerWorkspaceBillingPeriodsRequest(server string, workspaceId string, params *SmbGetResellerWorkspaceBillingPeriodsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/%s/billing-periods", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Periods != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "periods", *params.Periods, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.EndedAfterUnix != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ended_after_unix", *params.EndedAfterUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	if params != nil {
 
@@ -160588,6 +161621,86 @@ func NewSmbResellerRemoveWorkspaceMemberRequest(server string, workspaceId strin
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewSmbGetResellerWorkspaceUsageRequest constructs an http.Request for the SmbGetResellerWorkspaceUsage method
+func NewSmbGetResellerWorkspaceUsageRequest(server string, workspaceId string, params *SmbGetResellerWorkspaceUsageParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "workspace_id", workspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/reseller/workspaces/%s/usage", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_unix", params.StartUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end_unix", params.EndUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -176924,6 +178037,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /v1/reception/reseller/workspaces (the `SmbResellerProvisionWorkspace` operationId).
 	SmbResellerProvisionWorkspaceWithResponse(ctx context.Context, params *SmbResellerProvisionWorkspaceParams, body SmbResellerProvisionWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerProvisionWorkspaceResponse, error)
 
+	// SmbListResellerWorkspacesBillingPeriodsWithResponse List Reseller Workspaces Billing Periods
+	//
+	// Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/billing-periods (the `SmbListResellerWorkspacesBillingPeriods` operationId).
+	SmbListResellerWorkspacesBillingPeriodsWithResponse(ctx context.Context, params *SmbListResellerWorkspacesBillingPeriodsParams, reqEditors ...RequestEditorFn) (*SmbListResellerWorkspacesBillingPeriodsResponse, error)
+
+	// SmbListResellerWorkspacesUsageWithResponse List Reseller Workspaces Usage
+	//
+	// Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/usage (the `SmbListResellerWorkspacesUsage` operationId).
+	SmbListResellerWorkspacesUsageWithResponse(ctx context.Context, params *SmbListResellerWorkspacesUsageParams, reqEditors ...RequestEditorFn) (*SmbListResellerWorkspacesUsageResponse, error)
+
 	// SmbResellerSoftDeleteWorkspaceWithResponse Soft Delete Reseller Workspace
 	//
 	// Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
@@ -176950,6 +178081,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v1/reception/reseller/workspaces/{workspace_id} (the `SmbResellerUpdateWorkspace` operationId).
 	SmbResellerUpdateWorkspaceWithResponse(ctx context.Context, workspaceId string, params *SmbResellerUpdateWorkspaceParams, body SmbResellerUpdateWorkspaceJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbResellerUpdateWorkspaceResponse, error)
+
+	// SmbGetResellerWorkspaceBillingPeriodsWithResponse Get Reseller Workspace Billing Periods
+	//
+	// Closed billing periods for one workspace.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/billing-periods (the `SmbGetResellerWorkspaceBillingPeriods` operationId).
+	SmbGetResellerWorkspaceBillingPeriodsWithResponse(ctx context.Context, workspaceId string, params *SmbGetResellerWorkspaceBillingPeriodsParams, reqEditors ...RequestEditorFn) (*SmbGetResellerWorkspaceBillingPeriodsResponse, error)
 
 	// SmbResellerCompleteWorkspaceOnboardingWithResponse Complete Reseller Workspace Onboarding
 	//
@@ -177094,6 +178234,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with DELETE /v1/reception/reseller/workspaces/{workspace_id}/team/members/{user_id} (the `SmbResellerRemoveWorkspaceMember` operationId).
 	SmbResellerRemoveWorkspaceMemberWithResponse(ctx context.Context, workspaceId string, userId string, params *SmbResellerRemoveWorkspaceMemberParams, reqEditors ...RequestEditorFn) (*SmbResellerRemoveWorkspaceMemberResponse, error)
+
+	// SmbGetResellerWorkspaceUsageWithResponse Get Reseller Workspace Usage
+	//
+	// Usage per channel for one workspace over the window.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/usage (the `SmbGetResellerWorkspaceUsage` operationId).
+	SmbGetResellerWorkspaceUsageWithResponse(ctx context.Context, workspaceId string, params *SmbGetResellerWorkspaceUsageParams, reqEditors ...RequestEditorFn) (*SmbGetResellerWorkspaceUsageResponse, error)
 
 	// SmbListServicesWithResponse Get All Services
 	//
@@ -199501,6 +200650,102 @@ func (r SmbResellerProvisionWorkspaceResponse) ContentType() string {
 	return ""
 }
 
+type SmbListResellerWorkspacesBillingPeriodsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionResellerWorkspacesBillingPeriodsResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbListResellerWorkspacesBillingPeriodsResponse) GetJSON200() *ReceptionResellerWorkspacesBillingPeriodsResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbListResellerWorkspacesBillingPeriodsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbListResellerWorkspacesBillingPeriodsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbListResellerWorkspacesBillingPeriodsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbListResellerWorkspacesBillingPeriodsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbListResellerWorkspacesBillingPeriodsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbListResellerWorkspacesUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResellerWorkspacesUsageResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbListResellerWorkspacesUsageResponse) GetJSON200() *ResellerWorkspacesUsageResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbListResellerWorkspacesUsageResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbListResellerWorkspacesUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbListResellerWorkspacesUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbListResellerWorkspacesUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbListResellerWorkspacesUsageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SmbResellerSoftDeleteWorkspaceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -199591,6 +200836,54 @@ func (r SmbResellerUpdateWorkspaceResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SmbResellerUpdateWorkspaceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbGetResellerWorkspaceBillingPeriodsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionResellerWorkspaceBillingPeriods
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbGetResellerWorkspaceBillingPeriodsResponse) GetJSON200() *ReceptionResellerWorkspaceBillingPeriods {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbGetResellerWorkspaceBillingPeriodsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbGetResellerWorkspaceBillingPeriodsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbGetResellerWorkspaceBillingPeriodsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbGetResellerWorkspaceBillingPeriodsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbGetResellerWorkspaceBillingPeriodsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -200119,6 +201412,54 @@ func (r SmbResellerRemoveWorkspaceMemberResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SmbResellerRemoveWorkspaceMemberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SmbGetResellerWorkspaceUsageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ResellerWorkspaceUsage
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SmbGetResellerWorkspaceUsageResponse) GetJSON200() *ResellerWorkspaceUsage {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SmbGetResellerWorkspaceUsageResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SmbGetResellerWorkspaceUsageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SmbGetResellerWorkspaceUsageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SmbGetResellerWorkspaceUsageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SmbGetResellerWorkspaceUsageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -216628,6 +217969,36 @@ func (c *ClientWithResponses) SmbResellerProvisionWorkspaceWithResponse(ctx cont
 	return ParseSmbResellerProvisionWorkspaceResponse(rsp)
 }
 
+// SmbListResellerWorkspacesBillingPeriodsWithResponse List Reseller Workspaces Billing Periods
+//
+// Closed billing periods for each workspace attributed to the caller's reseller: the tier's allowance and what was used against it, as of the close. With cursor-based pagination over workspaces
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/billing-periods (the `SmbListResellerWorkspacesBillingPeriods` operationId).
+func (c *ClientWithResponses) SmbListResellerWorkspacesBillingPeriodsWithResponse(ctx context.Context, params *SmbListResellerWorkspacesBillingPeriodsParams, reqEditors ...RequestEditorFn) (*SmbListResellerWorkspacesBillingPeriodsResponse, error) {
+	rsp, err := c.SmbListResellerWorkspacesBillingPeriods(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbListResellerWorkspacesBillingPeriodsResponse(rsp)
+}
+
+// SmbListResellerWorkspacesUsageWithResponse List Reseller Workspaces Usage
+//
+// Usage per channel over the window for each workspace attributed to the caller's reseller, with cursor-based pagination; a workspace with no usage has empty totals. On an enterprise contract usage counts by when it was recorded, the same windows ElevenLabs bills from; otherwise by when the conversation started
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/usage (the `SmbListResellerWorkspacesUsage` operationId).
+func (c *ClientWithResponses) SmbListResellerWorkspacesUsageWithResponse(ctx context.Context, params *SmbListResellerWorkspacesUsageParams, reqEditors ...RequestEditorFn) (*SmbListResellerWorkspacesUsageResponse, error) {
+	rsp, err := c.SmbListResellerWorkspacesUsage(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbListResellerWorkspacesUsageResponse(rsp)
+}
+
 // SmbResellerSoftDeleteWorkspaceWithResponse Soft Delete Reseller Workspace
 //
 // Delete the workspace's Reception data, unassign its phone numbers, remove it from the reseller's workspace list, and block its members from Reception. Keeps its workspace identity records. Standard billing requires the workspace's subscription to end first.
@@ -216671,6 +218042,21 @@ func (c *ClientWithResponses) SmbResellerUpdateWorkspaceWithResponse(ctx context
 		return nil, err
 	}
 	return ParseSmbResellerUpdateWorkspaceResponse(rsp)
+}
+
+// SmbGetResellerWorkspaceBillingPeriodsWithResponse Get Reseller Workspace Billing Periods
+//
+// Closed billing periods for one workspace.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/billing-periods (the `SmbGetResellerWorkspaceBillingPeriods` operationId).
+func (c *ClientWithResponses) SmbGetResellerWorkspaceBillingPeriodsWithResponse(ctx context.Context, workspaceId string, params *SmbGetResellerWorkspaceBillingPeriodsParams, reqEditors ...RequestEditorFn) (*SmbGetResellerWorkspaceBillingPeriodsResponse, error) {
+	rsp, err := c.SmbGetResellerWorkspaceBillingPeriods(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbGetResellerWorkspaceBillingPeriodsResponse(rsp)
 }
 
 // SmbResellerCompleteWorkspaceOnboardingWithResponse Complete Reseller Workspace Onboarding
@@ -216911,6 +218297,21 @@ func (c *ClientWithResponses) SmbResellerRemoveWorkspaceMemberWithResponse(ctx c
 		return nil, err
 	}
 	return ParseSmbResellerRemoveWorkspaceMemberResponse(rsp)
+}
+
+// SmbGetResellerWorkspaceUsageWithResponse Get Reseller Workspace Usage
+//
+// Usage per channel for one workspace over the window.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/reseller/workspaces/{workspace_id}/usage (the `SmbGetResellerWorkspaceUsage` operationId).
+func (c *ClientWithResponses) SmbGetResellerWorkspaceUsageWithResponse(ctx context.Context, workspaceId string, params *SmbGetResellerWorkspaceUsageParams, reqEditors ...RequestEditorFn) (*SmbGetResellerWorkspaceUsageResponse, error) {
+	rsp, err := c.SmbGetResellerWorkspaceUsage(ctx, workspaceId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSmbGetResellerWorkspaceUsageResponse(rsp)
 }
 
 // SmbListServicesWithResponse Get All Services
@@ -234454,6 +235855,72 @@ func ParseSmbResellerProvisionWorkspaceResponse(rsp *http.Response) (*SmbReselle
 	return response, nil
 }
 
+// ParseSmbListResellerWorkspacesBillingPeriodsResponse parses an HTTP response from a SmbListResellerWorkspacesBillingPeriodsWithResponse call
+func ParseSmbListResellerWorkspacesBillingPeriodsResponse(rsp *http.Response) (*SmbListResellerWorkspacesBillingPeriodsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbListResellerWorkspacesBillingPeriodsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionResellerWorkspacesBillingPeriodsResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbListResellerWorkspacesUsageResponse parses an HTTP response from a SmbListResellerWorkspacesUsageWithResponse call
+func ParseSmbListResellerWorkspacesUsageResponse(rsp *http.Response) (*SmbListResellerWorkspacesUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbListResellerWorkspacesUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResellerWorkspacesUsageResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSmbResellerSoftDeleteWorkspaceResponse parses an HTTP response from a SmbResellerSoftDeleteWorkspaceWithResponse call
 func ParseSmbResellerSoftDeleteWorkspaceResponse(rsp *http.Response) (*SmbResellerSoftDeleteWorkspaceResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -234503,6 +235970,39 @@ func ParseSmbResellerUpdateWorkspaceResponse(rsp *http.Response) (*SmbResellerUp
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ResellerWorkspaceSummary
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbGetResellerWorkspaceBillingPeriodsResponse parses an HTTP response from a SmbGetResellerWorkspaceBillingPeriodsWithResponse call
+func ParseSmbGetResellerWorkspaceBillingPeriodsResponse(rsp *http.Response) (*SmbGetResellerWorkspaceBillingPeriodsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbGetResellerWorkspaceBillingPeriodsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionResellerWorkspaceBillingPeriods
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -234866,6 +236366,39 @@ func ParseSmbResellerRemoveWorkspaceMemberResponse(rsp *http.Response) (*SmbRese
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ReceptionResellerWorkspaceTeamResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSmbGetResellerWorkspaceUsageResponse parses an HTTP response from a SmbGetResellerWorkspaceUsageWithResponse call
+func ParseSmbGetResellerWorkspaceUsageResponse(rsp *http.Response) (*SmbGetResellerWorkspaceUsageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SmbGetResellerWorkspaceUsageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ResellerWorkspaceUsage
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

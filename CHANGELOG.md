@@ -2,6 +2,18 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.27.1, 2026-12-11
+
+- Adds reseller usage and billing period methods on `Client`: `SmbGetResellerWorkspaceUsage`, `SmbListResellerWorkspacesUsage`, `SmbGetResellerWorkspaceBillingPeriods` and `SmbListResellerWorkspacesBillingPeriods`. Each has a `WithResponse` variant on `ClientWithResponses`, plus `Params`, `Response`, `New...Request` and `Parse...Response` identifiers. They are also added to `ClientInterface` and `ClientWithResponsesInterface`.
+- Adds the usage types `ResellerWorkspaceUsage`, `ResellerWorkspacesUsageResponse`, `ResellerChannelUsage`, `ResellerChannelPoolAllowance`, `ResellerChannelPoolCounter`, `ResellerLLMTokenUsage`, `ResellerPeriodCounters`, `ResellerPeriodTier` and `ResellerReceptionistUsage`, and the billing types `ReceptionResellerBillingPeriod`, `ReceptionResellerWorkspaceBillingPeriods`, `ReceptionResellerWorkspacesBillingPeriodsResponse`, `ReceptionGrantReason` and `LLMChargeType`.
+- Adds voice changer fields `VoiceChangerMode`, `TargetAccent`, `AccentStrength`, `CadenceStrength`, `MelodyStrength` and `PitchShiftSemitones` to `BodyVoiceChangerV1VoiceChangerVoiceIdPost` and `BodyVoiceChangerStreamingV1VoiceChangerVoiceIdStreamPost`, with their `VoiceChangerMode` and `TargetAccent` enums.
+- Adds `PostCallWebhooks` to `ConversationHistoryMetadataCommonModel`, with `PostCallWebhookDelivery` and the `PostCallWebhookDeliveryStatus` and `PostCallWebhookDeliveryReason` enums.
+- Adds `UpstreamAuth` to `SpeechEngineResponse`, with `SpeechEngineUpstreamAuthConfig` and `SpeechEnginePublicJwk`.
+- Adds `IncludeSourceUrls` to `RagConfigInput`, `RagConfigOutput`, `RagConfigWorkflowOverrideInput` and `RagConfigWorkflowOverrideOutput`.
+- Adds `Language` to `ConversationTurnMetrics`.
+- Adds six `AuditActivityName` values for ElevenAI account creation and meeting publishing, sharing and access changes, such as `AuditActivityNameElevenAIMeetingPublished`.
+- Raises the Go toolchain from 1.26.11 to 1.26.12 in `go.mod` and `Dockerfile.dev`, so a build needs Go 1.26.12 or newer.
+
 ## v0.27.0, 2026-12-10
 
 - Breaking: removes `DeleteTicket` from `Client` and `ClientInterface`, `DeleteTicketWithResponse` from `ClientWithResponses` and `ClientWithResponsesInterface`, and the `DeleteTicketParams`, `DeleteTicketResponse`, `NewDeleteTicketRequest` and `ParseDeleteTicketResponse` identifiers.
