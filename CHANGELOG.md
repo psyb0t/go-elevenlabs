@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.27.2, 2026-12-12
+
+- Adds the guardrail types `HumanVoiceGuardrail` and `SyntheticVoiceGuardrail`, the `HumanVoice` and `SyntheticVoice` fields on `GuardrailsV1Input` and `GuardrailsV1Output`, and the `GuardrailTypeHumanVoice` and `GuardrailTypeSyntheticVoice` values, accepted by `Valid`.
+- Adds `GainDb` to `SupportedVoice`, `TTSConversationalConfigInput`, `TTSConversationalConfigOutput`, `TTSConversationalConfigOverride`, `TTSConversationalConfigOverrideConfig`, `TTSConversationalConfigWorkflowOverrideInput` and `TTSConversationalConfigWorkflowOverrideOutput`.
+- Adds `SkipIfMissing` to `AllowedValues`. When true, the guard applies only if the dynamic variable is set.
+- Adds `Priority` to `BodyCreateDubbingProjectV1DubbingProjectPost`, a queue priority from 0 to 9.
+- Updates the docs for `AllowedValues.DynamicVariable`: it can now resolve to a single value as well as a list.
+
 ## v0.27.1, 2026-12-11
 
 - Adds reseller usage and billing period methods on `Client`: `SmbGetResellerWorkspaceUsage`, `SmbListResellerWorkspacesUsage`, `SmbGetResellerWorkspaceBillingPeriods` and `SmbListResellerWorkspacesBillingPeriods`. Each has a `WithResponse` variant on `ClientWithResponses`, plus `Params`, `Response`, `New...Request` and `Parse...Response` identifiers. They are also added to `ClientInterface` and `ClientWithResponsesInterface`.

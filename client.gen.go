@@ -11013,6 +11013,7 @@ const (
 	GuardrailTypeHarassmentThreatening GuardrailType = "harassment_threatening"
 	GuardrailTypeHate                  GuardrailType = "hate"
 	GuardrailTypeHateThreatening       GuardrailType = "hate_threatening"
+	GuardrailTypeHumanVoice            GuardrailType = "human_voice"
 	GuardrailTypeMedicalAndLegal       GuardrailType = "medical_and_legal"
 	GuardrailTypeProfanity             GuardrailType = "profanity"
 	GuardrailTypePromptInjection       GuardrailType = "prompt_injection"
@@ -11022,6 +11023,7 @@ const (
 	GuardrailTypeSelfHarmIntent        GuardrailType = "self_harm_intent"
 	GuardrailTypeSexual                GuardrailType = "sexual"
 	GuardrailTypeSexualMinors          GuardrailType = "sexual_minors"
+	GuardrailTypeSyntheticVoice        GuardrailType = "synthetic_voice"
 	GuardrailTypeViolence              GuardrailType = "violence"
 	GuardrailTypeViolenceGraphic       GuardrailType = "violence_graphic"
 )
@@ -11041,6 +11043,8 @@ func (e GuardrailType) Valid() bool {
 		return true
 	case GuardrailTypeHateThreatening:
 		return true
+	case GuardrailTypeHumanVoice:
+		return true
 	case GuardrailTypeMedicalAndLegal:
 		return true
 	case GuardrailTypeProfanity:
@@ -11058,6 +11062,8 @@ func (e GuardrailType) Valid() bool {
 	case GuardrailTypeSexual:
 		return true
 	case GuardrailTypeSexualMinors:
+		return true
+	case GuardrailTypeSyntheticVoice:
 		return true
 	case GuardrailTypeViolence:
 		return true
@@ -28083,8 +28089,11 @@ type AllowedOutputFormats string
 
 // AllowedValues defines model for AllowedValues.
 type AllowedValues struct {
-	// DynamicVariable Name of a dynamic variable that must resolve to a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a list.
+	// DynamicVariable Name of a dynamic variable that must resolve to a single permitted value, e.g. "ws_alpha", or a JSON array of permitted values, e.g. ["ws_alpha", "ws_beta"]. System variables work only if they resolve to a value or a list.
 	DynamicVariable string `json:"dynamic_variable"`
+
+	// SkipIfMissing If true, the guard applies only when the dynamic variable is set; when it is missing, the LLM-provided value is accepted. If false, a missing variable rejects the call.
+	SkipIfMissing *bool `json:"skip_if_missing,omitempty"`
 }
 
 // AllowlistItem defines model for AllowlistItem.
@@ -28178,7 +28187,7 @@ type AnalysisProperty struct {
 	// AllowedValues Server-side rejection guard for an LLM-provided value: the runtime rejects any value outside the permitted set this object names, and the set is not advertised to the LLM as an enum. Only supported when the value source is `description`; combining it with dynamic_variable, is_system_provided, constant_value, or is_omitted is rejected.
 	AllowedValues *AllowedValues `json:"allowed_values,omitempty"`
 
-	// AllowedValuesDynamicVariable DEPRECATED: use `allowed_values` instead. When set, the LLM provides the value but the runtime rejects any value not present in the list held by this dynamic variable (must be a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
+	// AllowedValuesDynamicVariable DEPRECATED: use `allowed_values` instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AllowedValuesDynamicVariable *string `json:"allowed_values_dynamic_variable,omitempty"`
 
@@ -29750,6 +29759,9 @@ type BodyCreateDubbingProjectV1DubbingProjectPost struct {
 
 	// ModelId Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
 	ModelId *BodyCreateDubbingProjectV1DubbingProjectPost_ModelId `json:"model_id,omitempty"`
+
+	// Priority Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
+	Priority *int `json:"priority,omitempty"`
 
 	// Reference Optional free-form string (at most 500 characters) to identify the project on your end. Stored and echoed back verbatim; it does not affect the dub.
 	Reference *string `json:"reference,omitempty"`
@@ -37078,7 +37090,7 @@ type DataCollectionValueSchema struct {
 	// AllowedValues Server-side rejection guard for an LLM-provided value: the runtime rejects any value outside the permitted set this object names, and the set is not advertised to the LLM as an enum. Only supported when the value source is `description`; combining it with dynamic_variable, is_system_provided, constant_value, or is_omitted is rejected.
 	AllowedValues *AllowedValues `json:"allowed_values,omitempty"`
 
-	// AllowedValuesDynamicVariable DEPRECATED: use `allowed_values` instead. When set, the LLM provides the value but the runtime rejects any value not present in the list held by this dynamic variable (must be a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
+	// AllowedValuesDynamicVariable DEPRECATED: use `allowed_values` instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AllowedValuesDynamicVariable *string `json:"allowed_values_dynamic_variable,omitempty"`
 
@@ -41167,11 +41179,17 @@ type GuardrailsV1Input struct {
 	Content *ContentGuardrailInput `json:"content,omitempty"`
 
 	// Custom Container for custom guardrails, matching ModerationGuardrail pattern
-	Custom          *CustomGuardrailInput     `json:"custom,omitempty"`
-	Focus           *FocusGuardrail           `json:"focus,omitempty"`
+	Custom *CustomGuardrailInput `json:"custom,omitempty"`
+	Focus  *FocusGuardrail       `json:"focus,omitempty"`
+
+	// HumanVoice Flags caller audio as human. There is no configurable trigger action.
+	HumanVoice      *HumanVoiceGuardrail      `json:"human_voice,omitempty"`
 	Moderation      *ModerationGuardrailInput `json:"moderation,omitempty"`
 	PromptInjection *PromptInjectionGuardrail `json:"prompt_injection,omitempty"`
-	Version         *GuardrailsV1InputVersion `json:"version,omitempty"`
+
+	// SyntheticVoice Flags caller audio as synthetic. There is no configurable trigger action.
+	SyntheticVoice *SyntheticVoiceGuardrail  `json:"synthetic_voice,omitempty"`
+	Version        *GuardrailsV1InputVersion `json:"version,omitempty"`
 }
 
 // GuardrailsV1InputVersion defines model for GuardrailsV1Input.Version.
@@ -41182,11 +41200,17 @@ type GuardrailsV1Output struct {
 	Content *ContentGuardrailOutput `json:"content,omitempty"`
 
 	// Custom Container for custom guardrails, matching ModerationGuardrail pattern
-	Custom          *CustomGuardrailOutput     `json:"custom,omitempty"`
-	Focus           *FocusGuardrail            `json:"focus,omitempty"`
+	Custom *CustomGuardrailOutput `json:"custom,omitempty"`
+	Focus  *FocusGuardrail        `json:"focus,omitempty"`
+
+	// HumanVoice Flags caller audio as human. There is no configurable trigger action.
+	HumanVoice      *HumanVoiceGuardrail       `json:"human_voice,omitempty"`
 	Moderation      *ModerationGuardrailOutput `json:"moderation,omitempty"`
 	PromptInjection *PromptInjectionGuardrail  `json:"prompt_injection,omitempty"`
-	Version         *GuardrailsV1OutputVersion `json:"version,omitempty"`
+
+	// SyntheticVoice Flags caller audio as synthetic. There is no configurable trigger action.
+	SyntheticVoice *SyntheticVoiceGuardrail   `json:"synthetic_voice,omitempty"`
+	Version        *GuardrailsV1OutputVersion `json:"version,omitempty"`
 }
 
 // GuardrailsV1OutputVersion defines model for GuardrailsV1Output.Version.
@@ -41306,6 +41330,11 @@ type HttpRequestModel struct {
 
 	// XForwardedFor X-Forwarded-For header as a list
 	XForwardedFor *[]string `json:"x_forwarded_for,omitempty"`
+}
+
+// HumanVoiceGuardrail Flags caller audio as human. There is no configurable trigger action.
+type HumanVoiceGuardrail struct {
+	IsEnabled *bool `json:"is_enabled,omitempty"`
 }
 
 // Icon An optionally-sized icon for display in a user interface (2025-11-25+).
@@ -42692,7 +42721,7 @@ type LiteralJsonSchemaProperty struct {
 	// AllowedValues Server-side rejection guard for an LLM-provided value: the runtime rejects any value outside the permitted set this object names, and the set is not advertised to the LLM as an enum. Only supported when the value source is `description`; combining it with dynamic_variable, is_system_provided, constant_value, or is_omitted is rejected.
 	AllowedValues *AllowedValues `json:"allowed_values,omitempty"`
 
-	// AllowedValuesDynamicVariable DEPRECATED: use `allowed_values` instead. When set, the LLM provides the value but the runtime rejects any value not present in the list held by this dynamic variable (must be a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
+	// AllowedValuesDynamicVariable DEPRECATED: use `allowed_values` instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	AllowedValuesDynamicVariable *string `json:"allowed_values_dynamic_variable,omitempty"`
 
@@ -52300,6 +52329,7 @@ type SupportedLang = string
 type SupportedVoice struct {
 	CloneStrength            *float32                     `json:"clone_strength,omitempty"`
 	Description              *string                      `json:"description,omitempty"`
+	GainDb                   *float32                     `json:"gain_db,omitempty"`
 	Label                    string                       `json:"label"`
 	Language                 *string                      `json:"language,omitempty"`
 	ModelFamily              *TTSModelFamily              `json:"model_family,omitempty"`
@@ -52329,6 +52359,11 @@ type SyncSlackRequestersResponse struct {
 	CreatedCount  int `json:"created_count"`
 	ExistingCount int `json:"existing_count"`
 	SkippedCount  int `json:"skipped_count"`
+}
+
+// SyntheticVoiceGuardrail Flags caller audio as synthetic. There is no configurable trigger action.
+type SyntheticVoiceGuardrail struct {
+	IsEnabled *bool `json:"is_enabled,omitempty"`
 }
 
 // SystemDataCollectionId defines model for SystemDataCollectionId.
@@ -52454,6 +52489,9 @@ type TTSConversationalConfigInput struct {
 	// ExpressiveMode When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.
 	ExpressiveMode *bool `json:"expressive_mode,omitempty"`
 
+	// GainDb The gain in dB for generated speech
+	GainDb *float32 `json:"gain_db,omitempty"`
+
 	// ModelId The model to use for TTS
 	ModelId *TTSConversationalModel `json:"model_id,omitempty"`
 
@@ -52503,6 +52541,9 @@ type TTSConversationalConfigOutput struct {
 	// ExpressiveMode When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.
 	ExpressiveMode *bool `json:"expressive_mode,omitempty"`
 
+	// GainDb The gain in dB for generated speech
+	GainDb *float32 `json:"gain_db,omitempty"`
+
 	// ModelId The model to use for TTS
 	ModelId *TTSConversationalModel `json:"model_id,omitempty"`
 
@@ -52540,6 +52581,9 @@ type TTSConversationalConfigOverride struct {
 	// CloneStrength The clone strength for generated speech
 	CloneStrength *float32 `json:"clone_strength,omitempty"`
 
+	// GainDb The gain in dB for generated speech
+	GainDb *float32 `json:"gain_db,omitempty"`
+
 	// ModelId The model to use for TTS
 	ModelId *TTSConversationalModel `json:"model_id,omitempty"`
 
@@ -52566,6 +52610,9 @@ type TTSConversationalConfigOverride struct {
 type TTSConversationalConfigOverrideConfig struct {
 	// CloneStrength Whether to allow overriding the clone_strength field.
 	CloneStrength *bool `json:"clone_strength,omitempty"`
+
+	// GainDb Whether to allow overriding the gain_db field.
+	GainDb *bool `json:"gain_db,omitempty"`
 
 	// ModelId Whether to allow overriding the model_id field.
 	ModelId *bool `json:"model_id,omitempty"`
@@ -52605,6 +52652,9 @@ type TTSConversationalConfigWorkflowOverrideInput struct {
 
 	// ExpressiveMode When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.
 	ExpressiveMode *bool `json:"expressive_mode,omitempty"`
+
+	// GainDb The gain in dB for generated speech
+	GainDb *float32 `json:"gain_db,omitempty"`
 
 	// ModelId The model to use for TTS
 	ModelId *TTSConversationalModel `json:"model_id,omitempty"`
@@ -52653,6 +52703,9 @@ type TTSConversationalConfigWorkflowOverrideOutput struct {
 
 	// ExpressiveMode When enabled, applies expressive audio tags prompt. Automatically disabled for non-v3 models.
 	ExpressiveMode *bool `json:"expressive_mode,omitempty"`
+
+	// GainDb The gain in dB for generated speech
+	GainDb *float32 `json:"gain_db,omitempty"`
 
 	// ModelId The model to use for TTS
 	ModelId *TTSConversationalModel `json:"model_id,omitempty"`
