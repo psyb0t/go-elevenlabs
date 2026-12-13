@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.27.3, 2026-12-13
+
+- Updates the docs for `RemoveProcedureRoute` and `RemoveProcedureRouteWithResponse` on `Client`, `ClientWithResponses`, `ClientInterface` and `ClientWithResponsesInterface`. The call is rejected if a procedure that stays on the branch still references a removed one.
+
 ## v0.27.2, 2026-12-12
 
 - Adds the guardrail types `HumanVoiceGuardrail` and `SyntheticVoiceGuardrail`, the `HumanVoice` and `SyntheticVoice` fields on `GuardrailsV1Input` and `GuardrailsV1Output`, and the `GuardrailTypeHumanVoice` and `GuardrailTypeSyntheticVoice` values, accepted by `Valid`.

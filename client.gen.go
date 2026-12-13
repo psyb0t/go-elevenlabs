@@ -108160,7 +108160,7 @@ type ClientInterface interface {
 
 	// RemoveProcedureRoute Remove Procedure
 	//
-	// Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+	// Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
 	//
 	// Corresponds with DELETE /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id} (the `RemoveProcedureRoute` operationId).
 	RemoveProcedureRoute(ctx context.Context, agentId string, branchId string, procedureId string, params *RemoveProcedureRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -115792,7 +115792,7 @@ func (c *Client) CompileProceduresRoute(ctx context.Context, agentId string, bra
 
 // RemoveProcedureRoute Remove Procedure
 //
-// Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+// Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
 //
 // Corresponds with DELETE /v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id} (the `RemoveProcedureRoute` operationId).
 func (c *Client) RemoveProcedureRoute(ctx context.Context, agentId string, branchId string, procedureId string, params *RemoveProcedureRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -173113,7 +173113,7 @@ type ClientWithResponsesInterface interface {
 
 	// RemoveProcedureRouteWithResponse Remove Procedure
 	//
-	// Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+	// Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -209830,7 +209830,7 @@ func (c *ClientWithResponses) CompileProceduresRouteWithResponse(ctx context.Con
 
 // RemoveProcedureRouteWithResponse Remove Procedure
 //
-// Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree, rejected if any procedure outside the subtree hands off into it.
+// Remove a procedure from the agent's draft working set. Removing a folder cascades to its entire subtree. Rejected if a procedure that stays on the branch still references a removed one.
 //
 // Returns a wrapper object for the known response body format(s).
 //
