@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.28.0, 2026-12-15
+
+- Breaking: `CreateTicketRequest.Requester` is now an optional inline struct pointer. The `CreateTicketRequest_Requester` union type is removed, along with its `As`, `From`, `Merge`, `Discriminator`, `ValueByDiscriminator`, `MarshalJSON` and `UnmarshalJSON` methods.
+- Breaking: `GetTicketResponse.Requester` and `TicketListItemResponse.Requester` are now `*TicketRequesterResponse`, and `TicketEventRequesterAuthorResponse.Id` is now `*string`.
+- Adds `TicketEventThirdPartyAuthorResponse`, `TicketEventThirdPartyAuthorResponseType` and the `TicketEventThirdPartyAuthorResponseTypeThirdParty` value. Each ticket event `_Author` union gets `AsTicketEventThirdPartyAuthorResponse`, `FromTicketEventThirdPartyAuthorResponse` and `MergeTicketEventThirdPartyAuthorResponse`.
+- Adds the `dubbing_v2.5` model as `BodyCreateDubbingProjectV1DubbingProjectPostModelId0DubbingV25`. It is now the default dubbing model.
+- Adds `VoiceDesignRequestModelModelIdElevenTtvV4`, the `VoiceRemixRequestModelModelId` type with `VoiceRemixRequestModelModelIdElevenTtvV3` and `VoiceRemixRequestModelModelIdElevenTtvV4`, and the `ModelId` field on `VoiceRemixRequestModel`.
+- Adds `FinetuneId` and `FinetuneStrength` to `BodyVideoToMusicV1MusicVideoToMusicPost`.
+- Adds `Metadata` to `ResellerWorkspaceUsage` and `ReceptionResellerWorkspaceBillingPeriods`, and `Model` to `ResellerLLMTokenUsage`.
+- Adds `FollowUpToolId` to `VoicemailDetectionToolConfig`.
+
 ## v0.27.3, 2026-12-13
 
 - Updates the docs for `RemoveProcedureRoute` and `RemoveProcedureRouteWithResponse` on `Client`, `ClientWithResponses`, `ClientInterface` and `ClientWithResponsesInterface`. The call is rejected if a procedure that stays on the branch still references a removed one.

@@ -2988,8 +2988,9 @@ func (e BodyComposeMusicWithADetailedResponseV1MusicDetailedPostModelStylePrefix
 
 // Defines values for BodyCreateDubbingProjectV1DubbingProjectPostModelId0.
 const (
-	BodyCreateDubbingProjectV1DubbingProjectPostModelId0DubbingV1 BodyCreateDubbingProjectV1DubbingProjectPostModelId0 = "dubbing_v1"
-	BodyCreateDubbingProjectV1DubbingProjectPostModelId0DubbingV2 BodyCreateDubbingProjectV1DubbingProjectPostModelId0 = "dubbing_v2"
+	BodyCreateDubbingProjectV1DubbingProjectPostModelId0DubbingV1  BodyCreateDubbingProjectV1DubbingProjectPostModelId0 = "dubbing_v1"
+	BodyCreateDubbingProjectV1DubbingProjectPostModelId0DubbingV2  BodyCreateDubbingProjectV1DubbingProjectPostModelId0 = "dubbing_v2"
+	BodyCreateDubbingProjectV1DubbingProjectPostModelId0DubbingV25 BodyCreateDubbingProjectV1DubbingProjectPostModelId0 = "dubbing_v2.5"
 )
 
 // Valid indicates whether the value is a known member of the BodyCreateDubbingProjectV1DubbingProjectPostModelId0 enum.
@@ -2998,6 +2999,8 @@ func (e BodyCreateDubbingProjectV1DubbingProjectPostModelId0) Valid() bool {
 	case BodyCreateDubbingProjectV1DubbingProjectPostModelId0DubbingV1:
 		return true
 	case BodyCreateDubbingProjectV1DubbingProjectPostModelId0DubbingV2:
+		return true
+	case BodyCreateDubbingProjectV1DubbingProjectPostModelId0DubbingV25:
 		return true
 	default:
 		return false
@@ -19858,6 +19861,21 @@ func (e TicketEventRequesterAuthorResponseType) Valid() bool {
 	}
 }
 
+// Defines values for TicketEventThirdPartyAuthorResponseType.
+const (
+	TicketEventThirdPartyAuthorResponseTypeThirdParty TicketEventThirdPartyAuthorResponseType = "third_party"
+)
+
+// Valid indicates whether the value is a known member of the TicketEventThirdPartyAuthorResponseType enum.
+func (e TicketEventThirdPartyAuthorResponseType) Valid() bool {
+	switch e {
+	case TicketEventThirdPartyAuthorResponseTypeThirdParty:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TicketEventVisibility.
 const (
 	TicketEventVisibilityInternal TicketEventVisibility = "internal"
@@ -22487,6 +22505,7 @@ func (e VideoSchemaType) Valid() bool {
 const (
 	VoiceDesignRequestModelModelIdElevenMultilingualTtvV2 VoiceDesignRequestModelModelId = "eleven_multilingual_ttv_v2"
 	VoiceDesignRequestModelModelIdElevenTtvV3             VoiceDesignRequestModelModelId = "eleven_ttv_v3"
+	VoiceDesignRequestModelModelIdElevenTtvV4             VoiceDesignRequestModelModelId = "eleven_ttv_v4"
 )
 
 // Valid indicates whether the value is a known member of the VoiceDesignRequestModelModelId enum.
@@ -22495,6 +22514,8 @@ func (e VoiceDesignRequestModelModelId) Valid() bool {
 	case VoiceDesignRequestModelModelIdElevenMultilingualTtvV2:
 		return true
 	case VoiceDesignRequestModelModelIdElevenTtvV3:
+		return true
+	case VoiceDesignRequestModelModelIdElevenTtvV4:
 		return true
 	default:
 		return false
@@ -22540,6 +22561,24 @@ const (
 func (e VoiceReferenceType) Valid() bool {
 	switch e {
 	case VoiceReferenceTypeVoice:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceRemixRequestModelModelId.
+const (
+	VoiceRemixRequestModelModelIdElevenTtvV3 VoiceRemixRequestModelModelId = "eleven_ttv_v3"
+	VoiceRemixRequestModelModelIdElevenTtvV4 VoiceRemixRequestModelModelId = "eleven_ttv_v4"
+)
+
+// Valid indicates whether the value is a known member of the VoiceRemixRequestModelModelId enum.
+func (e VoiceRemixRequestModelModelId) Valid() bool {
+	switch e {
+	case VoiceRemixRequestModelModelIdElevenTtvV3:
+		return true
+	case VoiceRemixRequestModelModelIdElevenTtvV4:
 		return true
 	default:
 		return false
@@ -29757,7 +29796,7 @@ type BodyCreateDubbingProjectV1DubbingProjectPost struct {
 	// Keyterms Key terms to bias transcription and translation toward (for example, product or brand names). At most 1,000 terms; each term at most 50 characters and 5 words; the characters `<>{}[]\` are not allowed. Terms are trimmed and deduplicated. Repeat the field once per term, or pass a single JSON array.
 	Keyterms *[]string `json:"keyterms,omitempty"`
 
-	// ModelId Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
+	// ModelId Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
 	ModelId *BodyCreateDubbingProjectV1DubbingProjectPost_ModelId `json:"model_id,omitempty"`
 
 	// Priority Queue priority of this project, from 0 (lowest, the default) to 9 (highest). When your workspace has more dubbing work waiting than its concurrency limit allows, waiting work from higher-priority projects on the same model starts first; work of equal priority starts in the order it was submitted. It only reorders your own waiting work (shared by all workspaces under one consolidated billing account), and does not affect work already running, cost, or your place relative to other accounts.
@@ -29788,7 +29827,7 @@ type BodyCreateDubbingProjectV1DubbingProjectPostModelId0 string
 // BodyCreateDubbingProjectV1DubbingProjectPostModelId1 defines model for BodyCreateDubbingProjectV1DubbingProjectPost.ModelId.1.
 type BodyCreateDubbingProjectV1DubbingProjectPostModelId1 = string
 
-// BodyCreateDubbingProjectV1DubbingProjectPost_ModelId Dubbing model (`dubbing_v1` or `dubbing_v2`) every language target of this project is dubbed with. Defaults to `dubbing_v2`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
+// BodyCreateDubbingProjectV1DubbingProjectPost_ModelId Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
 type BodyCreateDubbingProjectV1DubbingProjectPost_ModelId struct {
 	union json.RawMessage
 }
@@ -32024,6 +32063,12 @@ type BodyVideoToMusicV1MusicVideoToMusicPost struct {
 	// Description Optional text description of the music you want. A maximum of 4100 characters is allowed.
 	Description *string `json:"description,omitempty"`
 
+	// FinetuneId The ID of the finetune to use for the generation
+	FinetuneId *string `json:"finetune_id,omitempty"`
+
+	// FinetuneStrength How strongly the finetune influences the generation, where 1 is the strongest..
+	FinetuneStrength *float32 `json:"finetune_strength,omitempty"`
+
 	// ModelId The model to use for the generation.
 	ModelId *MusicModelID `json:"model_id,omitempty"`
 
@@ -32890,7 +32935,7 @@ type BuiltInToolsInput struct {
 	// UpdateState The update state tool
 	UpdateState *SystemToolConfigInput `json:"update_state,omitempty"`
 
-	// VoicemailDetection The voicemail detection tool
+	// VoicemailDetection The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
 	VoicemailDetection *SystemToolConfigInput `json:"voicemail_detection,omitempty"`
 }
 
@@ -32920,7 +32965,7 @@ type BuiltInToolsOutput struct {
 	// UpdateState The update state tool
 	UpdateState *SystemToolConfigOutput `json:"update_state,omitempty"`
 
-	// VoicemailDetection The voicemail detection tool
+	// VoicemailDetection The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
 	VoicemailDetection *SystemToolConfigOutput `json:"voicemail_detection,omitempty"`
 }
 
@@ -32947,7 +32992,7 @@ type BuiltInToolsWorkflowOverrideInput struct {
 	// UpdateState The update state tool
 	UpdateState *SystemToolConfigInput `json:"update_state,omitempty"`
 
-	// VoicemailDetection The voicemail detection tool
+	// VoicemailDetection The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
 	VoicemailDetection *SystemToolConfigInput `json:"voicemail_detection,omitempty"`
 }
 
@@ -32974,7 +33019,7 @@ type BuiltInToolsWorkflowOverrideOutput struct {
 	// UpdateState The update state tool
 	UpdateState *SystemToolConfigOutput `json:"update_state,omitempty"`
 
-	// VoicemailDetection The voicemail detection tool
+	// VoicemailDetection The voicemail detection tool ends the call when voicemail is detected. It can leave a spoken message before hanging up, run a saved tool after the call ends, or do both.
 	VoicemailDetection *SystemToolConfigOutput `json:"voicemail_detection,omitempty"`
 }
 
@@ -36643,12 +36688,14 @@ type CreateTicketRequest struct {
 	Assignee *struct {
 		union json.RawMessage
 	} `json:"assignee,omitempty"`
-	Author             CreateTicketRequest_Author    `json:"author"`
-	DeadlineAtUnixSecs *int                          `json:"deadline_at_unix_secs,omitempty"`
-	Description        *string                       `json:"description,omitempty"`
-	Priority           *TicketPriority               `json:"priority,omitempty"`
-	Requester          CreateTicketRequest_Requester `json:"requester"`
-	SecondaryAssignee  *struct {
+	Author             CreateTicketRequest_Author `json:"author"`
+	DeadlineAtUnixSecs *int                       `json:"deadline_at_unix_secs,omitempty"`
+	Description        *string                    `json:"description,omitempty"`
+	Priority           *TicketPriority            `json:"priority,omitempty"`
+	Requester          *struct {
+		union json.RawMessage
+	} `json:"requester"`
+	SecondaryAssignee *struct {
 		union json.RawMessage
 	} `json:"secondary_assignee,omitempty"`
 	Subject     string                     `json:"subject"`
@@ -36658,11 +36705,6 @@ type CreateTicketRequest struct {
 
 // CreateTicketRequest_Author defines model for CreateTicketRequest.Author.
 type CreateTicketRequest_Author struct {
-	union json.RawMessage
-}
-
-// CreateTicketRequest_Requester defines model for CreateTicketRequest.Requester.
-type CreateTicketRequest_Requester struct {
 	union json.RawMessage
 }
 
@@ -40987,7 +41029,7 @@ type GetTicketResponse struct {
 	Events             []GetTicketResponse_Events_Item `json:"events"`
 	Id                 string                          `json:"id"`
 	Priority           *TicketPriority                 `json:"priority"`
-	Requester          TicketRequesterResponse         `json:"requester"`
+	Requester          *TicketRequesterResponse        `json:"requester"`
 	SecondaryAssignee  *struct {
 		union json.RawMessage
 	} `json:"secondary_assignee"`
@@ -48682,6 +48724,9 @@ type ReceptionResellerBillingPeriod struct {
 type ReceptionResellerWorkspaceBillingPeriods struct {
 	BusinessName string `json:"business_name"`
 
+	// Metadata Your own key-value pairs for the workspace.
+	Metadata *map[string]string `json:"metadata,omitempty"`
+
 	// Periods Closed periods, newest first.
 	Periods     []ReceptionResellerBillingPeriod `json:"periods"`
 	WorkspaceId string                           `json:"workspace_id"`
@@ -49846,7 +49891,10 @@ type ResellerInvoicesResponse struct {
 type ResellerLLMTokenUsage struct {
 	ChargeType LLMChargeType `json:"charge_type"`
 
-	// Quantity Tokens, summed across models.
+	// Model The LLM, as on your usage invoice; null for resellers not billed per model.
+	Model *LLM `json:"model"`
+
+	// Quantity Tokens.
 	Quantity float32 `json:"quantity"`
 }
 
@@ -50167,6 +50215,9 @@ type ResellerWorkspaceUsage struct {
 	BusinessName string                  `json:"business_name"`
 	Channels     []ResellerChannelUsage  `json:"channels"`
 	LlmTokens    []ResellerLLMTokenUsage `json:"llm_tokens"`
+
+	// Metadata Your own key-value pairs for the workspace.
+	Metadata *map[string]string `json:"metadata,omitempty"`
 
 	// PhoneNumbers Numbers assigned to the business's receptionists now.
 	PhoneNumbers []string `json:"phone_numbers"`
@@ -51809,7 +51860,7 @@ type StartProcedureToolResultSuccessModelStatus string
 
 // StartSpeakerSeparationResponseModel defines model for StartSpeakerSeparationResponseModel.
 type StartSpeakerSeparationResponseModel struct {
-	// Status The status of the start speaker seperation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
+	// Status The status of the start speaker separation request. If the request was successful, the status will be 'ok'. Otherwise an error message with status 500 will be returned.
 	Status string `json:"status"`
 }
 
@@ -53656,13 +53707,26 @@ type TicketEventRequesterAuthorResponse struct {
 	Email     *string                                `json:"email"`
 	FirstName *string                                `json:"first_name"`
 	FullName  *string                                `json:"full_name"`
-	Id        string                                 `json:"id"`
+	Id        *string                                `json:"id"`
 	LastName  *string                                `json:"last_name"`
 	Type      TicketEventRequesterAuthorResponseType `json:"type"`
 }
 
 // TicketEventRequesterAuthorResponseType defines model for TicketEventRequesterAuthorResponse.Type.
 type TicketEventRequesterAuthorResponseType string
+
+// TicketEventThirdPartyAuthorResponse defines model for TicketEventThirdPartyAuthorResponse.
+type TicketEventThirdPartyAuthorResponse struct {
+	Email     *string                                 `json:"email"`
+	FirstName *string                                 `json:"first_name"`
+	FullName  *string                                 `json:"full_name"`
+	Id        string                                  `json:"id"`
+	LastName  *string                                 `json:"last_name"`
+	Type      TicketEventThirdPartyAuthorResponseType `json:"type"`
+}
+
+// TicketEventThirdPartyAuthorResponseType defines model for TicketEventThirdPartyAuthorResponse.Type.
+type TicketEventThirdPartyAuthorResponseType string
 
 // TicketEventVisibility defines model for TicketEventVisibility.
 type TicketEventVisibility string
@@ -53700,11 +53764,11 @@ type TicketListItemResponse struct {
 	Assignee *struct {
 		union json.RawMessage
 	} `json:"assignee"`
-	CreatedAtUnixSecs  int                     `json:"created_at_unix_secs"`
-	DeadlineAtUnixSecs *int                    `json:"deadline_at_unix_secs"`
-	Id                 string                  `json:"id"`
-	Priority           *TicketPriority         `json:"priority"`
-	Requester          TicketRequesterResponse `json:"requester"`
+	CreatedAtUnixSecs  int                      `json:"created_at_unix_secs"`
+	DeadlineAtUnixSecs *int                     `json:"deadline_at_unix_secs"`
+	Id                 string                   `json:"id"`
+	Priority           *TicketPriority          `json:"priority"`
+	Requester          *TicketRequesterResponse `json:"requester"`
 	SecondaryAssignee  *struct {
 		union json.RawMessage
 	} `json:"secondary_assignee"`
@@ -56358,7 +56422,7 @@ type VoiceDesignRequestModel struct {
 	// Examples: 0.5
 	Loudness *float32 `json:"loudness,omitempty"`
 
-	// ModelId Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+	// ModelId Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
 	//
 	// Examples: eleven_multilingual_ttv_v2
 	ModelId *VoiceDesignRequestModelModelId `json:"model_id,omitempty"`
@@ -56412,7 +56476,7 @@ type VoiceDesignRequestModel struct {
 	VoiceDescription string `json:"voice_description"`
 }
 
-// VoiceDesignRequestModelModelId Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3.
+// VoiceDesignRequestModelModelId Model to use for the voice generation. Possible values: eleven_multilingual_ttv_v2, eleven_ttv_v3, eleven_ttv_v4.
 //
 // Examples: eleven_multilingual_ttv_v2
 type VoiceDesignRequestModelModelId string
@@ -56527,6 +56591,11 @@ type VoiceRemixRequestModel struct {
 	// Examples: 0.5
 	Loudness *float32 `json:"loudness,omitempty"`
 
+	// ModelId Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
+	//
+	// Examples: eleven_ttv_v3
+	ModelId *VoiceRemixRequestModelModelId `json:"model_id,omitempty"`
+
 	// PromptStrength Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
 	//
 	// Examples: 0.25
@@ -56562,6 +56631,11 @@ type VoiceRemixRequestModel struct {
 	// Examples: Make the voice have a higher pitch.
 	VoiceDescription string `json:"voice_description"`
 }
+
+// VoiceRemixRequestModelModelId Model to use for the remix. Possible values: eleven_ttv_v3, eleven_ttv_v4.
+//
+// Examples: eleven_ttv_v3
+type VoiceRemixRequestModelModelId string
 
 // VoiceResponseModel defines model for VoiceResponseModel.
 type VoiceResponseModel struct {
@@ -56922,12 +56996,13 @@ type VoiceVerificationResponseModel struct {
 	VerificationFailures []string `json:"verification_failures"`
 }
 
-// VoicemailDetectionToolConfig Allows the agent to detect when a voicemail system is encountered.
+// VoicemailDetectionToolConfig End the call when the agent detects a voicemail greeting instead of a human.
 //
-// This tool should be invoked by the LLM when it detects that the call has been
-// answered by a voicemail system rather than a human. If a voicemail message
-// is configured, it will be played; otherwise the call will end immediately.
+// The agent can leave a spoken message before hanging up, run a saved tool
+// after the call ends, do both, or do neither.
 type VoicemailDetectionToolConfig struct {
+	// FollowUpToolId ID of an existing workspace webhook, integration webhook, or code tool. Set this on the agent, not a workflow node. When voicemail is detected, the agent collects the tool's inputs and runs it after the call ends, even if no voicemail_message is set. For example, select a tool that sends the recipient a WhatsApp message. Set to null for no follow-up. The tool does not run in simulations or in workspaces that require PCI compliance.
+	FollowUpToolId *string                                     `json:"follow_up_tool_id,omitempty"`
 	SystemToolType *VoicemailDetectionToolConfigSystemToolType `json:"system_tool_type,omitempty"`
 
 	// VoicemailMessage Optional message to leave on voicemail when detected. If not provided, the call will end immediately when voicemail is detected. Supports dynamic variables (e.g., {{system__time}}, {{system__call_duration_secs}}, {{custom_variable}}).
@@ -58374,7 +58449,7 @@ type WidgetTextContents struct {
 	// MuteMicrophone ARIA label for the mute microphone button.
 	MuteMicrophone *string `json:"mute_microphone,omitempty"`
 
-	// NewCall Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order ot start the next one.
+	// NewCall Text and ARIA label for the new call button. Displayed when the caller already finished at least one call in order to start the next one.
 	NewCall *string `json:"new_call,omitempty"`
 
 	// NewMessage Label for the button that scrolls to one new message.
@@ -74636,143 +74711,6 @@ func (t CreateTicketRequest_Author) MarshalJSON() ([]byte, error) {
 }
 
 func (t *CreateTicketRequest_Author) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
-// AsTicketRequesterByUserIdRequest returns the union data inside the CreateTicketRequest_Requester as a TicketRequesterByUserIdRequest
-func (t CreateTicketRequest_Requester) AsTicketRequesterByUserIdRequest() (TicketRequesterByUserIdRequest, error) {
-	var body TicketRequesterByUserIdRequest
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromTicketRequesterByUserIdRequest overwrites any union data inside the CreateTicketRequest_Requester as the provided TicketRequesterByUserIdRequest
-func (t *CreateTicketRequest_Requester) FromTicketRequesterByUserIdRequest(v TicketRequesterByUserIdRequest) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"user_id"}`))
-	t.union = b
-	return err
-}
-
-// MergeTicketRequesterByUserIdRequest performs a merge with any union data inside the CreateTicketRequest_Requester, using the provided TicketRequesterByUserIdRequest
-func (t *CreateTicketRequest_Requester) MergeTicketRequesterByUserIdRequest(v TicketRequesterByUserIdRequest) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"user_id"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsTicketRequesterByEmailRequest returns the union data inside the CreateTicketRequest_Requester as a TicketRequesterByEmailRequest
-func (t CreateTicketRequest_Requester) AsTicketRequesterByEmailRequest() (TicketRequesterByEmailRequest, error) {
-	var body TicketRequesterByEmailRequest
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromTicketRequesterByEmailRequest overwrites any union data inside the CreateTicketRequest_Requester as the provided TicketRequesterByEmailRequest
-func (t *CreateTicketRequest_Requester) FromTicketRequesterByEmailRequest(v TicketRequesterByEmailRequest) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"email"}`))
-	t.union = b
-	return err
-}
-
-// MergeTicketRequesterByEmailRequest performs a merge with any union data inside the CreateTicketRequest_Requester, using the provided TicketRequesterByEmailRequest
-func (t *CreateTicketRequest_Requester) MergeTicketRequesterByEmailRequest(v TicketRequesterByEmailRequest) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"email"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsTicketRequesterBySlackRequest returns the union data inside the CreateTicketRequest_Requester as a TicketRequesterBySlackRequest
-func (t CreateTicketRequest_Requester) AsTicketRequesterBySlackRequest() (TicketRequesterBySlackRequest, error) {
-	var body TicketRequesterBySlackRequest
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromTicketRequesterBySlackRequest overwrites any union data inside the CreateTicketRequest_Requester as the provided TicketRequesterBySlackRequest
-func (t *CreateTicketRequest_Requester) FromTicketRequesterBySlackRequest(v TicketRequesterBySlackRequest) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"slack"}`))
-	t.union = b
-	return err
-}
-
-// MergeTicketRequesterBySlackRequest performs a merge with any union data inside the CreateTicketRequest_Requester, using the provided TicketRequesterBySlackRequest
-func (t *CreateTicketRequest_Requester) MergeTicketRequesterBySlackRequest(v TicketRequesterBySlackRequest) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"type":"slack"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t CreateTicketRequest_Requester) Discriminator() (string, error) {
-	var discriminator struct {
-		Discriminator string `json:"type"`
-	}
-	err := json.Unmarshal(t.union, &discriminator)
-	return discriminator.Discriminator, err
-}
-
-func (t CreateTicketRequest_Requester) ValueByDiscriminator() (interface{}, error) {
-	discriminator, err := t.Discriminator()
-	if err != nil {
-		return nil, err
-	}
-	switch discriminator {
-	case "email":
-		return t.AsTicketRequesterByEmailRequest()
-	case "slack":
-		return t.AsTicketRequesterBySlackRequest()
-	case "user_id":
-		return t.AsTicketRequesterByUserIdRequest()
-	default:
-		return nil, errors.New("unknown discriminator value: " + discriminator)
-	}
-}
-
-func (t CreateTicketRequest_Requester) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *CreateTicketRequest_Requester) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -96497,6 +96435,40 @@ func (t *TicketArchivedEventResponse_Author) MergeTicketEventRequesterAuthorResp
 	return err
 }
 
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketArchivedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketArchivedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketArchivedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketArchivedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketArchivedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketArchivedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsTicketEventAIAgentAuthorResponse returns the union data inside the TicketArchivedEventResponse_Author as a TicketEventAIAgentAuthorResponse
 func (t TicketArchivedEventResponse_Author) AsTicketEventAIAgentAuthorResponse() (TicketEventAIAgentAuthorResponse, error) {
 	var body TicketEventAIAgentAuthorResponse
@@ -96585,6 +96557,8 @@ func (t TicketArchivedEventResponse_Author) ValueByDiscriminator() (interface{},
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -96625,6 +96599,40 @@ func (t *TicketAssigneeChangedEventResponse_Author) MergeTicketEventRequesterAut
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketAssigneeChangedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketAssigneeChangedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketAssigneeChangedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketAssigneeChangedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketAssigneeChangedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketAssigneeChangedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -96722,6 +96730,8 @@ func (t TicketAssigneeChangedEventResponse_Author) ValueByDiscriminator() (inter
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -96762,6 +96772,40 @@ func (t *TicketCreatedEventResponse_Author) MergeTicketEventRequesterAuthorRespo
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketCreatedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketCreatedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketCreatedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketCreatedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketCreatedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketCreatedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -96859,6 +96903,8 @@ func (t TicketCreatedEventResponse_Author) ValueByDiscriminator() (interface{}, 
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -96899,6 +96945,40 @@ func (t *TicketDeadlineChangedEventResponse_Author) MergeTicketEventRequesterAut
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketDeadlineChangedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketDeadlineChangedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketDeadlineChangedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketDeadlineChangedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketDeadlineChangedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketDeadlineChangedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -96996,6 +97076,8 @@ func (t TicketDeadlineChangedEventResponse_Author) ValueByDiscriminator() (inter
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -97036,6 +97118,40 @@ func (t *TicketDeletedEventResponse_Author) MergeTicketEventRequesterAuthorRespo
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketDeletedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketDeletedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketDeletedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketDeletedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketDeletedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketDeletedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -97133,6 +97249,8 @@ func (t TicketDeletedEventResponse_Author) ValueByDiscriminator() (interface{}, 
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -97173,6 +97291,40 @@ func (t *TicketMessageEventResponse_Author) MergeTicketEventRequesterAuthorRespo
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketMessageEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketMessageEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketMessageEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketMessageEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketMessageEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketMessageEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -97270,6 +97422,8 @@ func (t TicketMessageEventResponse_Author) ValueByDiscriminator() (interface{}, 
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -97310,6 +97464,40 @@ func (t *TicketPriorityChangedEventResponse_Author) MergeTicketEventRequesterAut
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketPriorityChangedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketPriorityChangedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketPriorityChangedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketPriorityChangedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketPriorityChangedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketPriorityChangedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -97407,6 +97595,8 @@ func (t TicketPriorityChangedEventResponse_Author) ValueByDiscriminator() (inter
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -97447,6 +97637,40 @@ func (t *TicketSecondaryAssigneeChangedEventResponse_Author) MergeTicketEventReq
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketSecondaryAssigneeChangedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketSecondaryAssigneeChangedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketSecondaryAssigneeChangedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketSecondaryAssigneeChangedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketSecondaryAssigneeChangedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketSecondaryAssigneeChangedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -97544,6 +97768,8 @@ func (t TicketSecondaryAssigneeChangedEventResponse_Author) ValueByDiscriminator
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -97584,6 +97810,40 @@ func (t *TicketStatusChangedEventResponse_Author) MergeTicketEventRequesterAutho
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketStatusChangedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketStatusChangedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketStatusChangedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketStatusChangedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketStatusChangedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketStatusChangedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -97681,6 +97941,8 @@ func (t TicketStatusChangedEventResponse_Author) ValueByDiscriminator() (interfa
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -97721,6 +97983,40 @@ func (t *TicketSubjectChangedEventResponse_Author) MergeTicketEventRequesterAuth
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketSubjectChangedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketSubjectChangedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketSubjectChangedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketSubjectChangedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketSubjectChangedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketSubjectChangedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -97818,6 +98114,8 @@ func (t TicketSubjectChangedEventResponse_Author) ValueByDiscriminator() (interf
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -97858,6 +98156,40 @@ func (t *TicketSubscribersChangedEventResponse_Author) MergeTicketEventRequester
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketSubscribersChangedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketSubscribersChangedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketSubscribersChangedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketSubscribersChangedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketSubscribersChangedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketSubscribersChangedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -97955,6 +98287,8 @@ func (t TicketSubscribersChangedEventResponse_Author) ValueByDiscriminator() (in
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
@@ -97995,6 +98329,40 @@ func (t *TicketTagIdsChangedEventResponse_Author) MergeTicketEventRequesterAutho
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketTagIdsChangedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketTagIdsChangedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketTagIdsChangedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketTagIdsChangedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketTagIdsChangedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketTagIdsChangedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
 	if err != nil {
 		return err
 	}
@@ -98092,6 +98460,8 @@ func (t TicketTagIdsChangedEventResponse_Author) ValueByDiscriminator() (interfa
 		return t.AsTicketEventHumanAgentAuthorResponse()
 	case "requester":
 		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
 	default:
 		return nil, errors.New("unknown discriminator value: " + discriminator)
 	}
