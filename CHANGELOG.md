@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.28.1, 2026-12-16
+
+- Adds the `CampaignConversationTypeInbound` value, accepted by `CampaignConversationType.Valid`.
+- Adds `Campaign` (`*BatchCallingCampaignInformation`) to `ConversationHistoryMetadataCommonModel`.
+- Adds `IncludeBranches` to `GetToolDependentAgentsRouteParams`. `NewGetToolDependentAgentsRouteRequest` sends it as the `include_branches` query parameter. Set it to false for a faster response when only the agents are needed.
+
 ## v0.28.0, 2026-12-15
 
 - Breaking: `CreateTicketRequest.Requester` is now an optional inline struct pointer. The `CreateTicketRequest_Requester` union type is removed, along with its `As`, `From`, `Merge`, `Discriminator`, `ValueByDiscriminator`, `MarshalJSON` and `UnmarshalJSON` methods.

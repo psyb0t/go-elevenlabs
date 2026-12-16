@@ -4582,6 +4582,7 @@ func (e CallStatus) Valid() bool {
 // Defines values for CampaignConversationType.
 const (
 	CampaignConversationTypeCallback CampaignConversationType = "callback"
+	CampaignConversationTypeInbound  CampaignConversationType = "inbound"
 	CampaignConversationTypeInitial  CampaignConversationType = "initial"
 	CampaignConversationTypeRedirect CampaignConversationType = "redirect"
 	CampaignConversationTypeRetry    CampaignConversationType = "retry"
@@ -4591,6 +4592,8 @@ const (
 func (e CampaignConversationType) Valid() bool {
 	switch e {
 	case CampaignConversationTypeCallback:
+		return true
+	case CampaignConversationTypeInbound:
 		return true
 	case CampaignConversationTypeInitial:
 		return true
@@ -34960,6 +34963,7 @@ type ConversationHistoryMetadataCommonModel struct {
 	AuthorizationMethod  *AuthorizationMethod               `json:"authorization_method,omitempty"`
 	BatchCall            *ConversationHistoryBatchCallModel `json:"batch_call,omitempty"`
 	CallDurationSecs     int                                `json:"call_duration_secs"`
+	Campaign             *BatchCallingCampaignInformation   `json:"campaign,omitempty"`
 	Charging             *ConversationChargingCommonModel   `json:"charging,omitempty"`
 
 	// ConversationInitiationSource Enum representing the possible sources for conversation initiation.
@@ -62396,6 +62400,9 @@ type GetToolDependentAgentsRouteParams struct {
 
 	// PageSize How many documents to return at maximum. Can not exceed 100, defaults to 30.
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// IncludeBranches Whether to also return the branches that reference this tool. Set this to false for a faster response if you only need the agents.
+	IncludeBranches *bool `form:"include_branches,omitempty" json:"include_branches,omitempty"`
 
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
@@ -149264,6 +149271,18 @@ func NewGetToolDependentAgentsRouteRequest(server string, toolId string, params 
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IncludeBranches != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_branches", *params.IncludeBranches, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
