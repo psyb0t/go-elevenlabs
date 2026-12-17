@@ -3007,6 +3007,21 @@ func (e BodyCreateDubbingProjectV1DubbingProjectPostModelId0) Valid() bool {
 	}
 }
 
+// Defines values for BodyCreateLipsyncJobV1LipsyncPostModelId.
+const (
+	BodyCreateLipsyncJobV1LipsyncPostModelIdElevenLipsyncV1 BodyCreateLipsyncJobV1LipsyncPostModelId = "eleven_lipsync_v1"
+)
+
+// Valid indicates whether the value is a known member of the BodyCreateLipsyncJobV1LipsyncPostModelId enum.
+func (e BodyCreateLipsyncJobV1LipsyncPostModelId) Valid() bool {
+	switch e {
+	case BodyCreateLipsyncJobV1LipsyncPostModelIdElevenLipsyncV1:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for BodyCreateMusicFinetuneV1MusicFinetunesPostVisibility.
 const (
 	BodyCreateMusicFinetuneV1MusicFinetunesPostVisibilityPrivate   BodyCreateMusicFinetuneV1MusicFinetunesPostVisibility = "private"
@@ -8623,6 +8638,24 @@ func (e EndCallTriggerActionType) Valid() bool {
 	}
 }
 
+// Defines values for EndProcedureCompletionBehavior.
+const (
+	EndProcedureCompletionBehaviorContinue EndProcedureCompletionBehavior = "continue"
+	EndProcedureCompletionBehaviorEndTurn  EndProcedureCompletionBehavior = "end_turn"
+)
+
+// Valid indicates whether the value is a known member of the EndProcedureCompletionBehavior enum.
+func (e EndProcedureCompletionBehavior) Valid() bool {
+	switch e {
+	case EndProcedureCompletionBehaviorContinue:
+		return true
+	case EndProcedureCompletionBehaviorEndTurn:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for EndProcedureToolConfigSystemToolType.
 const (
 	EndProcedureToolConfigSystemToolTypeEndProcedure EndProcedureToolConfigSystemToolType = "end_procedure"
@@ -11947,6 +11980,7 @@ const (
 	LLMClaudeSonnet55                 LLM = "claude-sonnet-5-5"
 	LLMCustomLlm                      LLM = "custom-llm"
 	LLMDeepseekV41Flash               LLM = "deepseek-v41-flash"
+	LLMDeepseekV41Flash1214           LLM = "deepseek-v41-flash-1214"
 	LLMGemini15Flash                  LLM = "gemini-1.5-flash"
 	LLMGemini15Flash001               LLM = "gemini-1.5-flash-001"
 	LLMGemini15Flash002               LLM = "gemini-1.5-flash-002"
@@ -12035,6 +12069,7 @@ const (
 	LLMQwen34b                        LLM = "qwen3-4b"
 	LLMQwen35397bA17b                 LLM = "qwen35-397b-a17b"
 	LLMQwen3635bA3b                   LLM = "qwen36-35b-a3b"
+	LLMQwen435bA3b                    LLM = "qwen4-35b-a3b"
 	LLMWattTool70b                    LLM = "watt-tool-70b"
 	LLMWattTool8b                     LLM = "watt-tool-8b"
 )
@@ -12091,6 +12126,8 @@ func (e LLM) Valid() bool {
 	case LLMCustomLlm:
 		return true
 	case LLMDeepseekV41Flash:
+		return true
+	case LLMDeepseekV41Flash1214:
 		return true
 	case LLMGemini15Flash:
 		return true
@@ -12267,6 +12304,8 @@ func (e LLM) Valid() bool {
 	case LLMQwen35397bA17b:
 		return true
 	case LLMQwen3635bA3b:
+		return true
+	case LLMQwen435bA3b:
 		return true
 	case LLMWattTool70b:
 		return true
@@ -12526,6 +12565,33 @@ func (e LibraryVoiceResponseModelCategory) Valid() bool {
 	}
 }
 
+// Defines values for LipsyncResponseStatus.
+const (
+	LipsyncResponseStatusCompleted  LipsyncResponseStatus = "completed"
+	LipsyncResponseStatusFailed     LipsyncResponseStatus = "failed"
+	LipsyncResponseStatusPreparing  LipsyncResponseStatus = "preparing"
+	LipsyncResponseStatusProcessing LipsyncResponseStatus = "processing"
+	LipsyncResponseStatusQueued     LipsyncResponseStatus = "queued"
+)
+
+// Valid indicates whether the value is a known member of the LipsyncResponseStatus enum.
+func (e LipsyncResponseStatus) Valid() bool {
+	switch e {
+	case LipsyncResponseStatusCompleted:
+		return true
+	case LipsyncResponseStatusFailed:
+		return true
+	case LipsyncResponseStatusPreparing:
+		return true
+	case LipsyncResponseStatusProcessing:
+		return true
+	case LipsyncResponseStatusQueued:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ListAgentProceduresParamsSmbToolType.
 const (
 	ListAgentProceduresParamsSmbToolTypeListAgentProcedures ListAgentProceduresParamsSmbToolType = "list_agent_procedures"
@@ -12640,21 +12706,6 @@ const (
 func (e ListCustomerFacingAgentsParamsSmbToolType) Valid() bool {
 	switch e {
 	case ListCustomerFacingAgentsParamsSmbToolTypeListCustomerFacingAgents:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ListGroupSessionsParamsSmbToolType.
-const (
-	ListGroupSessionsParamsSmbToolTypeListGroupSessions ListGroupSessionsParamsSmbToolType = "list_group_sessions"
-)
-
-// Valid indicates whether the value is a known member of the ListGroupSessionsParamsSmbToolType enum.
-func (e ListGroupSessionsParamsSmbToolType) Valid() bool {
-	switch e {
-	case ListGroupSessionsParamsSmbToolTypeListGroupSessions:
 		return true
 	default:
 		return false
@@ -13795,6 +13846,21 @@ func (e OAuth2JWTResponseTokenResponseField) Valid() bool {
 	}
 }
 
+// Defines values for OAuth2PasswordGrantResponseAuthType.
+const (
+	OAuth2PasswordGrantResponseAuthTypeOauth2PasswordGrant OAuth2PasswordGrantResponseAuthType = "oauth2_password_grant"
+)
+
+// Valid indicates whether the value is a known member of the OAuth2PasswordGrantResponseAuthType enum.
+func (e OAuth2PasswordGrantResponseAuthType) Valid() bool {
+	switch e {
+	case OAuth2PasswordGrantResponseAuthTypeOauth2PasswordGrant:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ObjectJsonSchemaPropertyInputPropertyKind.
 const (
 	ObjectJsonSchemaPropertyInputPropertyKindArray  ObjectJsonSchemaPropertyInputPropertyKind = "array"
@@ -14486,6 +14552,8 @@ const (
 	PermissionTypeForcedAlignment                 PermissionType = "forced_alignment"
 	PermissionTypeGroupMembersManage              PermissionType = "group_members_manage"
 	PermissionTypeImageVideoGeneration            PermissionType = "image_video_generation"
+	PermissionTypeLipsyncRead                     PermissionType = "lipsync_read"
+	PermissionTypeLipsyncWrite                    PermissionType = "lipsync_write"
 	PermissionTypeModelsRead                      PermissionType = "models_read"
 	PermissionTypeModelsWrite                     PermissionType = "models_write"
 	PermissionTypeMusicGeneration                 PermissionType = "music_generation"
@@ -14518,6 +14586,7 @@ const (
 	PermissionTypeWorkspaceMembersInvite          PermissionType = "workspace_members_invite"
 	PermissionTypeWorkspaceMembersRead            PermissionType = "workspace_members_read"
 	PermissionTypeWorkspaceMembersRemove          PermissionType = "workspace_members_remove"
+	PermissionTypeWorkspaceMembersUpdate          PermissionType = "workspace_members_update"
 	PermissionTypeWorkspaceRead                   PermissionType = "workspace_read"
 	PermissionTypeWorkspaceWrite                  PermissionType = "workspace_write"
 )
@@ -14564,6 +14633,10 @@ func (e PermissionType) Valid() bool {
 	case PermissionTypeGroupMembersManage:
 		return true
 	case PermissionTypeImageVideoGeneration:
+		return true
+	case PermissionTypeLipsyncRead:
+		return true
+	case PermissionTypeLipsyncWrite:
 		return true
 	case PermissionTypeModelsRead:
 		return true
@@ -14628,6 +14701,8 @@ func (e PermissionType) Valid() bool {
 	case PermissionTypeWorkspaceMembersRead:
 		return true
 	case PermissionTypeWorkspaceMembersRemove:
+		return true
+	case PermissionTypeWorkspaceMembersUpdate:
 		return true
 	case PermissionTypeWorkspaceRead:
 		return true
@@ -15971,37 +16046,47 @@ const (
 	ReceptionAgentInfoResponseCurrencyAUD ReceptionAgentInfoResponseCurrency = "AUD"
 	ReceptionAgentInfoResponseCurrencyBDT ReceptionAgentInfoResponseCurrency = "BDT"
 	ReceptionAgentInfoResponseCurrencyBGN ReceptionAgentInfoResponseCurrency = "BGN"
+	ReceptionAgentInfoResponseCurrencyBHD ReceptionAgentInfoResponseCurrency = "BHD"
+	ReceptionAgentInfoResponseCurrencyBOB ReceptionAgentInfoResponseCurrency = "BOB"
 	ReceptionAgentInfoResponseCurrencyBRL ReceptionAgentInfoResponseCurrency = "BRL"
 	ReceptionAgentInfoResponseCurrencyCAD ReceptionAgentInfoResponseCurrency = "CAD"
 	ReceptionAgentInfoResponseCurrencyCHF ReceptionAgentInfoResponseCurrency = "CHF"
 	ReceptionAgentInfoResponseCurrencyCLP ReceptionAgentInfoResponseCurrency = "CLP"
 	ReceptionAgentInfoResponseCurrencyCNY ReceptionAgentInfoResponseCurrency = "CNY"
 	ReceptionAgentInfoResponseCurrencyCOP ReceptionAgentInfoResponseCurrency = "COP"
+	ReceptionAgentInfoResponseCurrencyCRC ReceptionAgentInfoResponseCurrency = "CRC"
 	ReceptionAgentInfoResponseCurrencyCZK ReceptionAgentInfoResponseCurrency = "CZK"
 	ReceptionAgentInfoResponseCurrencyDKK ReceptionAgentInfoResponseCurrency = "DKK"
 	ReceptionAgentInfoResponseCurrencyEGP ReceptionAgentInfoResponseCurrency = "EGP"
 	ReceptionAgentInfoResponseCurrencyEUR ReceptionAgentInfoResponseCurrency = "EUR"
 	ReceptionAgentInfoResponseCurrencyGBP ReceptionAgentInfoResponseCurrency = "GBP"
 	ReceptionAgentInfoResponseCurrencyGEL ReceptionAgentInfoResponseCurrency = "GEL"
+	ReceptionAgentInfoResponseCurrencyGTQ ReceptionAgentInfoResponseCurrency = "GTQ"
 	ReceptionAgentInfoResponseCurrencyHKD ReceptionAgentInfoResponseCurrency = "HKD"
 	ReceptionAgentInfoResponseCurrencyHUF ReceptionAgentInfoResponseCurrency = "HUF"
 	ReceptionAgentInfoResponseCurrencyIDR ReceptionAgentInfoResponseCurrency = "IDR"
 	ReceptionAgentInfoResponseCurrencyILS ReceptionAgentInfoResponseCurrency = "ILS"
 	ReceptionAgentInfoResponseCurrencyINR ReceptionAgentInfoResponseCurrency = "INR"
 	ReceptionAgentInfoResponseCurrencyISK ReceptionAgentInfoResponseCurrency = "ISK"
+	ReceptionAgentInfoResponseCurrencyJOD ReceptionAgentInfoResponseCurrency = "JOD"
 	ReceptionAgentInfoResponseCurrencyJPY ReceptionAgentInfoResponseCurrency = "JPY"
 	ReceptionAgentInfoResponseCurrencyKES ReceptionAgentInfoResponseCurrency = "KES"
 	ReceptionAgentInfoResponseCurrencyKRW ReceptionAgentInfoResponseCurrency = "KRW"
 	ReceptionAgentInfoResponseCurrencyKWD ReceptionAgentInfoResponseCurrency = "KWD"
+	ReceptionAgentInfoResponseCurrencyMAD ReceptionAgentInfoResponseCurrency = "MAD"
+	ReceptionAgentInfoResponseCurrencyMKD ReceptionAgentInfoResponseCurrency = "MKD"
 	ReceptionAgentInfoResponseCurrencyMXN ReceptionAgentInfoResponseCurrency = "MXN"
 	ReceptionAgentInfoResponseCurrencyMYR ReceptionAgentInfoResponseCurrency = "MYR"
 	ReceptionAgentInfoResponseCurrencyNGN ReceptionAgentInfoResponseCurrency = "NGN"
 	ReceptionAgentInfoResponseCurrencyNOK ReceptionAgentInfoResponseCurrency = "NOK"
+	ReceptionAgentInfoResponseCurrencyNPR ReceptionAgentInfoResponseCurrency = "NPR"
 	ReceptionAgentInfoResponseCurrencyNZD ReceptionAgentInfoResponseCurrency = "NZD"
+	ReceptionAgentInfoResponseCurrencyOMR ReceptionAgentInfoResponseCurrency = "OMR"
 	ReceptionAgentInfoResponseCurrencyPEN ReceptionAgentInfoResponseCurrency = "PEN"
 	ReceptionAgentInfoResponseCurrencyPHP ReceptionAgentInfoResponseCurrency = "PHP"
 	ReceptionAgentInfoResponseCurrencyPKR ReceptionAgentInfoResponseCurrency = "PKR"
 	ReceptionAgentInfoResponseCurrencyPLN ReceptionAgentInfoResponseCurrency = "PLN"
+	ReceptionAgentInfoResponseCurrencyPYG ReceptionAgentInfoResponseCurrency = "PYG"
 	ReceptionAgentInfoResponseCurrencyQAR ReceptionAgentInfoResponseCurrency = "QAR"
 	ReceptionAgentInfoResponseCurrencyRON ReceptionAgentInfoResponseCurrency = "RON"
 	ReceptionAgentInfoResponseCurrencyRUB ReceptionAgentInfoResponseCurrency = "RUB"
@@ -16013,8 +16098,10 @@ const (
 	ReceptionAgentInfoResponseCurrencyTWD ReceptionAgentInfoResponseCurrency = "TWD"
 	ReceptionAgentInfoResponseCurrencyUAH ReceptionAgentInfoResponseCurrency = "UAH"
 	ReceptionAgentInfoResponseCurrencyUSD ReceptionAgentInfoResponseCurrency = "USD"
+	ReceptionAgentInfoResponseCurrencyUYU ReceptionAgentInfoResponseCurrency = "UYU"
 	ReceptionAgentInfoResponseCurrencyVND ReceptionAgentInfoResponseCurrency = "VND"
 	ReceptionAgentInfoResponseCurrencyZAR ReceptionAgentInfoResponseCurrency = "ZAR"
+	ReceptionAgentInfoResponseCurrencyZMW ReceptionAgentInfoResponseCurrency = "ZMW"
 )
 
 // Valid indicates whether the value is a known member of the ReceptionAgentInfoResponseCurrency enum.
@@ -16030,6 +16117,10 @@ func (e ReceptionAgentInfoResponseCurrency) Valid() bool {
 		return true
 	case ReceptionAgentInfoResponseCurrencyBGN:
 		return true
+	case ReceptionAgentInfoResponseCurrencyBHD:
+		return true
+	case ReceptionAgentInfoResponseCurrencyBOB:
+		return true
 	case ReceptionAgentInfoResponseCurrencyBRL:
 		return true
 	case ReceptionAgentInfoResponseCurrencyCAD:
@@ -16041,6 +16132,8 @@ func (e ReceptionAgentInfoResponseCurrency) Valid() bool {
 	case ReceptionAgentInfoResponseCurrencyCNY:
 		return true
 	case ReceptionAgentInfoResponseCurrencyCOP:
+		return true
+	case ReceptionAgentInfoResponseCurrencyCRC:
 		return true
 	case ReceptionAgentInfoResponseCurrencyCZK:
 		return true
@@ -16054,6 +16147,8 @@ func (e ReceptionAgentInfoResponseCurrency) Valid() bool {
 		return true
 	case ReceptionAgentInfoResponseCurrencyGEL:
 		return true
+	case ReceptionAgentInfoResponseCurrencyGTQ:
+		return true
 	case ReceptionAgentInfoResponseCurrencyHKD:
 		return true
 	case ReceptionAgentInfoResponseCurrencyHUF:
@@ -16066,6 +16161,8 @@ func (e ReceptionAgentInfoResponseCurrency) Valid() bool {
 		return true
 	case ReceptionAgentInfoResponseCurrencyISK:
 		return true
+	case ReceptionAgentInfoResponseCurrencyJOD:
+		return true
 	case ReceptionAgentInfoResponseCurrencyJPY:
 		return true
 	case ReceptionAgentInfoResponseCurrencyKES:
@@ -16073,6 +16170,10 @@ func (e ReceptionAgentInfoResponseCurrency) Valid() bool {
 	case ReceptionAgentInfoResponseCurrencyKRW:
 		return true
 	case ReceptionAgentInfoResponseCurrencyKWD:
+		return true
+	case ReceptionAgentInfoResponseCurrencyMAD:
+		return true
+	case ReceptionAgentInfoResponseCurrencyMKD:
 		return true
 	case ReceptionAgentInfoResponseCurrencyMXN:
 		return true
@@ -16082,7 +16183,11 @@ func (e ReceptionAgentInfoResponseCurrency) Valid() bool {
 		return true
 	case ReceptionAgentInfoResponseCurrencyNOK:
 		return true
+	case ReceptionAgentInfoResponseCurrencyNPR:
+		return true
 	case ReceptionAgentInfoResponseCurrencyNZD:
+		return true
+	case ReceptionAgentInfoResponseCurrencyOMR:
 		return true
 	case ReceptionAgentInfoResponseCurrencyPEN:
 		return true
@@ -16091,6 +16196,8 @@ func (e ReceptionAgentInfoResponseCurrency) Valid() bool {
 	case ReceptionAgentInfoResponseCurrencyPKR:
 		return true
 	case ReceptionAgentInfoResponseCurrencyPLN:
+		return true
+	case ReceptionAgentInfoResponseCurrencyPYG:
 		return true
 	case ReceptionAgentInfoResponseCurrencyQAR:
 		return true
@@ -16114,9 +16221,13 @@ func (e ReceptionAgentInfoResponseCurrency) Valid() bool {
 		return true
 	case ReceptionAgentInfoResponseCurrencyUSD:
 		return true
+	case ReceptionAgentInfoResponseCurrencyUYU:
+		return true
 	case ReceptionAgentInfoResponseCurrencyVND:
 		return true
 	case ReceptionAgentInfoResponseCurrencyZAR:
+		return true
+	case ReceptionAgentInfoResponseCurrencyZMW:
 		return true
 	default:
 		return false
@@ -16298,37 +16409,47 @@ const (
 	ReceptionUpdateAgentInfoRequestCurrencyAUD ReceptionUpdateAgentInfoRequestCurrency = "AUD"
 	ReceptionUpdateAgentInfoRequestCurrencyBDT ReceptionUpdateAgentInfoRequestCurrency = "BDT"
 	ReceptionUpdateAgentInfoRequestCurrencyBGN ReceptionUpdateAgentInfoRequestCurrency = "BGN"
+	ReceptionUpdateAgentInfoRequestCurrencyBHD ReceptionUpdateAgentInfoRequestCurrency = "BHD"
+	ReceptionUpdateAgentInfoRequestCurrencyBOB ReceptionUpdateAgentInfoRequestCurrency = "BOB"
 	ReceptionUpdateAgentInfoRequestCurrencyBRL ReceptionUpdateAgentInfoRequestCurrency = "BRL"
 	ReceptionUpdateAgentInfoRequestCurrencyCAD ReceptionUpdateAgentInfoRequestCurrency = "CAD"
 	ReceptionUpdateAgentInfoRequestCurrencyCHF ReceptionUpdateAgentInfoRequestCurrency = "CHF"
 	ReceptionUpdateAgentInfoRequestCurrencyCLP ReceptionUpdateAgentInfoRequestCurrency = "CLP"
 	ReceptionUpdateAgentInfoRequestCurrencyCNY ReceptionUpdateAgentInfoRequestCurrency = "CNY"
 	ReceptionUpdateAgentInfoRequestCurrencyCOP ReceptionUpdateAgentInfoRequestCurrency = "COP"
+	ReceptionUpdateAgentInfoRequestCurrencyCRC ReceptionUpdateAgentInfoRequestCurrency = "CRC"
 	ReceptionUpdateAgentInfoRequestCurrencyCZK ReceptionUpdateAgentInfoRequestCurrency = "CZK"
 	ReceptionUpdateAgentInfoRequestCurrencyDKK ReceptionUpdateAgentInfoRequestCurrency = "DKK"
 	ReceptionUpdateAgentInfoRequestCurrencyEGP ReceptionUpdateAgentInfoRequestCurrency = "EGP"
 	ReceptionUpdateAgentInfoRequestCurrencyEUR ReceptionUpdateAgentInfoRequestCurrency = "EUR"
 	ReceptionUpdateAgentInfoRequestCurrencyGBP ReceptionUpdateAgentInfoRequestCurrency = "GBP"
 	ReceptionUpdateAgentInfoRequestCurrencyGEL ReceptionUpdateAgentInfoRequestCurrency = "GEL"
+	ReceptionUpdateAgentInfoRequestCurrencyGTQ ReceptionUpdateAgentInfoRequestCurrency = "GTQ"
 	ReceptionUpdateAgentInfoRequestCurrencyHKD ReceptionUpdateAgentInfoRequestCurrency = "HKD"
 	ReceptionUpdateAgentInfoRequestCurrencyHUF ReceptionUpdateAgentInfoRequestCurrency = "HUF"
 	ReceptionUpdateAgentInfoRequestCurrencyIDR ReceptionUpdateAgentInfoRequestCurrency = "IDR"
 	ReceptionUpdateAgentInfoRequestCurrencyILS ReceptionUpdateAgentInfoRequestCurrency = "ILS"
 	ReceptionUpdateAgentInfoRequestCurrencyINR ReceptionUpdateAgentInfoRequestCurrency = "INR"
 	ReceptionUpdateAgentInfoRequestCurrencyISK ReceptionUpdateAgentInfoRequestCurrency = "ISK"
+	ReceptionUpdateAgentInfoRequestCurrencyJOD ReceptionUpdateAgentInfoRequestCurrency = "JOD"
 	ReceptionUpdateAgentInfoRequestCurrencyJPY ReceptionUpdateAgentInfoRequestCurrency = "JPY"
 	ReceptionUpdateAgentInfoRequestCurrencyKES ReceptionUpdateAgentInfoRequestCurrency = "KES"
 	ReceptionUpdateAgentInfoRequestCurrencyKRW ReceptionUpdateAgentInfoRequestCurrency = "KRW"
 	ReceptionUpdateAgentInfoRequestCurrencyKWD ReceptionUpdateAgentInfoRequestCurrency = "KWD"
+	ReceptionUpdateAgentInfoRequestCurrencyMAD ReceptionUpdateAgentInfoRequestCurrency = "MAD"
+	ReceptionUpdateAgentInfoRequestCurrencyMKD ReceptionUpdateAgentInfoRequestCurrency = "MKD"
 	ReceptionUpdateAgentInfoRequestCurrencyMXN ReceptionUpdateAgentInfoRequestCurrency = "MXN"
 	ReceptionUpdateAgentInfoRequestCurrencyMYR ReceptionUpdateAgentInfoRequestCurrency = "MYR"
 	ReceptionUpdateAgentInfoRequestCurrencyNGN ReceptionUpdateAgentInfoRequestCurrency = "NGN"
 	ReceptionUpdateAgentInfoRequestCurrencyNOK ReceptionUpdateAgentInfoRequestCurrency = "NOK"
+	ReceptionUpdateAgentInfoRequestCurrencyNPR ReceptionUpdateAgentInfoRequestCurrency = "NPR"
 	ReceptionUpdateAgentInfoRequestCurrencyNZD ReceptionUpdateAgentInfoRequestCurrency = "NZD"
+	ReceptionUpdateAgentInfoRequestCurrencyOMR ReceptionUpdateAgentInfoRequestCurrency = "OMR"
 	ReceptionUpdateAgentInfoRequestCurrencyPEN ReceptionUpdateAgentInfoRequestCurrency = "PEN"
 	ReceptionUpdateAgentInfoRequestCurrencyPHP ReceptionUpdateAgentInfoRequestCurrency = "PHP"
 	ReceptionUpdateAgentInfoRequestCurrencyPKR ReceptionUpdateAgentInfoRequestCurrency = "PKR"
 	ReceptionUpdateAgentInfoRequestCurrencyPLN ReceptionUpdateAgentInfoRequestCurrency = "PLN"
+	ReceptionUpdateAgentInfoRequestCurrencyPYG ReceptionUpdateAgentInfoRequestCurrency = "PYG"
 	ReceptionUpdateAgentInfoRequestCurrencyQAR ReceptionUpdateAgentInfoRequestCurrency = "QAR"
 	ReceptionUpdateAgentInfoRequestCurrencyRON ReceptionUpdateAgentInfoRequestCurrency = "RON"
 	ReceptionUpdateAgentInfoRequestCurrencyRUB ReceptionUpdateAgentInfoRequestCurrency = "RUB"
@@ -16340,8 +16461,10 @@ const (
 	ReceptionUpdateAgentInfoRequestCurrencyTWD ReceptionUpdateAgentInfoRequestCurrency = "TWD"
 	ReceptionUpdateAgentInfoRequestCurrencyUAH ReceptionUpdateAgentInfoRequestCurrency = "UAH"
 	ReceptionUpdateAgentInfoRequestCurrencyUSD ReceptionUpdateAgentInfoRequestCurrency = "USD"
+	ReceptionUpdateAgentInfoRequestCurrencyUYU ReceptionUpdateAgentInfoRequestCurrency = "UYU"
 	ReceptionUpdateAgentInfoRequestCurrencyVND ReceptionUpdateAgentInfoRequestCurrency = "VND"
 	ReceptionUpdateAgentInfoRequestCurrencyZAR ReceptionUpdateAgentInfoRequestCurrency = "ZAR"
+	ReceptionUpdateAgentInfoRequestCurrencyZMW ReceptionUpdateAgentInfoRequestCurrency = "ZMW"
 )
 
 // Valid indicates whether the value is a known member of the ReceptionUpdateAgentInfoRequestCurrency enum.
@@ -16357,6 +16480,10 @@ func (e ReceptionUpdateAgentInfoRequestCurrency) Valid() bool {
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyBGN:
 		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyBHD:
+		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyBOB:
+		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyBRL:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyCAD:
@@ -16368,6 +16495,8 @@ func (e ReceptionUpdateAgentInfoRequestCurrency) Valid() bool {
 	case ReceptionUpdateAgentInfoRequestCurrencyCNY:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyCOP:
+		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyCRC:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyCZK:
 		return true
@@ -16381,6 +16510,8 @@ func (e ReceptionUpdateAgentInfoRequestCurrency) Valid() bool {
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyGEL:
 		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyGTQ:
+		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyHKD:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyHUF:
@@ -16393,6 +16524,8 @@ func (e ReceptionUpdateAgentInfoRequestCurrency) Valid() bool {
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyISK:
 		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyJOD:
+		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyJPY:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyKES:
@@ -16400,6 +16533,10 @@ func (e ReceptionUpdateAgentInfoRequestCurrency) Valid() bool {
 	case ReceptionUpdateAgentInfoRequestCurrencyKRW:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyKWD:
+		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyMAD:
+		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyMKD:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyMXN:
 		return true
@@ -16409,7 +16546,11 @@ func (e ReceptionUpdateAgentInfoRequestCurrency) Valid() bool {
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyNOK:
 		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyNPR:
+		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyNZD:
+		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyOMR:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyPEN:
 		return true
@@ -16418,6 +16559,8 @@ func (e ReceptionUpdateAgentInfoRequestCurrency) Valid() bool {
 	case ReceptionUpdateAgentInfoRequestCurrencyPKR:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyPLN:
+		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyPYG:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyQAR:
 		return true
@@ -16441,9 +16584,13 @@ func (e ReceptionUpdateAgentInfoRequestCurrency) Valid() bool {
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyUSD:
 		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyUYU:
+		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyVND:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyZAR:
+		return true
+	case ReceptionUpdateAgentInfoRequestCurrencyZMW:
 		return true
 	default:
 		return false
@@ -16802,37 +16949,47 @@ const (
 	ResellerTierResponseCurrencyAUD ResellerTierResponseCurrency = "AUD"
 	ResellerTierResponseCurrencyBDT ResellerTierResponseCurrency = "BDT"
 	ResellerTierResponseCurrencyBGN ResellerTierResponseCurrency = "BGN"
+	ResellerTierResponseCurrencyBHD ResellerTierResponseCurrency = "BHD"
+	ResellerTierResponseCurrencyBOB ResellerTierResponseCurrency = "BOB"
 	ResellerTierResponseCurrencyBRL ResellerTierResponseCurrency = "BRL"
 	ResellerTierResponseCurrencyCAD ResellerTierResponseCurrency = "CAD"
 	ResellerTierResponseCurrencyCHF ResellerTierResponseCurrency = "CHF"
 	ResellerTierResponseCurrencyCLP ResellerTierResponseCurrency = "CLP"
 	ResellerTierResponseCurrencyCNY ResellerTierResponseCurrency = "CNY"
 	ResellerTierResponseCurrencyCOP ResellerTierResponseCurrency = "COP"
+	ResellerTierResponseCurrencyCRC ResellerTierResponseCurrency = "CRC"
 	ResellerTierResponseCurrencyCZK ResellerTierResponseCurrency = "CZK"
 	ResellerTierResponseCurrencyDKK ResellerTierResponseCurrency = "DKK"
 	ResellerTierResponseCurrencyEGP ResellerTierResponseCurrency = "EGP"
 	ResellerTierResponseCurrencyEUR ResellerTierResponseCurrency = "EUR"
 	ResellerTierResponseCurrencyGBP ResellerTierResponseCurrency = "GBP"
 	ResellerTierResponseCurrencyGEL ResellerTierResponseCurrency = "GEL"
+	ResellerTierResponseCurrencyGTQ ResellerTierResponseCurrency = "GTQ"
 	ResellerTierResponseCurrencyHKD ResellerTierResponseCurrency = "HKD"
 	ResellerTierResponseCurrencyHUF ResellerTierResponseCurrency = "HUF"
 	ResellerTierResponseCurrencyIDR ResellerTierResponseCurrency = "IDR"
 	ResellerTierResponseCurrencyILS ResellerTierResponseCurrency = "ILS"
 	ResellerTierResponseCurrencyINR ResellerTierResponseCurrency = "INR"
 	ResellerTierResponseCurrencyISK ResellerTierResponseCurrency = "ISK"
+	ResellerTierResponseCurrencyJOD ResellerTierResponseCurrency = "JOD"
 	ResellerTierResponseCurrencyJPY ResellerTierResponseCurrency = "JPY"
 	ResellerTierResponseCurrencyKES ResellerTierResponseCurrency = "KES"
 	ResellerTierResponseCurrencyKRW ResellerTierResponseCurrency = "KRW"
 	ResellerTierResponseCurrencyKWD ResellerTierResponseCurrency = "KWD"
+	ResellerTierResponseCurrencyMAD ResellerTierResponseCurrency = "MAD"
+	ResellerTierResponseCurrencyMKD ResellerTierResponseCurrency = "MKD"
 	ResellerTierResponseCurrencyMXN ResellerTierResponseCurrency = "MXN"
 	ResellerTierResponseCurrencyMYR ResellerTierResponseCurrency = "MYR"
 	ResellerTierResponseCurrencyNGN ResellerTierResponseCurrency = "NGN"
 	ResellerTierResponseCurrencyNOK ResellerTierResponseCurrency = "NOK"
+	ResellerTierResponseCurrencyNPR ResellerTierResponseCurrency = "NPR"
 	ResellerTierResponseCurrencyNZD ResellerTierResponseCurrency = "NZD"
+	ResellerTierResponseCurrencyOMR ResellerTierResponseCurrency = "OMR"
 	ResellerTierResponseCurrencyPEN ResellerTierResponseCurrency = "PEN"
 	ResellerTierResponseCurrencyPHP ResellerTierResponseCurrency = "PHP"
 	ResellerTierResponseCurrencyPKR ResellerTierResponseCurrency = "PKR"
 	ResellerTierResponseCurrencyPLN ResellerTierResponseCurrency = "PLN"
+	ResellerTierResponseCurrencyPYG ResellerTierResponseCurrency = "PYG"
 	ResellerTierResponseCurrencyQAR ResellerTierResponseCurrency = "QAR"
 	ResellerTierResponseCurrencyRON ResellerTierResponseCurrency = "RON"
 	ResellerTierResponseCurrencyRUB ResellerTierResponseCurrency = "RUB"
@@ -16844,8 +17001,10 @@ const (
 	ResellerTierResponseCurrencyTWD ResellerTierResponseCurrency = "TWD"
 	ResellerTierResponseCurrencyUAH ResellerTierResponseCurrency = "UAH"
 	ResellerTierResponseCurrencyUSD ResellerTierResponseCurrency = "USD"
+	ResellerTierResponseCurrencyUYU ResellerTierResponseCurrency = "UYU"
 	ResellerTierResponseCurrencyVND ResellerTierResponseCurrency = "VND"
 	ResellerTierResponseCurrencyZAR ResellerTierResponseCurrency = "ZAR"
+	ResellerTierResponseCurrencyZMW ResellerTierResponseCurrency = "ZMW"
 )
 
 // Valid indicates whether the value is a known member of the ResellerTierResponseCurrency enum.
@@ -16861,6 +17020,10 @@ func (e ResellerTierResponseCurrency) Valid() bool {
 		return true
 	case ResellerTierResponseCurrencyBGN:
 		return true
+	case ResellerTierResponseCurrencyBHD:
+		return true
+	case ResellerTierResponseCurrencyBOB:
+		return true
 	case ResellerTierResponseCurrencyBRL:
 		return true
 	case ResellerTierResponseCurrencyCAD:
@@ -16872,6 +17035,8 @@ func (e ResellerTierResponseCurrency) Valid() bool {
 	case ResellerTierResponseCurrencyCNY:
 		return true
 	case ResellerTierResponseCurrencyCOP:
+		return true
+	case ResellerTierResponseCurrencyCRC:
 		return true
 	case ResellerTierResponseCurrencyCZK:
 		return true
@@ -16885,6 +17050,8 @@ func (e ResellerTierResponseCurrency) Valid() bool {
 		return true
 	case ResellerTierResponseCurrencyGEL:
 		return true
+	case ResellerTierResponseCurrencyGTQ:
+		return true
 	case ResellerTierResponseCurrencyHKD:
 		return true
 	case ResellerTierResponseCurrencyHUF:
@@ -16897,6 +17064,8 @@ func (e ResellerTierResponseCurrency) Valid() bool {
 		return true
 	case ResellerTierResponseCurrencyISK:
 		return true
+	case ResellerTierResponseCurrencyJOD:
+		return true
 	case ResellerTierResponseCurrencyJPY:
 		return true
 	case ResellerTierResponseCurrencyKES:
@@ -16904,6 +17073,10 @@ func (e ResellerTierResponseCurrency) Valid() bool {
 	case ResellerTierResponseCurrencyKRW:
 		return true
 	case ResellerTierResponseCurrencyKWD:
+		return true
+	case ResellerTierResponseCurrencyMAD:
+		return true
+	case ResellerTierResponseCurrencyMKD:
 		return true
 	case ResellerTierResponseCurrencyMXN:
 		return true
@@ -16913,7 +17086,11 @@ func (e ResellerTierResponseCurrency) Valid() bool {
 		return true
 	case ResellerTierResponseCurrencyNOK:
 		return true
+	case ResellerTierResponseCurrencyNPR:
+		return true
 	case ResellerTierResponseCurrencyNZD:
+		return true
+	case ResellerTierResponseCurrencyOMR:
 		return true
 	case ResellerTierResponseCurrencyPEN:
 		return true
@@ -16922,6 +17099,8 @@ func (e ResellerTierResponseCurrency) Valid() bool {
 	case ResellerTierResponseCurrencyPKR:
 		return true
 	case ResellerTierResponseCurrencyPLN:
+		return true
+	case ResellerTierResponseCurrencyPYG:
 		return true
 	case ResellerTierResponseCurrencyQAR:
 		return true
@@ -16945,9 +17124,13 @@ func (e ResellerTierResponseCurrency) Valid() bool {
 		return true
 	case ResellerTierResponseCurrencyUSD:
 		return true
+	case ResellerTierResponseCurrencyUYU:
+		return true
 	case ResellerTierResponseCurrencyVND:
 		return true
 	case ResellerTierResponseCurrencyZAR:
+		return true
+	case ResellerTierResponseCurrencyZMW:
 		return true
 	default:
 		return false
@@ -24216,6 +24399,7 @@ const (
 	WorkspaceGroupPermissionWorkspaceAnalyticsFullRead      WorkspaceGroupPermission = "workspace_analytics_full_read"
 	WorkspaceGroupPermissionWorkspaceMembersInvite          WorkspaceGroupPermission = "workspace_members_invite"
 	WorkspaceGroupPermissionWorkspaceMembersRemove          WorkspaceGroupPermission = "workspace_members_remove"
+	WorkspaceGroupPermissionWorkspaceMembersUpdate          WorkspaceGroupPermission = "workspace_members_update"
 )
 
 // Valid indicates whether the value is a known member of the WorkspaceGroupPermission enum.
@@ -24304,6 +24488,8 @@ func (e WorkspaceGroupPermission) Valid() bool {
 	case WorkspaceGroupPermissionWorkspaceMembersInvite:
 		return true
 	case WorkspaceGroupPermissionWorkspaceMembersRemove:
+		return true
+	case WorkspaceGroupPermissionWorkspaceMembersUpdate:
 		return true
 	default:
 		return false
@@ -26895,7 +27081,7 @@ type AgentCallLimits struct {
 	// BurstingEnabled Whether to enable bursting. If true, exceeding workspace concurrency limit will be allowed up to 3 times the limit. Calls will be charged at double rate when exceeding the limit.
 	BurstingEnabled *bool `json:"bursting_enabled,omitempty"`
 
-	// DailyLimit The maximum number of conversations per day
+	// DailyLimit The maximum number of conversations per day. -1 indicates that there is no maximum
 	DailyLimit *int `json:"daily_limit,omitempty"`
 }
 
@@ -28455,7 +28641,10 @@ type ApiIntegrationWebhookToolConfigInput struct {
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
-	Name             string                `json:"name"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+	Name                string               `json:"name"`
 
 	// PreToolSpeech Controls whether the agent speaks before this tool is called. 'auto' (default) decides based on recent tool latency, 'force' always asks the agent to speak, 'off' fully opts out regardless of latency.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -28510,7 +28699,10 @@ type ApiIntegrationWebhookToolConfigOutput struct {
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
 	InterruptionMode ToolInterruptionMode `json:"interruption_mode"`
-	Name             string               `json:"name"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling"`
+	Name                string               `json:"name"`
 
 	// PreToolSpeech Controls whether the agent speaks before this tool is called. 'auto' (default) decides based on recent tool latency, 'force' always asks the agent to speak, 'off' fully opts out regardless of latency.
 	PreToolSpeech PreToolSpeechMode `json:"pre_tool_speech"`
@@ -29835,6 +30027,30 @@ type BodyCreateDubbingProjectV1DubbingProjectPost_ModelId struct {
 	union json.RawMessage
 }
 
+// BodyCreateLipsyncJobV1LipsyncPost defines model for Body_Create_Lipsync_Job_v1_lipsync_post.
+type BodyCreateLipsyncJobV1LipsyncPost struct {
+	// AudioFile Optional audio to lipsync the video to, replacing its own audio track: an audio file, or a video file whose audio track is used, of at most 3 GiB. It must not be longer than the video. Provide at most one of this or `audio_url`.
+	AudioFile *openapi_types.File `json:"audio_file,omitempty"`
+
+	// AudioUrl Public HTTP(S) URL of optional audio to lipsync the video to, fetched server-side, subject to the same limits as `audio_file`. Provide at most one of this or `audio_file`.
+	AudioUrl *string `json:"audio_url,omitempty"`
+
+	// ModelId Identifier of the lipsync model to use.
+	ModelId *BodyCreateLipsyncJobV1LipsyncPostModelId `json:"model_id,omitempty"`
+
+	// Reference Optional free-form string (at most 500 characters) to identify the job on your end. Stored and echoed back verbatim; it does not affect the lipsync.
+	Reference *string `json:"reference,omitempty"`
+
+	// VideoFile The video to lipsync, of at most 3 GiB and 60 minutes. Provide this or `video_url`, not both.
+	VideoFile *openapi_types.File `json:"video_file,omitempty"`
+
+	// VideoUrl Public HTTP(S) URL the video is fetched from server-side, subject to the same limits as `video_file`. Provide this or `video_file`, not both.
+	VideoUrl *string `json:"video_url,omitempty"`
+}
+
+// BodyCreateLipsyncJobV1LipsyncPostModelId Identifier of the lipsync model to use.
+type BodyCreateLipsyncJobV1LipsyncPostModelId string
+
 // BodyCreateMusicFinetuneV1MusicFinetunesPost defines model for Body_Create_Music_Finetune_v1_music_finetunes_post.
 type BodyCreateMusicFinetuneV1MusicFinetunesPost struct {
 	// Files Audio files to train on.
@@ -31073,7 +31289,10 @@ type BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost st
 }
 
 // BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost defines model for Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post.
-type BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost = map[string]interface{}
+type BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost struct {
+	// SegmentIds Segments to re-dub even though they have not been edited, for a fresh take. Billed like edited segments. Edited segments are re-dubbed either way.
+	SegmentIds *[]string `json:"segment_ids,omitempty"`
+}
 
 // BodyRegisterATwilioCallAndReturnTwiMLV1ConvaiTwilioRegisterCallPost defines model for Body_Register_a_Twilio_call_and_return_TwiML_v1_convai_twilio_register_call_post.
 type BodyRegisterATwilioCallAndReturnTwiMLV1ConvaiTwilioRegisterCallPost struct {
@@ -34125,7 +34344,10 @@ type ClientToolConfigInput struct {
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
-	Name             string                `json:"name"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+	Name                string               `json:"name"`
 
 	// Parameters Schema for any parameters to pass to the client
 	Parameters *ObjectJsonSchemaPropertyInput `json:"parameters,omitempty"`
@@ -34179,7 +34401,10 @@ type ClientToolConfigOutput struct {
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
-	Name             string                `json:"name"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+	Name                string               `json:"name"`
 
 	// Parameters Schema for any parameters to pass to the client
 	Parameters *ObjectJsonSchemaPropertyOutput `json:"parameters,omitempty"`
@@ -37990,7 +38215,7 @@ type DubbingRegenerateResponse struct {
 	// RegeneratedSeconds Seconds of audio this re-dub covers — the edited regions only, never the whole target. `charged_seconds` is the part of it that was billed.
 	RegeneratedSeconds float32 `json:"regenerated_seconds"`
 
-	// RegeneratedSegmentIds The segments this re-dub re-synthesizes: those with edits to apply.
+	// RegeneratedSegmentIds The segments this re-dub re-synthesizes: those with edits to apply and those named in `segment_ids`.
 	RegeneratedSegmentIds []string `json:"regenerated_segment_ids"`
 }
 
@@ -38533,10 +38758,14 @@ type EndCallTriggerAction struct {
 // EndCallTriggerActionType defines model for EndCallTriggerAction.Type.
 type EndCallTriggerActionType string
 
+// EndProcedureCompletionBehavior defines model for EndProcedureCompletionBehavior.
+type EndProcedureCompletionBehavior string
+
 // EndProcedureToolConfig defines model for EndProcedureToolConfig.
 type EndProcedureToolConfig struct {
-	Procedures     *map[string]EndProcedureToolConfig_Procedures_AdditionalProperties `json:"procedures,omitempty"`
-	SystemToolType *EndProcedureToolConfigSystemToolType                              `json:"system_tool_type,omitempty"`
+	CompletionBehavior *EndProcedureCompletionBehavior                                    `json:"completion_behavior,omitempty"`
+	Procedures         *map[string]EndProcedureToolConfig_Procedures_AdditionalProperties `json:"procedures,omitempty"`
+	SystemToolType     *EndProcedureToolConfigSystemToolType                              `json:"system_tool_type,omitempty"`
 }
 
 // EndProcedureToolConfig_Procedures_AdditionalProperties defines model for EndProcedureToolConfig.procedures.AdditionalProperties.
@@ -38563,11 +38792,12 @@ type EndProcedureToolResultErrorModelResultType string
 
 // EndProcedureToolResultSuccessModel defines model for EndProcedureToolResultSuccessModel.
 type EndProcedureToolResultSuccessModel struct {
-	Message       *string                                       `json:"message,omitempty"`
-	ProcedureId   string                                        `json:"procedure_id"`
-	ProcedureName string                                        `json:"procedure_name"`
-	ResultType    *EndProcedureToolResultSuccessModelResultType `json:"result_type,omitempty"`
-	Status        *EndProcedureToolResultSuccessModelStatus     `json:"status,omitempty"`
+	CompletionBehavior *EndProcedureCompletionBehavior               `json:"completion_behavior,omitempty"`
+	Message            *string                                       `json:"message,omitempty"`
+	ProcedureId        string                                        `json:"procedure_id"`
+	ProcedureName      string                                        `json:"procedure_name"`
+	ResultType         *EndProcedureToolResultSuccessModelResultType `json:"result_type,omitempty"`
+	Status             *EndProcedureToolResultSuccessModelStatus     `json:"status,omitempty"`
 }
 
 // EndProcedureToolResultSuccessModelResultType defines model for EndProcedureToolResultSuccessModel.ResultType.
@@ -42262,6 +42492,17 @@ type LanguagesResponse struct {
 	union json.RawMessage
 }
 
+// LargeResultHandling defines model for LargeResultHandling.
+type LargeResultHandling struct {
+	Enabled bool `json:"enabled"`
+
+	// MaxTextResultLength Results longer than this many characters reach the agent in text conversations as a preview it can read from; if not set, the default for the model is used.
+	MaxTextResultLength *int `json:"max_text_result_length,omitempty"`
+
+	// MaxVoiceResultLength Results longer than this many characters reach the agent in voice conversations as a preview it can read from; if not set, the default for the model is used.
+	MaxVoiceResultLength *int `json:"max_voice_result_length,omitempty"`
+}
+
 // LeadDeliveryView defines model for LeadDeliveryView.
 type LeadDeliveryView struct {
 	DeliveredAtUnix *int `json:"delivered_at_unix"`
@@ -42525,6 +42766,48 @@ type LibraryVoiceResponseModel struct {
 // LibraryVoiceResponseModelCategory The category of the voice.
 type LibraryVoiceResponseModelCategory string
 
+// LipsyncOutputs Signed, time-limited download URLs for a lipsync job's outputs.
+type LipsyncOutputs struct {
+	// SyncedVideo Signed URL for the lipsynced video, in MP4. The link is valid for at least one hour after it is issued; re-read the job for a fresh one.
+	SyncedVideo *string `json:"synced_video,omitempty"`
+}
+
+// LipsyncResponse defines model for LipsyncResponse.
+type LipsyncResponse struct {
+	// CompletedAt When the job completed or failed; null while it is in progress.
+	CompletedAt *time.Time `json:"completed_at,omitempty"`
+
+	// CreatedAt When the job was created.
+	CreatedAt time.Time `json:"created_at"`
+
+	// DurationS Duration of the source video, in seconds; null until the video has been processed.
+	DurationS *float32 `json:"duration_s,omitempty"`
+
+	// Error Why the job failed; null unless `status` is `failed`.
+	Error *DubbingError `json:"error,omitempty"`
+
+	// ExpiresAt When the job and its output are scheduled for deletion; null while it is in progress.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// LipsyncId Unique identifier of the lipsync job.
+	LipsyncId string `json:"lipsync_id"`
+
+	// ModelId Identifier of the lipsync model used for the job.
+	ModelId string `json:"model_id"`
+
+	// Outputs Signed output URLs; null unless `status` is `completed`.
+	Outputs *LipsyncOutputs `json:"outputs,omitempty"`
+
+	// Reference The `reference` passed at creation, echoed verbatim.
+	Reference *string `json:"reference,omitempty"`
+
+	// Status `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.
+	Status LipsyncResponseStatus `json:"status"`
+}
+
+// LipsyncResponseStatus `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.
+type LipsyncResponseStatus string
+
 // ListAgentProceduresParams defines model for ListAgentProceduresParams.
 type ListAgentProceduresParams struct {
 	SmbToolType *ListAgentProceduresParamsSmbToolType `json:"smb_tool_type,omitempty"`
@@ -42611,18 +42894,6 @@ type ListCustomerFacingAgentsParams struct {
 
 // ListCustomerFacingAgentsParamsSmbToolType defines model for ListCustomerFacingAgentsParams.SmbToolType.
 type ListCustomerFacingAgentsParamsSmbToolType string
-
-// ListGroupSessionsParams List scheduled group sessions for a group service in a date range.
-//
-// Group services are scheduled in advance (e.g. yoga classes, workshops) and
-// callers register against an existing session. Use this for group services;
-// use “check_service_availability“ for appointment / rental services.
-type ListGroupSessionsParams struct {
-	SmbToolType *ListGroupSessionsParamsSmbToolType `json:"smb_tool_type,omitempty"`
-}
-
-// ListGroupSessionsParamsSmbToolType defines model for ListGroupSessionsParams.SmbToolType.
-type ListGroupSessionsParamsSmbToolType string
 
 // ListHolidaysParams defines model for ListHolidaysParams.
 type ListHolidaysParams struct {
@@ -42868,7 +43139,10 @@ type MCPServerConfigInput struct {
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it. Applies to every tool from this MCP server unless overridden per tool.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
-	Name             string                `json:"name"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview and reads the parts it needs; with enabled false, it always gets the whole result. A new server that leaves this out gets enabled true. Applies to every tool from this MCP server unless overridden per tool.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+	Name                string               `json:"name"`
 
 	// PreToolSpeech Controls whether the agent speaks before this tool is called. 'auto' (default) decides based on recent tool latency, 'force' always asks the agent to speak, 'off' fully opts out regardless of latency. Applies to every tool from this MCP server unless overridden per tool.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -42972,7 +43246,10 @@ type MCPServerConfigOutput struct {
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it. Applies to every tool from this MCP server unless overridden per tool.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
-	Name             string                `json:"name"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview and reads the parts it needs; with enabled false, it always gets the whole result. A new server that leaves this out gets enabled true. Applies to every tool from this MCP server unless overridden per tool.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+	Name                string               `json:"name"`
 
 	// PreToolSpeech Controls whether the agent speaks before this tool is called. 'auto' (default) decides based on recent tool latency, 'force' always asks the agent to speak, 'off' fully opts out regardless of latency. Applies to every tool from this MCP server unless overridden per tool.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -43075,6 +43352,9 @@ type MCPServerConfigUpdateRequestModel struct {
 
 	// InterruptionMode If set, overrides the server's interruption_mode setting for this tool.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
+
+	// LargeResultHandling If set, changes how the agent receives large results from the tools of this MCP server.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
 
 	// PreToolSpeech If set, overrides the server's pre_tool_speech setting for this tool.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -43320,6 +43600,9 @@ type MCPToolConfigInput struct {
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
 
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+
 	// McpInputSchema Original inputSchema dict for consistent hashing
 	McpInputSchema *map[string]interface{} `json:"mcp_input_schema,omitempty"`
 
@@ -43395,6 +43678,9 @@ type MCPToolConfigOutput struct {
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
 
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+
 	// McpInputSchema Original inputSchema dict for consistent hashing
 	McpInputSchema *map[string]interface{} `json:"mcp_input_schema,omitempty"`
 
@@ -43461,6 +43747,9 @@ type MCPToolConfigOverrideInput struct {
 	// InterruptionMode If set, overrides the server's interruption_mode setting for this tool.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
 
+	// LargeResultHandling If set, replaces the server's whole large_result_handling setting for this tool.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+
 	// PreToolSpeech If set, overrides the server's pre_tool_speech setting for this tool.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
 
@@ -43514,6 +43803,9 @@ type MCPToolConfigOverrideOutput struct {
 
 	// InterruptionMode If set, overrides the server's interruption_mode setting for this tool.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
+
+	// LargeResultHandling If set, replaces the server's whole large_result_handling setting for this tool.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
 
 	// PreToolSpeech If set, overrides the server's pre_tool_speech setting for this tool.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -43569,6 +43861,9 @@ type MCPToolConfigOverrideCreateRequestModel struct {
 	// InterruptionMode If set, overrides the server's interruption_mode setting for this tool.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
 
+	// LargeResultHandling If set, replaces the server's whole large_result_handling setting for this tool.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+
 	// PreToolSpeech If set, overrides the server's pre_tool_speech setting for this tool.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
 
@@ -43622,6 +43917,9 @@ type MCPToolConfigOverrideUpdateRequestModel struct {
 
 	// InterruptionMode If set, overrides the server's interruption_mode setting for this tool.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
+
+	// LargeResultHandling If set, replaces the server's whole large_result_handling setting for this tool.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
 
 	// PreToolSpeech If set, overrides the server's pre_tool_speech setting for this tool.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -44381,6 +44679,34 @@ type OAuth2JWTResponseJwtUsage string
 
 // OAuth2JWTResponseTokenResponseField Token field to extract from the token endpoint response.
 type OAuth2JWTResponseTokenResponseField string
+
+// OAuth2PasswordGrantResponse Response model for integration-managed OAuth2 password-grant auth connections
+type OAuth2PasswordGrantResponse struct {
+	AuthType *OAuth2PasswordGrantResponseAuthType `json:"auth_type,omitempty"`
+
+	// CredentialId The integration credential whose registered app is the OAuth client
+	CredentialId string    `json:"credential_id"`
+	Id           string    `json:"id"`
+	Name         string    `json:"name"`
+	Provider     string    `json:"provider"`
+	Scopes       *[]string `json:"scopes,omitempty"`
+
+	// Status Single status field shared by every auth type's stored credential.
+	//
+	// OAuth values (``REFRESH_FAILED``, ``REVOKED``) are written by the OAuth
+	// token-manager refresh path. ``CREDENTIAL_INVALID`` is written by the
+	// tool execution path when an upstream response matches a credential's
+	// ``failure_signatures`` entry (Bearer, Basic auth, etc.).
+	Status          *AuthConnectionStatus       `json:"status,omitempty"`
+	StatusDetail    *string                     `json:"status_detail,omitempty"`
+	StatusUpdatedAt *string                     `json:"status_updated_at,omitempty"`
+	TokenUrl        string                      `json:"token_url"`
+	UsedBy          *AuthConnectionDependencies `json:"used_by,omitempty"`
+	Username        string                      `json:"username"`
+}
+
+// OAuth2PasswordGrantResponseAuthType defines model for OAuth2PasswordGrantResponse.AuthType.
+type OAuth2PasswordGrantResponseAuthType string
 
 // ObjectJsonSchemaPropertyInput defines model for ObjectJsonSchemaProperty-Input.
 type ObjectJsonSchemaPropertyInput struct {
@@ -50679,8 +51005,11 @@ type SMBToolConfig struct {
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
-	Name             string                `json:"name"`
-	Params           SMBToolConfig_Params  `json:"params"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+	Name                string               `json:"name"`
+	Params              SMBToolConfig_Params `json:"params"`
 
 	// PreToolSpeech Controls whether the agent speaks before this tool is called. 'auto' (default) decides based on recent tool latency, 'force' always asks the agent to speak, 'off' fully opts out regardless of latency.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -52446,9 +52775,12 @@ type SystemToolConfigInput struct {
 	ForcePreToolSpeech *bool `json:"force_pre_tool_speech,omitempty"`
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
-	InterruptionMode *ToolInterruptionMode        `json:"interruption_mode,omitempty"`
-	Name             string                       `json:"name"`
-	Params           SystemToolConfigInput_Params `json:"params"`
+	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling         `json:"large_result_handling,omitempty"`
+	Name                string                       `json:"name"`
+	Params              SystemToolConfigInput_Params `json:"params"`
 
 	// PreToolSpeech Controls whether the agent speaks before this tool is called. 'auto' (default) decides based on recent tool latency, 'force' always asks the agent to speak, 'off' fully opts out regardless of latency.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -52496,9 +52828,12 @@ type SystemToolConfigOutput struct {
 	ForcePreToolSpeech *bool `json:"force_pre_tool_speech,omitempty"`
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
-	InterruptionMode *ToolInterruptionMode         `json:"interruption_mode,omitempty"`
-	Name             string                        `json:"name"`
-	Params           SystemToolConfigOutput_Params `json:"params"`
+	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling          `json:"large_result_handling,omitempty"`
+	Name                string                        `json:"name"`
+	Params              SystemToolConfigOutput_Params `json:"params"`
 
 	// PreToolSpeech Controls whether the agent speaks before this tool is called. 'auto' (default) decides based on recent tool latency, 'force' always asks the agent to speak, 'off' fully opts out regardless of latency.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -56416,12 +56751,12 @@ type VoiceDesignRequestModel struct {
 	// AutoGenerateText Whether to automatically generate a text suitable for the voice description.
 	AutoGenerateText *bool `json:"auto_generate_text,omitempty"`
 
-	// GuidanceScale Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+	// GuidanceScale Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 	//
 	// Examples: 5
 	GuidanceScale *float32 `json:"guidance_scale,omitempty"`
 
-	// Loudness Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+	// Loudness Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 	//
 	// Examples: 0.5
 	Loudness *float32 `json:"loudness,omitempty"`
@@ -56431,7 +56766,7 @@ type VoiceDesignRequestModel struct {
 	// Examples: eleven_multilingual_ttv_v2
 	ModelId *VoiceDesignRequestModelModelId `json:"model_id,omitempty"`
 
-	// PromptStrength Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+	// PromptStrength How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
 	//
 	// Examples: 0.25
 	PromptStrength *float32 `json:"prompt_strength,omitempty"`
@@ -56441,7 +56776,7 @@ type VoiceDesignRequestModel struct {
 	// Examples: 0.9
 	Quality *float32 `json:"quality,omitempty"`
 
-	// ReferenceAudioBase64 Reference audio to use for the voice generation. The audio should be base64 encoded. Only supported when using the  eleven_ttv_v3 model.
+	// ReferenceAudioBase64 Reference audio to use for the voice generation. The audio should be base64 encoded. Not supported with eleven_multilingual_ttv_v2.
 	ReferenceAudioBase64 *string `json:"reference_audio_base64,omitempty"`
 
 	// RemixingSessionId The remixing session id.
@@ -56522,12 +56857,12 @@ type VoicePreviewsRequestModel struct {
 	// AutoGenerateText Whether to automatically generate a text suitable for the voice description.
 	AutoGenerateText *bool `json:"auto_generate_text,omitempty"`
 
-	// GuidanceScale Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+	// GuidanceScale Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 	//
 	// Examples: 5
 	GuidanceScale *float32 `json:"guidance_scale,omitempty"`
 
-	// Loudness Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+	// Loudness Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 	//
 	// Examples: 0.5
 	Loudness *float32 `json:"loudness,omitempty"`
@@ -56585,12 +56920,12 @@ type VoiceRemixRequestModel struct {
 	// AutoGenerateText Whether to automatically generate a text suitable for the voice description.
 	AutoGenerateText *bool `json:"auto_generate_text,omitempty"`
 
-	// GuidanceScale Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale.
+	// GuidanceScale Controls how closely the AI follows the prompt. Lower numbers give the AI more freedom to be creative, while higher numbers force it to stick more to the prompt. High numbers can cause voice to sound artificial or robotic. We recommend to use longer, more detailed prompts at lower Guidance Scale. With eleven_ttv_v4, values are limited to 2.5 to 7.5, and remixes don't use it.
 	//
 	// Examples: 5
 	GuidanceScale *float32 `json:"guidance_scale,omitempty"`
 
-	// Loudness Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS.
+	// Loudness Controls the volume level of the generated voice. -1 is quietest, 1 is loudest, 0 corresponds to roughly -24 LUFS. Not supported with eleven_ttv_v4; describe the loudness in the voice description instead, such as 'a soft, whispery voice'.
 	//
 	// Examples: 0.5
 	Loudness *float32 `json:"loudness,omitempty"`
@@ -56600,7 +56935,7 @@ type VoiceRemixRequestModel struct {
 	// Examples: eleven_ttv_v3
 	ModelId *VoiceRemixRequestModelModelId `json:"model_id,omitempty"`
 
-	// PromptStrength Controls the balance of prompt versus reference audio when generating voice samples. 0 means almost no prompt influence, 1 means almost no reference audio influence. Only supported when using the eleven_ttv_v3 model.
+	// PromptStrength How strongly the prompt edits the voice, from 0 (subtle) to 1 (full edit). Higher values follow the prompt more closely but can sound less like the original voice. Defaults to 0.6 with eleven_ttv_v4.
 	//
 	// Examples: 0.25
 	PromptStrength *float32 `json:"prompt_strength,omitempty"`
@@ -56630,7 +56965,7 @@ type VoiceRemixRequestModel struct {
 	// Examples: Every act of kindness, no matter how small, carries value and can make a difference, as no gesture of goodwill is ever wasted.
 	Text *string `json:"text,omitempty"`
 
-	// VoiceDescription Description of the changes to make to the voice.
+	// VoiceDescription The change to make to the voice, such as 'Make this sound older.'
 	//
 	// Examples: Make the voice have a higher pitch.
 	VoiceDescription string `json:"voice_description"`
@@ -57280,7 +57615,10 @@ type WebhookToolConfigInput struct {
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
-	Name             string                `json:"name"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+	Name                string               `json:"name"`
 
 	// PreToolSpeech Controls whether the agent speaks before this tool is called. 'auto' (default) decides based on recent tool latency, 'force' always asks the agent to speak, 'off' fully opts out regardless of latency.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -57337,7 +57675,10 @@ type WebhookToolConfigOutput struct {
 
 	// InterruptionMode Controls whether the user can interrupt the agent around this tool call. 'allow' (default) lets the user interrupt at any time, 'disable_during_tool' suppresses interruptions only while the tool is running, 'disable_during_tool_and_turn' suppresses interruptions while the tool runs and for the agent response that follows it.
 	InterruptionMode *ToolInterruptionMode `json:"interruption_mode,omitempty"`
-	Name             string                `json:"name"`
+
+	// LargeResultHandling How the agent receives a result too large to keep in the conversation. With enabled true, the agent sees a preview of a large result and reads the parts it needs; webhook and API integration tools then accept responses up to 2 MiB when the conversation has read_tool_result. With enabled false, the agent always gets the whole result, and webhook and API integration responses over 256 KiB fail. When omitted or null, a new tool gets enabled true and an update keeps the stored value. A tool returned with null behaves as enabled false.
+	LargeResultHandling *LargeResultHandling `json:"large_result_handling,omitempty"`
+	Name                string               `json:"name"`
 
 	// PreToolSpeech Controls whether the agent speaks before this tool is called. 'auto' (default) decides based on recent tool latency, 'force' always asks the agent to speak, 'off' fully opts out regardless of latency.
 	PreToolSpeech *PreToolSpeechMode `json:"pre_tool_speech,omitempty"`
@@ -63197,6 +63538,24 @@ type GetAudioFullFromSpeechHistoryItemParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// DubbingLipsyncCreateParams defines parameters for DubbingLipsyncCreate.
+type DubbingLipsyncCreateParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// DubbingLipsyncDeleteParams defines parameters for DubbingLipsyncDelete.
+type DubbingLipsyncDeleteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// DubbingLipsyncGetParams defines parameters for DubbingLipsyncGet.
+type DubbingLipsyncGetParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // GetModelsParams defines parameters for GetModels.
 type GetModelsParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
@@ -66192,6 +66551,9 @@ type ForcedAlignmentMultipartRequestBody = BodyCreateForcedAlignmentV1ForcedAlig
 
 // DownloadSpeechHistoryItemsJSONRequestBody defines body for DownloadSpeechHistoryItems for application/json ContentType.
 type DownloadSpeechHistoryItemsJSONRequestBody = BodyDownloadHistoryItemsV1HistoryDownloadPost
+
+// DubbingLipsyncCreateMultipartRequestBody defines body for DubbingLipsyncCreate for multipart/form-data ContentType.
+type DubbingLipsyncCreateMultipartRequestBody = BodyCreateLipsyncJobV1LipsyncPost
 
 // GenerateJSONRequestBody defines body for Generate for application/json ContentType.
 type GenerateJSONRequestBody = BodyComposeMusicV1MusicPost
@@ -80042,6 +80404,40 @@ func (t *ListAuthConnectionsResponse_AuthConnections_Item) MergeRefreshTokenAuth
 	return err
 }
 
+// AsOAuth2PasswordGrantResponse returns the union data inside the ListAuthConnectionsResponse_AuthConnections_Item as a OAuth2PasswordGrantResponse
+func (t ListAuthConnectionsResponse_AuthConnections_Item) AsOAuth2PasswordGrantResponse() (OAuth2PasswordGrantResponse, error) {
+	var body OAuth2PasswordGrantResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOAuth2PasswordGrantResponse overwrites any union data inside the ListAuthConnectionsResponse_AuthConnections_Item as the provided OAuth2PasswordGrantResponse
+func (t *ListAuthConnectionsResponse_AuthConnections_Item) FromOAuth2PasswordGrantResponse(v OAuth2PasswordGrantResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"auth_type":"oauth2_password_grant"}`))
+	t.union = b
+	return err
+}
+
+// MergeOAuth2PasswordGrantResponse performs a merge with any union data inside the ListAuthConnectionsResponse_AuthConnections_Item, using the provided OAuth2PasswordGrantResponse
+func (t *ListAuthConnectionsResponse_AuthConnections_Item) MergeOAuth2PasswordGrantResponse(v OAuth2PasswordGrantResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"auth_type":"oauth2_password_grant"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsBasicAuthResponse returns the union data inside the ListAuthConnectionsResponse_AuthConnections_Item as a BasicAuthResponse
 func (t ListAuthConnectionsResponse_AuthConnections_Item) AsBasicAuthResponse() (BasicAuthResponse, error) {
 	var body BasicAuthResponse
@@ -80446,6 +80842,8 @@ func (t ListAuthConnectionsResponse_AuthConnections_Item) ValueByDiscriminator()
 		return t.AsOAuth2ClientCredsResponse()
 	case "oauth2_jwt":
 		return t.AsOAuth2JWTResponse()
+	case "oauth2_password_grant":
+		return t.AsOAuth2PasswordGrantResponse()
 	case "private_key_jwt":
 		return t.AsPrivateKeyJWTResponse()
 	case "refresh_token_auth":
@@ -90967,40 +91365,6 @@ func (t *SMBToolConfig_Params) MergeCancelOrderParams(v CancelOrderParams) error
 	return err
 }
 
-// AsListGroupSessionsParams returns the union data inside the SMBToolConfig_Params as a ListGroupSessionsParams
-func (t SMBToolConfig_Params) AsListGroupSessionsParams() (ListGroupSessionsParams, error) {
-	var body ListGroupSessionsParams
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromListGroupSessionsParams overwrites any union data inside the SMBToolConfig_Params as the provided ListGroupSessionsParams
-func (t *SMBToolConfig_Params) FromListGroupSessionsParams(v ListGroupSessionsParams) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"list_group_sessions"}`))
-	t.union = b
-	return err
-}
-
-// MergeListGroupSessionsParams performs a merge with any union data inside the SMBToolConfig_Params, using the provided ListGroupSessionsParams
-func (t *SMBToolConfig_Params) MergeListGroupSessionsParams(v ListGroupSessionsParams) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-	b, err = runtime.JSONMerge(b, []byte(`{"smb_tool_type":"list_group_sessions"}`))
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsScheduleGroupSessionParams returns the union data inside the SMBToolConfig_Params as a ScheduleGroupSessionParams
 func (t SMBToolConfig_Params) AsScheduleGroupSessionParams() (ScheduleGroupSessionParams, error) {
 	var body ScheduleGroupSessionParams
@@ -93437,8 +93801,6 @@ func (t SMBToolConfig_Params) ValueByDiscriminator() (interface{}, error) {
 		return t.AsListClientsParams()
 	case "list_customer_facing_agents":
 		return t.AsListCustomerFacingAgentsParams()
-	case "list_group_sessions":
-		return t.AsListGroupSessionsParams()
 	case "list_holidays":
 		return t.AsListHolidaysParams()
 	case "list_knowledge_gaps":
@@ -106972,6 +107334,40 @@ func (t *CreateAuthConnection200JSONResponseBody) MergeRefreshTokenAuthResponse(
 	return err
 }
 
+// AsOAuth2PasswordGrantResponse returns the union data inside the CreateAuthConnection200JSONResponseBody as a OAuth2PasswordGrantResponse
+func (t CreateAuthConnection200JSONResponseBody) AsOAuth2PasswordGrantResponse() (OAuth2PasswordGrantResponse, error) {
+	var body OAuth2PasswordGrantResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOAuth2PasswordGrantResponse overwrites any union data inside the CreateAuthConnection200JSONResponseBody as the provided OAuth2PasswordGrantResponse
+func (t *CreateAuthConnection200JSONResponseBody) FromOAuth2PasswordGrantResponse(v OAuth2PasswordGrantResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"auth_type":"oauth2_password_grant"}`))
+	t.union = b
+	return err
+}
+
+// MergeOAuth2PasswordGrantResponse performs a merge with any union data inside the CreateAuthConnection200JSONResponseBody, using the provided OAuth2PasswordGrantResponse
+func (t *CreateAuthConnection200JSONResponseBody) MergeOAuth2PasswordGrantResponse(v OAuth2PasswordGrantResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"auth_type":"oauth2_password_grant"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 // AsBasicAuthResponse returns the union data inside the CreateAuthConnection200JSONResponseBody as a BasicAuthResponse
 func (t CreateAuthConnection200JSONResponseBody) AsBasicAuthResponse() (BasicAuthResponse, error) {
 	var body BasicAuthResponse
@@ -107376,6 +107772,8 @@ func (t CreateAuthConnection200JSONResponseBody) ValueByDiscriminator() (interfa
 		return t.AsOAuth2ClientCredsResponse()
 	case "oauth2_jwt":
 		return t.AsOAuth2JWTResponse()
+	case "oauth2_password_grant":
+		return t.AsOAuth2PasswordGrantResponse()
 	case "private_key_jwt":
 		return t.AsPrivateKeyJWTResponse()
 	case "refresh_token_auth":
@@ -107574,6 +107972,40 @@ func (t *UpdateAuthConnection200JSONResponseBody) MergeRefreshTokenAuthResponse(
 		return err
 	}
 	b, err = runtime.JSONMerge(b, []byte(`{"auth_type":"refresh_token_auth"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOAuth2PasswordGrantResponse returns the union data inside the UpdateAuthConnection200JSONResponseBody as a OAuth2PasswordGrantResponse
+func (t UpdateAuthConnection200JSONResponseBody) AsOAuth2PasswordGrantResponse() (OAuth2PasswordGrantResponse, error) {
+	var body OAuth2PasswordGrantResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOAuth2PasswordGrantResponse overwrites any union data inside the UpdateAuthConnection200JSONResponseBody as the provided OAuth2PasswordGrantResponse
+func (t *UpdateAuthConnection200JSONResponseBody) FromOAuth2PasswordGrantResponse(v OAuth2PasswordGrantResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"auth_type":"oauth2_password_grant"}`))
+	t.union = b
+	return err
+}
+
+// MergeOAuth2PasswordGrantResponse performs a merge with any union data inside the UpdateAuthConnection200JSONResponseBody, using the provided OAuth2PasswordGrantResponse
+func (t *UpdateAuthConnection200JSONResponseBody) MergeOAuth2PasswordGrantResponse(v OAuth2PasswordGrantResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"auth_type":"oauth2_password_grant"}`))
 	if err != nil {
 		return err
 	}
@@ -107987,6 +108419,8 @@ func (t UpdateAuthConnection200JSONResponseBody) ValueByDiscriminator() (interfa
 		return t.AsOAuth2ClientCredsResponse()
 	case "oauth2_jwt":
 		return t.AsOAuth2JWTResponse()
+	case "oauth2_password_grant":
+		return t.AsOAuth2PasswordGrantResponse()
 	case "private_key_jwt":
 		return t.AsPrivateKeyJWTResponse()
 	case "refresh_token_auth":
@@ -111339,7 +111773,7 @@ type ClientInterface interface {
 
 	// DubbingTargetTranscriptRegenerateWithBody Regenerate Dubbing Target
 	//
-	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -111348,7 +111782,7 @@ type ClientInterface interface {
 
 	// DubbingTargetTranscriptRegenerate Regenerate Dubbing Target
 	//
-	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -111947,6 +112381,33 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/history/{history_item_id}/audio (the `GetAudioFullFromSpeechHistoryItem` operationId).
 	GetAudioFullFromSpeechHistoryItem(ctx context.Context, historyItemId string, params *GetAudioFullFromSpeechHistoryItemParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DubbingLipsyncCreateWithBody Create Lipsync Job
+	//
+	// Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
+	//
+	// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+	//
+	// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/lipsync (the `DubbingLipsyncCreate` operationId).
+	DubbingLipsyncCreateWithBody(ctx context.Context, params *DubbingLipsyncCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DubbingLipsyncDelete Delete Lipsync Job
+	//
+	// Delete a lipsync job and all of its media, including the lipsynced video. The job can no longer be fetched.
+	//
+	// Corresponds with DELETE /v1/lipsync/{lipsync_id} (the `DubbingLipsyncDelete` operationId).
+	DubbingLipsyncDelete(ctx context.Context, lipsyncId string, params *DubbingLipsyncDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DubbingLipsyncGet Get Lipsync Job
+	//
+	// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+	//
+	// Corresponds with GET /v1/lipsync/{lipsync_id} (the `DubbingLipsyncGet` operationId).
+	DubbingLipsyncGet(ctx context.Context, lipsyncId string, params *DubbingLipsyncGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetModels Get Models
 	//
@@ -122304,7 +122765,7 @@ func (c *Client) DubbingTargetTranscriptGet(ctx context.Context, projectId strin
 
 // DubbingTargetTranscriptRegenerateWithBody Regenerate Dubbing Target
 //
-// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 //
 // Takes any type of body and a specified content type.
 //
@@ -122323,7 +122784,7 @@ func (c *Client) DubbingTargetTranscriptRegenerateWithBody(ctx context.Context, 
 
 // DubbingTargetTranscriptRegenerate Regenerate Dubbing Target
 //
-// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -123545,6 +124006,63 @@ func (c *Client) GetSpeechHistoryItemById(ctx context.Context, historyItemId str
 // Corresponds with GET /v1/history/{history_item_id}/audio (the `GetAudioFullFromSpeechHistoryItem` operationId).
 func (c *Client) GetAudioFullFromSpeechHistoryItem(ctx context.Context, historyItemId string, params *GetAudioFullFromSpeechHistoryItemParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAudioFullFromSpeechHistoryItemRequest(c.Server, historyItemId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DubbingLipsyncCreateWithBody Create Lipsync Job
+//
+// Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
+//
+// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+//
+// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/lipsync (the `DubbingLipsyncCreate` operationId).
+func (c *Client) DubbingLipsyncCreateWithBody(ctx context.Context, params *DubbingLipsyncCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDubbingLipsyncCreateRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DubbingLipsyncDelete Delete Lipsync Job
+//
+// Delete a lipsync job and all of its media, including the lipsynced video. The job can no longer be fetched.
+//
+// Corresponds with DELETE /v1/lipsync/{lipsync_id} (the `DubbingLipsyncDelete` operationId).
+func (c *Client) DubbingLipsyncDelete(ctx context.Context, lipsyncId string, params *DubbingLipsyncDeleteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDubbingLipsyncDeleteRequest(c.Server, lipsyncId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DubbingLipsyncGet Get Lipsync Job
+//
+// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+//
+// Corresponds with GET /v1/lipsync/{lipsync_id} (the `DubbingLipsyncGet` operationId).
+func (c *Client) DubbingLipsyncGet(ctx context.Context, lipsyncId string, params *DubbingLipsyncGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDubbingLipsyncGetRequest(c.Server, lipsyncId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -154828,6 +155346,148 @@ func NewGetAudioFullFromSpeechHistoryItemRequest(server string, historyItemId st
 	return req, nil
 }
 
+// NewDubbingLipsyncCreateRequestWithBody constructs an http.Request for the DubbingLipsyncCreate method, with any body, and a specified content type
+func NewDubbingLipsyncCreateRequestWithBody(server string, params *DubbingLipsyncCreateParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/lipsync")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDubbingLipsyncDeleteRequest constructs an http.Request for the DubbingLipsyncDelete method
+func NewDubbingLipsyncDeleteRequest(server string, lipsyncId string, params *DubbingLipsyncDeleteParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "lipsync_id", lipsyncId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/lipsync/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewDubbingLipsyncGetRequest constructs an http.Request for the DubbingLipsyncGet method
+func NewDubbingLipsyncGetRequest(server string, lipsyncId string, params *DubbingLipsyncGetParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "lipsync_id", lipsyncId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/lipsync/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewGetModelsRequest constructs an http.Request for the GetModels method
 func NewGetModelsRequest(server string, params *GetModelsParams) (*http.Request, error) {
 	var err error
@@ -176594,7 +177254,7 @@ type ClientWithResponsesInterface interface {
 
 	// DubbingTargetTranscriptRegenerateWithBodyWithResponse Regenerate Dubbing Target
 	//
-	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -176603,7 +177263,7 @@ type ClientWithResponsesInterface interface {
 
 	// DubbingTargetTranscriptRegenerateWithResponse Regenerate Dubbing Target
 	//
-	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+	// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -177250,6 +177910,37 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /v1/history/{history_item_id}/audio (the `GetAudioFullFromSpeechHistoryItem` operationId).
 	GetAudioFullFromSpeechHistoryItemWithResponse(ctx context.Context, historyItemId string, params *GetAudioFullFromSpeechHistoryItemParams, reqEditors ...RequestEditorFn) (*GetAudioFullFromSpeechHistoryItemResponse, error)
+
+	// DubbingLipsyncCreateWithBodyWithResponse Create Lipsync Job
+	//
+	// Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
+	//
+	// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+	//
+	// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/lipsync (the `DubbingLipsyncCreate` operationId).
+	DubbingLipsyncCreateWithBodyWithResponse(ctx context.Context, params *DubbingLipsyncCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DubbingLipsyncCreateResponse, error)
+
+	// DubbingLipsyncDeleteWithResponse Delete Lipsync Job
+	//
+	// Delete a lipsync job and all of its media, including the lipsynced video. The job can no longer be fetched.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /v1/lipsync/{lipsync_id} (the `DubbingLipsyncDelete` operationId).
+	DubbingLipsyncDeleteWithResponse(ctx context.Context, lipsyncId string, params *DubbingLipsyncDeleteParams, reqEditors ...RequestEditorFn) (*DubbingLipsyncDeleteResponse, error)
+
+	// DubbingLipsyncGetWithResponse Get Lipsync Job
+	//
+	// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/lipsync/{lipsync_id} (the `DubbingLipsyncGet` operationId).
+	DubbingLipsyncGetWithResponse(ctx context.Context, lipsyncId string, params *DubbingLipsyncGetParams, reqEditors ...RequestEditorFn) (*DubbingLipsyncGetResponse, error)
 
 	// GetModelsWithResponse Get Models
 	//
@@ -196498,6 +197189,143 @@ func (r GetAudioFullFromSpeechHistoryItemResponse) ContentType() string {
 	return ""
 }
 
+type DubbingLipsyncCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON202 the response for an HTTP 202 `application/json` response
+	JSON202 *LipsyncResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON202 returns the response for an HTTP 202 `application/json` response
+func (r DubbingLipsyncCreateResponse) GetJSON202() *LipsyncResponse {
+	return r.JSON202
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DubbingLipsyncCreateResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DubbingLipsyncCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DubbingLipsyncCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DubbingLipsyncCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DubbingLipsyncCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DubbingLipsyncDeleteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DubbingLipsyncDeleteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DubbingLipsyncDeleteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DubbingLipsyncDeleteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DubbingLipsyncDeleteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DubbingLipsyncDeleteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DubbingLipsyncGetResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *LipsyncResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DubbingLipsyncGetResponse) GetJSON200() *LipsyncResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DubbingLipsyncGetResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DubbingLipsyncGetResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DubbingLipsyncGetResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DubbingLipsyncGetResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DubbingLipsyncGetResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetModelsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -215318,7 +216146,7 @@ func (c *ClientWithResponses) DubbingTargetTranscriptGetWithResponse(ctx context
 
 // DubbingTargetTranscriptRegenerateWithBodyWithResponse Regenerate Dubbing Target
 //
-// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -215333,7 +216161,7 @@ func (c *ClientWithResponses) DubbingTargetTranscriptRegenerateWithBodyWithRespo
 
 // DubbingTargetTranscriptRegenerateWithResponse Regenerate Dubbing Target
 //
-// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions (charged like a generation, less the free-regeneration allowance). Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply — nothing is dispatched and nothing is charged.
+// Enterprise only. Re-dub a target from its edited transcript, re-synthesizing only the edited regions plus any segments named in `segment_ids` (charged like a generation, less the free-regeneration allowance). Name unedited segments in `segment_ids` to get a fresh take of them. Accepted asynchronously: the target returns to `processing` and sends a `dubbing_language_completed` event to the project's `webhook_ids` when the re-dub lands, carrying the new output URLs. Returns a conflict when the target has no edits to apply and no `segment_ids` are given — nothing is dispatched and nothing is charged.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -216365,6 +217193,55 @@ func (c *ClientWithResponses) GetAudioFullFromSpeechHistoryItemWithResponse(ctx 
 		return nil, err
 	}
 	return ParseGetAudioFullFromSpeechHistoryItemResponse(rsp)
+}
+
+// DubbingLipsyncCreateWithBodyWithResponse Create Lipsync Job
+//
+// Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
+//
+// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+//
+// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/lipsync (the `DubbingLipsyncCreate` operationId).
+func (c *ClientWithResponses) DubbingLipsyncCreateWithBodyWithResponse(ctx context.Context, params *DubbingLipsyncCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DubbingLipsyncCreateResponse, error) {
+	rsp, err := c.DubbingLipsyncCreateWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDubbingLipsyncCreateResponse(rsp)
+}
+
+// DubbingLipsyncDeleteWithResponse Delete Lipsync Job
+//
+// Delete a lipsync job and all of its media, including the lipsynced video. The job can no longer be fetched.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /v1/lipsync/{lipsync_id} (the `DubbingLipsyncDelete` operationId).
+func (c *ClientWithResponses) DubbingLipsyncDeleteWithResponse(ctx context.Context, lipsyncId string, params *DubbingLipsyncDeleteParams, reqEditors ...RequestEditorFn) (*DubbingLipsyncDeleteResponse, error) {
+	rsp, err := c.DubbingLipsyncDelete(ctx, lipsyncId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDubbingLipsyncDeleteResponse(rsp)
+}
+
+// DubbingLipsyncGetWithResponse Get Lipsync Job
+//
+// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/lipsync/{lipsync_id} (the `DubbingLipsyncGet` operationId).
+func (c *ClientWithResponses) DubbingLipsyncGetWithResponse(ctx context.Context, lipsyncId string, params *DubbingLipsyncGetParams, reqEditors ...RequestEditorFn) (*DubbingLipsyncGetResponse, error) {
+	rsp, err := c.DubbingLipsyncGet(ctx, lipsyncId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDubbingLipsyncGetResponse(rsp)
 }
 
 // GetModelsWithResponse Get Models
@@ -233065,6 +233942,101 @@ func ParseGetAudioFullFromSpeechHistoryItemResponse(rsp *http.Response) (*GetAud
 	}
 
 	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDubbingLipsyncCreateResponse parses an HTTP response from a DubbingLipsyncCreateWithResponse call
+func ParseDubbingLipsyncCreateResponse(rsp *http.Response) (*DubbingLipsyncCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DubbingLipsyncCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest LipsyncResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDubbingLipsyncDeleteResponse parses an HTTP response from a DubbingLipsyncDeleteWithResponse call
+func ParseDubbingLipsyncDeleteResponse(rsp *http.Response) (*DubbingLipsyncDeleteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DubbingLipsyncDeleteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDubbingLipsyncGetResponse parses an HTTP response from a DubbingLipsyncGetWithResponse call
+func ParseDubbingLipsyncGetResponse(rsp *http.Response) (*DubbingLipsyncGetResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DubbingLipsyncGetResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest LipsyncResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {

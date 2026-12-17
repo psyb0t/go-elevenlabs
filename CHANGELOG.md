@@ -2,6 +2,40 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.28.2, 2026-12-17
+
+- Regenerated the generated code (1 file changed, 1079 insertions(+), 107 deletions(-)).
+- `(*Client).DubbingTargetTranscriptRegenerate`: changed from func(context.Context, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody, ...RequestEditorFn) (*net/http.Response, error) to func(context.Context, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody, ...RequestEditorFn) (*net/http.Response, error).
+- `(*ClientWithResponses).DubbingTargetTranscriptRegenerateWithResponse`: changed from func(context.Context, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody, ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error) to func(context.Context, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody, ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error).
+- `(*SMBToolConfig_Params).FromListGroupSessionsParams`: removed.
+- `(*SMBToolConfig_Params).MergeListGroupSessionsParams`: removed.
+- `BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost`: changed from map[string]interface{} to BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.
+- `ClientInterface.DubbingLipsyncCreateWithBody`: added.
+- `ClientInterface.DubbingLipsyncDelete`: added.
+- `ClientInterface.DubbingLipsyncGet`: added.
+- `ClientInterface.DubbingTargetTranscriptRegenerate`: changed from func(context.Context, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody, ...RequestEditorFn) (*net/http.Response, error) to func(context.Context, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody, ...RequestEditorFn) (*net/http.Response, error).
+- `ClientWithResponsesInterface.DubbingLipsyncCreateWithBodyWithResponse`: added.
+- `ClientWithResponsesInterface.DubbingLipsyncDeleteWithResponse`: added.
+- `ClientWithResponsesInterface.DubbingLipsyncGetWithResponse`: added.
+- `ClientWithResponsesInterface.DubbingTargetTranscriptRegenerateWithResponse`: changed from func(context.Context, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody, ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error) to func(context.Context, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody, ...RequestEditorFn) (*DubbingTargetTranscriptRegenerateResponse, error).
+- `DubbingTargetTranscriptRegenerateJSONRequestBody`: changed from map[string]interface{} to BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost.
+- `ListGroupSessionsParams`: removed.
+- `ListGroupSessionsParamsSmbToolType`: removed.
+- `ListGroupSessionsParamsSmbToolTypeListGroupSessions`: removed.
+- `NewDubbingTargetTranscriptRegenerateRequest`: changed from func(string, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody) (*net/http.Request, error) to func(string, string, string, *DubbingTargetTranscriptRegenerateParams, DubbingTargetTranscriptRegenerateJSONRequestBody) (*net/http.Request, error).
+- `SMBToolConfig_Params.AsListGroupSessionsParams`: removed.
+- `(*Client).DubbingLipsyncCreateWithBody`: added.
+- `(*Client).DubbingLipsyncDelete`: added.
+- `(*Client).DubbingLipsyncGet`: added.
+- `(*ClientWithResponses).DubbingLipsyncCreateWithBodyWithResponse`: added.
+- `(*ClientWithResponses).DubbingLipsyncDeleteWithResponse`: added.
+- `(*ClientWithResponses).DubbingLipsyncGetWithResponse`: added.
+- `(*CreateAuthConnection200JSONResponseBody).FromOAuth2PasswordGrantResponse`: added.
+- `(*CreateAuthConnection200JSONResponseBody).MergeOAuth2PasswordGrantResponse`: added.
+- `(*ListAuthConnectionsResponse_AuthConnections_Item).FromOAuth2PasswordGrantResponse`: added.
+- `(*ListAuthConnectionsResponse_AuthConnections_Item).MergeOAuth2PasswordGrantResponse`: added.
+- `(*UpdateAuthConnection200JSONResponseBody).FromOAuth2PasswordGrantResponse`: added.
+
 ## v0.28.1, 2026-12-16
 
 - Adds the `CampaignConversationTypeInbound` value, accepted by `CampaignConversationType.Valid`.
