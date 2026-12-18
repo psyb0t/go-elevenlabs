@@ -6079,6 +6079,30 @@ func (e ConversationFeedbackType) Valid() bool {
 	}
 }
 
+// Defines values for ConversationGroupSharingSummaryEveryoneRole.
+const (
+	ConversationGroupSharingSummaryEveryoneRoleAdmin     ConversationGroupSharingSummaryEveryoneRole = "admin"
+	ConversationGroupSharingSummaryEveryoneRoleCommenter ConversationGroupSharingSummaryEveryoneRole = "commenter"
+	ConversationGroupSharingSummaryEveryoneRoleEditor    ConversationGroupSharingSummaryEveryoneRole = "editor"
+	ConversationGroupSharingSummaryEveryoneRoleViewer    ConversationGroupSharingSummaryEveryoneRole = "viewer"
+)
+
+// Valid indicates whether the value is a known member of the ConversationGroupSharingSummaryEveryoneRole enum.
+func (e ConversationGroupSharingSummaryEveryoneRole) Valid() bool {
+	switch e {
+	case ConversationGroupSharingSummaryEveryoneRoleAdmin:
+		return true
+	case ConversationGroupSharingSummaryEveryoneRoleCommenter:
+		return true
+	case ConversationGroupSharingSummaryEveryoneRoleEditor:
+		return true
+	case ConversationGroupSharingSummaryEveryoneRoleViewer:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ConversationHistoryExotelPhoneCallModelType.
 const (
 	ConversationHistoryExotelPhoneCallModelTypeExotel ConversationHistoryExotelPhoneCallModelType = "exotel"
@@ -7495,6 +7519,30 @@ const (
 func (e DashboardDataCollectionChartModelType) Valid() bool {
 	switch e {
 	case DashboardDataCollectionChartModelTypeDataCollection:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DataCollectionJsonSchemaPropertyType0.
+const (
+	DataCollectionJsonSchemaPropertyType0Boolean DataCollectionJsonSchemaPropertyType0 = "boolean"
+	DataCollectionJsonSchemaPropertyType0Integer DataCollectionJsonSchemaPropertyType0 = "integer"
+	DataCollectionJsonSchemaPropertyType0Number  DataCollectionJsonSchemaPropertyType0 = "number"
+	DataCollectionJsonSchemaPropertyType0String  DataCollectionJsonSchemaPropertyType0 = "string"
+)
+
+// Valid indicates whether the value is a known member of the DataCollectionJsonSchemaPropertyType0 enum.
+func (e DataCollectionJsonSchemaPropertyType0) Valid() bool {
+	switch e {
+	case DataCollectionJsonSchemaPropertyType0Boolean:
+		return true
+	case DataCollectionJsonSchemaPropertyType0Integer:
+		return true
+	case DataCollectionJsonSchemaPropertyType0Number:
+		return true
+	case DataCollectionJsonSchemaPropertyType0String:
 		return true
 	default:
 		return false
@@ -12572,6 +12620,7 @@ const (
 	LipsyncResponseStatusPreparing  LipsyncResponseStatus = "preparing"
 	LipsyncResponseStatusProcessing LipsyncResponseStatus = "processing"
 	LipsyncResponseStatusQueued     LipsyncResponseStatus = "queued"
+	LipsyncResponseStatusRejected   LipsyncResponseStatus = "rejected"
 )
 
 // Valid indicates whether the value is a known member of the LipsyncResponseStatus enum.
@@ -12586,6 +12635,8 @@ func (e LipsyncResponseStatus) Valid() bool {
 	case LipsyncResponseStatusProcessing:
 		return true
 	case LipsyncResponseStatusQueued:
+		return true
+	case LipsyncResponseStatusRejected:
 		return true
 	default:
 		return false
@@ -15991,30 +16042,6 @@ func (e ReaderResourceResponseModelResourceType) Valid() bool {
 	case ReaderResourceResponseModelResourceTypeCollection:
 		return true
 	case ReaderResourceResponseModelResourceTypeRead:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RealtimeConversationGroupSharingSummaryEveryoneRole.
-const (
-	RealtimeConversationGroupSharingSummaryEveryoneRoleAdmin     RealtimeConversationGroupSharingSummaryEveryoneRole = "admin"
-	RealtimeConversationGroupSharingSummaryEveryoneRoleCommenter RealtimeConversationGroupSharingSummaryEveryoneRole = "commenter"
-	RealtimeConversationGroupSharingSummaryEveryoneRoleEditor    RealtimeConversationGroupSharingSummaryEveryoneRole = "editor"
-	RealtimeConversationGroupSharingSummaryEveryoneRoleViewer    RealtimeConversationGroupSharingSummaryEveryoneRole = "viewer"
-)
-
-// Valid indicates whether the value is a known member of the RealtimeConversationGroupSharingSummaryEveryoneRole enum.
-func (e RealtimeConversationGroupSharingSummaryEveryoneRole) Valid() bool {
-	switch e {
-	case RealtimeConversationGroupSharingSummaryEveryoneRoleAdmin:
-		return true
-	case RealtimeConversationGroupSharingSummaryEveryoneRoleCommenter:
-		return true
-	case RealtimeConversationGroupSharingSummaryEveryoneRoleEditor:
-		return true
-	case RealtimeConversationGroupSharingSummaryEveryoneRoleViewer:
 		return true
 	default:
 		return false
@@ -21685,6 +21712,21 @@ const (
 func (e UpdateLocationParamsSmbToolType) Valid() bool {
 	switch e {
 	case UpdateLocationParamsSmbToolTypeUpdateLocation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for UpdateMTLSAuthRequestAuthType.
+const (
+	UpdateMTLSAuthRequestAuthTypeMtls UpdateMTLSAuthRequestAuthType = "mtls"
+)
+
+// Valid indicates whether the value is a known member of the UpdateMTLSAuthRequestAuthType enum.
+func (e UpdateMTLSAuthRequestAuthType) Valid() bool {
+	switch e {
+	case UpdateMTLSAuthRequestAuthTypeMtls:
 		return true
 	default:
 		return false
@@ -31347,6 +31389,19 @@ type BodyRequestManualVerificationV1VoicesPvcVoiceIdVerificationPost struct {
 	Files []openapi_types.File `json:"files"`
 }
 
+// BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost defines model for Body_Revert_a_branch_to_a_version_v1_convai_agents__agent_id__branches__branch_id__revert_post.
+type BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost struct {
+	// ExpectedTipVersionId Tip version of the branch the caller last saw. If the branch has a different tip when the revert runs, nothing changes and the request fails with 409 `branch_tip_changed`: load the branch again and retry.
+	//
+	// Examples: agtvrsn_0901k4aafjxxfxt93gd841r7tv5t
+	ExpectedTipVersionId string `json:"expected_tip_version_id"`
+
+	// VersionId Version of the agent whose content the branch goes back to.
+	//
+	// Examples: agtvrsn_0901k4aafjxxfxt93gd841r7tv5t
+	VersionId string `json:"version_id"`
+}
+
 // BodyReviewAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdReviewsPost defines model for Body_Review_a_merge_proposal_v1_convai_agents__agent_id__merge_proposals__merge_proposal_id__reviews_post.
 type BodyReviewAMergeProposalV1ConvaiAgentsAgentIdMergeProposalsMergeProposalIdReviewsPost struct {
 	// Comment Optional comment to leave with the review.
@@ -35113,6 +35168,44 @@ type ConversationFeedbackRequestModel struct {
 // ConversationFeedbackType defines model for ConversationFeedbackType.
 type ConversationFeedbackType string
 
+// ConversationGroupResponseModel defines model for ConversationGroupResponseModel.
+type ConversationGroupResponseModel struct {
+	AccessInfo        ResourceAccessInfo `json:"access_info"`
+	CreatedAtUnixSecs int                `json:"created_at_unix_secs"`
+	Description       *string            `json:"description"`
+	Id                string             `json:"id"`
+
+	// Sharing How widely a group is shared, besides its owner and workspace admins (who always have access).
+	Sharing ConversationGroupSharingSummary `json:"sharing"`
+	Title   string                          `json:"title"`
+}
+
+// ConversationGroupSharingSummary How widely a group is shared, besides its owner and workspace admins (who always have access).
+type ConversationGroupSharingSummary struct {
+	// EveryoneRole The preset role every workspace member has, when shared with everyone. None for a workspace custom role.
+	EveryoneRole *ConversationGroupSharingSummaryEveryoneRole `json:"everyone_role,omitempty"`
+
+	// PeopleCount Distinct people besides the owner with access, whether shared directly or through a workspace group they belong to.
+	PeopleCount int `json:"people_count"`
+
+	// SharedWithEveryone Whether every workspace member has access to the group.
+	SharedWithEveryone *bool `json:"shared_with_everyone,omitempty"`
+}
+
+// ConversationGroupSharingSummaryEveryoneRole defines model for ConversationGroupSharingSummary.EveryoneRole.
+type ConversationGroupSharingSummaryEveryoneRole string
+
+// ConversationGroupsResponseModel defines model for ConversationGroupsResponseModel.
+type ConversationGroupsResponseModel struct {
+	ConversationGroups []ConversationGroupResponseModel `json:"conversation_groups"`
+
+	// HasMore Whether more conversation groups are available beyond this page.
+	HasMore *bool `json:"has_more,omitempty"`
+
+	// NextCursor Cursor to pass to the next request to fetch the following page.
+	NextCursor *string `json:"next_cursor,omitempty"`
+}
+
 // ConversationHistoryAnalysisCommonModel defines model for ConversationHistoryAnalysisCommonModel.
 type ConversationHistoryAnalysisCommonModel struct {
 	CallSuccessScore              *float32                                                           `json:"call_success_score,omitempty"`
@@ -36325,6 +36418,15 @@ type CreateClientSecretRequest struct {
 	Session      *OpenAISessionConfigInput `json:"session,omitempty"`
 }
 
+// CreateConversationGroupRequestModel defines model for CreateConversationGroupRequestModel.
+type CreateConversationGroupRequestModel struct {
+	// Description Optional description of the conversation group.
+	Description *string `json:"description,omitempty"`
+
+	// Title Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.
+	Title string `json:"title"`
+}
+
 // CreateConversationTagRequestModel defines model for CreateConversationTagRequestModel.
 type CreateConversationTagRequestModel struct {
 	// Description Optional free-text description.
@@ -36660,15 +36762,6 @@ type CreatePronunciationDictionaryResponseModel struct {
 	Status string `json:"status"`
 }
 
-// CreateRealtimeConversationGroupRequestModel defines model for CreateRealtimeConversationGroupRequestModel.
-type CreateRealtimeConversationGroupRequestModel struct {
-	// Description Optional description of the conversation group.
-	Description *string `json:"description,omitempty"`
-
-	// Title Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.
-	Title string `json:"title"`
-}
-
 // CreateResponseUnitTestRequest defines model for CreateResponseUnitTestRequest.
 type CreateResponseUnitTestRequest struct {
 	ChatHistory *[]ConversationHistoryTranscriptCommonModelInput `json:"chat_history,omitempty"`
@@ -36803,7 +36896,7 @@ type CreateSimulationTestRequest struct {
 	// ToolMockConfig Configuration for which tools to mock and fallback behavior.
 	ToolMockConfig *SimulationToolMockBehaviorConfig `json:"tool_mock_config,omitempty"`
 
-	// ToolMockOverrides Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config).
+	// ToolMockOverrides Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool ('__system_escalate'), a mock's is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule's on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source.
 	ToolMockOverrides *map[string][]ToolResponseMockConfigInput `json:"tool_mock_overrides,omitempty"`
 	Type              *CreateSimulationTestRequestType          `json:"type,omitempty"`
 }
@@ -37337,6 +37430,63 @@ type DataCollectionConfig struct {
 	Stop *string `json:"stop,omitempty"`
 }
 
+// DataCollectionJsonSchemaProperty Schema property for literal JSON types. IMPORTANT: Only ONE of the following fields can be set: description (LLM provides value), dynamic_variable (value from variable), is_system_provided (system provides value), constant_value (fixed value), or is_omitted (parameter is omitted). These are mutually exclusive.
+type DataCollectionJsonSchemaProperty struct {
+	// AllowedValues Server-side rejection guard for an LLM-provided value: the runtime rejects any value outside the permitted set this object names, and the set is not advertised to the LLM as an enum. Only supported when the value source is `description`; combining it with dynamic_variable, is_system_provided, constant_value, or is_omitted is rejected.
+	AllowedValues *AllowedValues `json:"allowed_values,omitempty"`
+
+	// AllowedValuesDynamicVariable DEPRECATED: use `allowed_values` instead. When set, the LLM provides the value but the runtime rejects any value not held by this dynamic variable (a single value, or a JSON array such as ["ws_alpha", "ws_beta"]). Use to let the LLM pick from a server-verified set (e.g. the IDs the current user is allowed to access). Requires description; mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	AllowedValuesDynamicVariable *string `json:"allowed_values_dynamic_variable,omitempty"`
+
+	// ConstantValue A constant value to use for this property. Mutually exclusive with description, dynamic_variable, is_system_provided, and is_omitted.
+	ConstantValue *DataCollectionJsonSchemaProperty_ConstantValue `json:"constant_value,omitempty"`
+
+	// Description The description of the property. When set, the LLM will provide the value based on this description. Mutually exclusive with dynamic_variable, is_system_provided, constant_value, and is_omitted.
+	Description *string `json:"description,omitempty"`
+
+	// DynamicVariable The name of the dynamic variable to use for this property's value. Mutually exclusive with description, is_system_provided, constant_value, and is_omitted.
+	DynamicVariable *string `json:"dynamic_variable,omitempty"`
+
+	// Enum List of allowed string values for string type parameters
+	Enum *[]string `json:"enum,omitempty"`
+
+	// IsOmitted If true, this parameter will be completely omitted from the request. Only valid for optional parameters. Mutually exclusive with description, dynamic_variable, is_system_provided, and constant_value.
+	IsOmitted *bool `json:"is_omitted,omitempty"`
+
+	// IsSystemProvided If true, the value will be populated by the system at runtime. Used by API Integration Webhook tools for templating. Mutually exclusive with description, dynamic_variable, constant_value, and is_omitted.
+	IsSystemProvided *bool                                 `json:"is_system_provided,omitempty"`
+	Type             DataCollectionJsonSchemaProperty_Type `json:"type"`
+}
+
+// DataCollectionJsonSchemaPropertyConstantValue0 defines model for DataCollectionJsonSchemaProperty.ConstantValue.0.
+type DataCollectionJsonSchemaPropertyConstantValue0 = string
+
+// DataCollectionJsonSchemaPropertyConstantValue1 defines model for DataCollectionJsonSchemaProperty.ConstantValue.1.
+type DataCollectionJsonSchemaPropertyConstantValue1 = int
+
+// DataCollectionJsonSchemaPropertyConstantValue2 defines model for DataCollectionJsonSchemaProperty.ConstantValue.2.
+type DataCollectionJsonSchemaPropertyConstantValue2 = float32
+
+// DataCollectionJsonSchemaPropertyConstantValue3 defines model for DataCollectionJsonSchemaProperty.ConstantValue.3.
+type DataCollectionJsonSchemaPropertyConstantValue3 = bool
+
+// DataCollectionJsonSchemaProperty_ConstantValue A constant value to use for this property. Mutually exclusive with description, dynamic_variable, is_system_provided, and is_omitted.
+type DataCollectionJsonSchemaProperty_ConstantValue struct {
+	union json.RawMessage
+}
+
+// DataCollectionJsonSchemaPropertyType0 defines model for DataCollectionJsonSchemaProperty.Type.0.
+type DataCollectionJsonSchemaPropertyType0 string
+
+// DataCollectionJsonSchemaPropertyType1 defines model for DataCollectionJsonSchemaProperty.Type.1.
+type DataCollectionJsonSchemaPropertyType1 = []string
+
+// DataCollectionJsonSchemaProperty_Type defines model for DataCollectionJsonSchemaProperty.Type.
+type DataCollectionJsonSchemaProperty_Type struct {
+	union json.RawMessage
+}
+
 // DataCollectionPolicy defines model for DataCollectionPolicy.
 type DataCollectionPolicy struct {
 	CallbackTime *string `json:"callback_time,omitempty"`
@@ -37349,11 +37499,11 @@ type DataCollectionPolicy struct {
 
 // DataCollectionResultCommonModel defines model for DataCollectionResultCommonModel.
 type DataCollectionResultCommonModel struct {
-	DataCollectionId string                     `json:"data_collection_id"`
-	JsonSchema       *LiteralJsonSchemaProperty `json:"json_schema,omitempty"`
-	Name             *string                    `json:"name,omitempty"`
-	Rationale        string                     `json:"rationale"`
-	Value            interface{}                `json:"value,omitempty"`
+	DataCollectionId string                            `json:"data_collection_id"`
+	JsonSchema       *DataCollectionJsonSchemaProperty `json:"json_schema,omitempty"`
+	Name             *string                           `json:"name,omitempty"`
+	Rationale        string                            `json:"rationale"`
+	Value            interface{}                       `json:"value,omitempty"`
 }
 
 // DataCollectionValueSchema Schema property for literal JSON types. IMPORTANT: Only ONE of the following fields can be set: description (LLM provides value), dynamic_variable (value from variable), is_system_provided (system provides value), constant_value (fixed value), or is_omitted (parameter is omitted). These are mutually exclusive.
@@ -38081,7 +38231,7 @@ type DubbingLanguageResponse struct {
 	// UpdatedAt When the language target was last updated.
 	UpdatedAt time.Time `json:"updated_at"`
 
-	// VoiceSettings Voice settings applied to every speaker in this language, or null if the defaults apply.
+	// VoiceSettings Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
 	VoiceSettings *VoiceSettings `json:"voice_settings,omitempty"`
 
 	// Warnings Non-fatal conditions raised while dubbing this language, empty when there are none. Reflects the latest generation. Conditions raised while preparing the source are reported on the project instead.
@@ -41184,7 +41334,7 @@ type GetSimulationTestResponseModel struct {
 	// ToolMockConfig Configuration for which tools to mock and fallback behavior.
 	ToolMockConfig *SimulationToolMockBehaviorConfig `json:"tool_mock_config,omitempty"`
 
-	// ToolMockOverrides Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config).
+	// ToolMockOverrides Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool ('__system_escalate'), a mock's is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule's on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source.
 	ToolMockOverrides *map[string][]ToolResponseMockConfigOutput `json:"tool_mock_overrides,omitempty"`
 	Type              *GetSimulationTestResponseModelType        `json:"type,omitempty"`
 }
@@ -42783,7 +42933,7 @@ type LipsyncResponse struct {
 	// DurationS Duration of the source video, in seconds; null until the video has been processed.
 	DurationS *float32 `json:"duration_s,omitempty"`
 
-	// Error Why the job failed; null unless `status` is `failed`.
+	// Error Why the job failed; null unless `status` is `failed` or `rejected`.
 	Error *DubbingError `json:"error,omitempty"`
 
 	// ExpiresAt When the job and its output are scheduled for deletion; null while it is in progress.
@@ -42801,11 +42951,11 @@ type LipsyncResponse struct {
 	// Reference The `reference` passed at creation, echoed verbatim.
 	Reference *string `json:"reference,omitempty"`
 
-	// Status `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.
+	// Status `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
 	Status LipsyncResponseStatus `json:"status"`
 }
 
-// LipsyncResponseStatus `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, or `failed`.
+// LipsyncResponseStatus `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
 type LipsyncResponseStatus string
 
 // ListAgentProceduresParams defines model for ListAgentProceduresParams.
@@ -47781,44 +47931,6 @@ type ReaderResourceResponseModel struct {
 // ReaderResourceResponseModelResourceType The type of resource.
 type ReaderResourceResponseModelResourceType string
 
-// RealtimeConversationGroupResponseModel defines model for RealtimeConversationGroupResponseModel.
-type RealtimeConversationGroupResponseModel struct {
-	AccessInfo        ResourceAccessInfo `json:"access_info"`
-	CreatedAtUnixSecs int                `json:"created_at_unix_secs"`
-	Description       *string            `json:"description"`
-	Id                string             `json:"id"`
-
-	// Sharing How widely a group is shared, besides its owner and workspace admins (who always have access).
-	Sharing RealtimeConversationGroupSharingSummary `json:"sharing"`
-	Title   string                                  `json:"title"`
-}
-
-// RealtimeConversationGroupSharingSummary How widely a group is shared, besides its owner and workspace admins (who always have access).
-type RealtimeConversationGroupSharingSummary struct {
-	// EveryoneRole The preset role every workspace member has, when shared with everyone. None for a workspace custom role.
-	EveryoneRole *RealtimeConversationGroupSharingSummaryEveryoneRole `json:"everyone_role,omitempty"`
-
-	// PeopleCount Distinct people besides the owner with access, whether shared directly or through a workspace group they belong to.
-	PeopleCount int `json:"people_count"`
-
-	// SharedWithEveryone Whether every workspace member has access to the group.
-	SharedWithEveryone *bool `json:"shared_with_everyone,omitempty"`
-}
-
-// RealtimeConversationGroupSharingSummaryEveryoneRole defines model for RealtimeConversationGroupSharingSummary.EveryoneRole.
-type RealtimeConversationGroupSharingSummaryEveryoneRole string
-
-// RealtimeConversationGroupsResponseModel defines model for RealtimeConversationGroupsResponseModel.
-type RealtimeConversationGroupsResponseModel struct {
-	ConversationGroups []RealtimeConversationGroupResponseModel `json:"conversation_groups"`
-
-	// HasMore Whether more conversation groups are available beyond this page.
-	HasMore *bool `json:"has_more,omitempty"`
-
-	// NextCursor Cursor to pass to the next request to fetch the following page.
-	NextCursor *string `json:"next_cursor,omitempty"`
-}
-
 // RealtimeModel defines model for RealtimeModel.
 type RealtimeModel string
 
@@ -51455,7 +51567,7 @@ type SimulationTestModel struct {
 	// ToolMockConfig Configuration for which tools to mock and fallback behavior.
 	ToolMockConfig *SimulationToolMockBehaviorConfig `json:"tool_mock_config,omitempty"`
 
-	// ToolMockOverrides Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config).
+	// ToolMockOverrides Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool ('__system_escalate'), a mock's is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule's on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source.
 	ToolMockOverrides *map[string][]ToolResponseMockConfigOutput `json:"tool_mock_overrides,omitempty"`
 	Type              *SimulationTestModelType                   `json:"type,omitempty"`
 }
@@ -54567,7 +54679,9 @@ type ToolRequestModel_ToolConfig struct {
 	union json.RawMessage
 }
 
-// ToolResponseMockConfigInput defines model for ToolResponseMockConfig-Input.
+// ToolResponseMockConfigInput For the escalate system tool in a simulation, `is_error` picks the outcome
+// (false: handed over, true: failed) and `mock_result` is ignored. An exact
+// condition on `escalation_rule` limits the mock to that rule.
 type ToolResponseMockConfigInput struct {
 	// IsError If true, the mock result is surfaced to the LLM as a tool error rather than a successful result.
 	IsError *bool `json:"is_error,omitempty"`
@@ -54579,7 +54693,9 @@ type ToolResponseMockConfigInput struct {
 	ParameterConditions *[]UnitTestToolCallParameter `json:"parameter_conditions,omitempty"`
 }
 
-// ToolResponseMockConfigOutput defines model for ToolResponseMockConfig-Output.
+// ToolResponseMockConfigOutput For the escalate system tool in a simulation, `is_error` picks the outcome
+// (false: handed over, true: failed) and `mock_result` is ignored. An exact
+// condition on `escalation_rule` limits the mock to that rule.
 type ToolResponseMockConfigOutput struct {
 	// IsError If true, the mock result is surfaced to the LLM as a tool error rather than a successful result.
 	IsError *bool `json:"is_error,omitempty"`
@@ -55591,6 +55707,15 @@ type UpdateClientParams struct {
 // UpdateClientParamsSmbToolType defines model for UpdateClientParams.SmbToolType.
 type UpdateClientParamsSmbToolType string
 
+// UpdateConversationGroupRequestModel Only fields present in the request are applied; `description=None` clears it.
+type UpdateConversationGroupRequestModel struct {
+	// Description New description of the conversation group.
+	Description *string `json:"description,omitempty"`
+
+	// Title Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.
+	Title *string `json:"title,omitempty"`
+}
+
 // UpdateDocumentChunkingOverrideRequestModel defines model for UpdateDocumentChunkingOverrideRequestModel.
 type UpdateDocumentChunkingOverrideRequestModel struct {
 	// ChunkingOverride RAG chunking override for a document or folder. Null clears the override so ancestors and embedding model defaults apply.
@@ -55646,6 +55771,19 @@ type UpdateLocationParams struct {
 
 // UpdateLocationParamsSmbToolType defines model for UpdateLocationParams.SmbToolType.
 type UpdateLocationParamsSmbToolType string
+
+// UpdateMTLSAuthRequest defines model for UpdateMTLSAuthRequest.
+type UpdateMTLSAuthRequest struct {
+	AuthType          *UpdateMTLSAuthRequestAuthType `json:"auth_type,omitempty"`
+	CaCertificate     *string                        `json:"ca_certificate,omitempty"`
+	ClientCertificate *string                        `json:"client_certificate,omitempty"`
+	ClientKey         *string                        `json:"client_key,omitempty"`
+	KeyPassphrase     *string                        `json:"key_passphrase,omitempty"`
+	Provider          *string                        `json:"provider,omitempty"`
+}
+
+// UpdateMTLSAuthRequestAuthType defines model for UpdateMTLSAuthRequest.AuthType.
+type UpdateMTLSAuthRequestAuthType string
 
 // UpdateMemberUsageLimitRequestModel defines model for UpdateMemberUsageLimitRequestModel.
 type UpdateMemberUsageLimitRequestModel struct {
@@ -55786,15 +55924,6 @@ type UpdateProductParams struct {
 // UpdateProductParamsSmbToolType defines model for UpdateProductParams.SmbToolType.
 type UpdateProductParamsSmbToolType string
 
-// UpdateRealtimeConversationGroupRequestModel Only fields present in the request are applied; `description=None` clears it.
-type UpdateRealtimeConversationGroupRequestModel struct {
-	// Description New description of the conversation group.
-	Description *string `json:"description,omitempty"`
-
-	// Title Name of the conversation group. Names are unique per workspace, ignoring case and extra whitespace, and at most 64 characters.
-	Title *string `json:"title,omitempty"`
-}
-
 // UpdateResellerWorkspaceRequest defines model for UpdateResellerWorkspaceRequest.
 type UpdateResellerWorkspaceRequest struct {
 	// Metadata Replaces the workspace's whole metadata map; send `{}` to clear it. Omitted leaves it unchanged.
@@ -55888,7 +56017,7 @@ type UpdateSimulationTestRequest struct {
 	// ToolMockConfig Configuration for which tools to mock and fallback behavior.
 	ToolMockConfig *SimulationToolMockBehaviorConfig `json:"tool_mock_config,omitempty"`
 
-	// ToolMockOverrides Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config).
+	// ToolMockOverrides Test-specific response mocks, keyed by tool ID. Applied ahead of the tool's shared mocks and only within this test. Only take effect for tools that are mocked (see tool_mock_config). For the escalate tool ('__system_escalate'), a mock's is_error picks the outcome (false: the conversation is handed over and ends, true: the escalation fails and the rule's on_failure applies), its mock_result is ignored, and an escalation no mock matches fails. Mocking escalate requires conversation_initiation_source.
 	ToolMockOverrides *map[string][]ToolResponseMockConfigInput `json:"tool_mock_overrides,omitempty"`
 	Type              *UpdateSimulationTestRequestType          `json:"type,omitempty"`
 }
@@ -60526,6 +60655,12 @@ type RebasePreviewRouteParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// RevertBranchRouteParams defines parameters for RevertBranchRoute.
+type RevertBranchRouteParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // MergeBranchIntoTargetParams defines parameters for MergeBranchIntoTarget.
 type MergeBranchIntoTargetParams struct {
 	// TargetBranchId The ID of the target branch to merge into.
@@ -65073,6 +65208,9 @@ type EditChapterParams struct {
 
 // ConvertChapterEndpointParams defines parameters for ConvertChapterEndpoint.
 type ConvertChapterEndpointParams struct {
+	// RegenerateOutdated Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
+	RegenerateOutdated *bool `form:"regenerate_outdated,omitempty" json:"regenerate_outdated,omitempty"`
+
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
@@ -65103,6 +65241,9 @@ type EditProjectContentParams struct {
 
 // ConvertProjectEndpointParams defines parameters for ConvertProjectEndpoint.
 type ConvertProjectEndpointParams struct {
+	// RegenerateOutdated Whether to also regenerate the converted paragraphs whose audio no longer matches the current settings.
+	RegenerateOutdated *bool `form:"regenerate_outdated,omitempty" json:"regenerate_outdated,omitempty"`
+
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
@@ -66156,6 +66297,9 @@ type UpdateProcedureVisibilityRouteJSONRequestBody = UpdateProcedureVisibilityRe
 // RebaseBranchRouteJSONRequestBody defines body for RebaseBranchRoute for application/json ContentType.
 type RebaseBranchRouteJSONRequestBody = BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost
 
+// RevertBranchRouteJSONRequestBody defines body for RevertBranchRoute for application/json ContentType.
+type RevertBranchRouteJSONRequestBody = BodyRevertABranchToAVersionV1ConvaiAgentsAgentIdBranchesBranchIdRevertPost
+
 // MergeBranchIntoTargetJSONRequestBody defines body for MergeBranchIntoTarget for application/json ContentType.
 type MergeBranchIntoTargetJSONRequestBody = BodyMergeABranchIntoATargetBranchV1ConvaiAgentsAgentIdBranchesSourceBranchIdMergePost
 
@@ -66371,10 +66515,10 @@ type UpdatePhoneNumberRouteJSONRequestBody = UpdatePhoneNumberRequest
 type CreateRealtimeSessionJSONRequestBody = CreateRealtimeSessionJSONBody
 
 // CreateConversationGroupRouteJSONRequestBody defines body for CreateConversationGroupRoute for application/json ContentType.
-type CreateConversationGroupRouteJSONRequestBody = CreateRealtimeConversationGroupRequestModel
+type CreateConversationGroupRouteJSONRequestBody = CreateConversationGroupRequestModel
 
 // UpdateConversationGroupRouteJSONRequestBody defines body for UpdateConversationGroupRoute for application/json ContentType.
-type UpdateConversationGroupRouteJSONRequestBody = UpdateRealtimeConversationGroupRequestModel
+type UpdateConversationGroupRouteJSONRequestBody = UpdateConversationGroupRequestModel
 
 // SetConversationGroupRouteJSONRequestBody defines body for SetConversationGroupRoute for application/json ContentType.
 type SetConversationGroupRouteJSONRequestBody = SetConversationGroupRequestModel
@@ -75481,6 +75625,182 @@ func (t CustomLLM_RequestHeaders_AdditionalProperties) MarshalJSON() ([]byte, er
 }
 
 func (t *CustomLLM_RequestHeaders_AdditionalProperties) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsDataCollectionJsonSchemaPropertyConstantValue0 returns the union data inside the DataCollectionJsonSchemaProperty_ConstantValue as a DataCollectionJsonSchemaPropertyConstantValue0
+func (t DataCollectionJsonSchemaProperty_ConstantValue) AsDataCollectionJsonSchemaPropertyConstantValue0() (DataCollectionJsonSchemaPropertyConstantValue0, error) {
+	var body DataCollectionJsonSchemaPropertyConstantValue0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDataCollectionJsonSchemaPropertyConstantValue0 overwrites any union data inside the DataCollectionJsonSchemaProperty_ConstantValue as the provided DataCollectionJsonSchemaPropertyConstantValue0
+func (t *DataCollectionJsonSchemaProperty_ConstantValue) FromDataCollectionJsonSchemaPropertyConstantValue0(v DataCollectionJsonSchemaPropertyConstantValue0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDataCollectionJsonSchemaPropertyConstantValue0 performs a merge with any union data inside the DataCollectionJsonSchemaProperty_ConstantValue, using the provided DataCollectionJsonSchemaPropertyConstantValue0
+func (t *DataCollectionJsonSchemaProperty_ConstantValue) MergeDataCollectionJsonSchemaPropertyConstantValue0(v DataCollectionJsonSchemaPropertyConstantValue0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDataCollectionJsonSchemaPropertyConstantValue1 returns the union data inside the DataCollectionJsonSchemaProperty_ConstantValue as a DataCollectionJsonSchemaPropertyConstantValue1
+func (t DataCollectionJsonSchemaProperty_ConstantValue) AsDataCollectionJsonSchemaPropertyConstantValue1() (DataCollectionJsonSchemaPropertyConstantValue1, error) {
+	var body DataCollectionJsonSchemaPropertyConstantValue1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDataCollectionJsonSchemaPropertyConstantValue1 overwrites any union data inside the DataCollectionJsonSchemaProperty_ConstantValue as the provided DataCollectionJsonSchemaPropertyConstantValue1
+func (t *DataCollectionJsonSchemaProperty_ConstantValue) FromDataCollectionJsonSchemaPropertyConstantValue1(v DataCollectionJsonSchemaPropertyConstantValue1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDataCollectionJsonSchemaPropertyConstantValue1 performs a merge with any union data inside the DataCollectionJsonSchemaProperty_ConstantValue, using the provided DataCollectionJsonSchemaPropertyConstantValue1
+func (t *DataCollectionJsonSchemaProperty_ConstantValue) MergeDataCollectionJsonSchemaPropertyConstantValue1(v DataCollectionJsonSchemaPropertyConstantValue1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDataCollectionJsonSchemaPropertyConstantValue2 returns the union data inside the DataCollectionJsonSchemaProperty_ConstantValue as a DataCollectionJsonSchemaPropertyConstantValue2
+func (t DataCollectionJsonSchemaProperty_ConstantValue) AsDataCollectionJsonSchemaPropertyConstantValue2() (DataCollectionJsonSchemaPropertyConstantValue2, error) {
+	var body DataCollectionJsonSchemaPropertyConstantValue2
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDataCollectionJsonSchemaPropertyConstantValue2 overwrites any union data inside the DataCollectionJsonSchemaProperty_ConstantValue as the provided DataCollectionJsonSchemaPropertyConstantValue2
+func (t *DataCollectionJsonSchemaProperty_ConstantValue) FromDataCollectionJsonSchemaPropertyConstantValue2(v DataCollectionJsonSchemaPropertyConstantValue2) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDataCollectionJsonSchemaPropertyConstantValue2 performs a merge with any union data inside the DataCollectionJsonSchemaProperty_ConstantValue, using the provided DataCollectionJsonSchemaPropertyConstantValue2
+func (t *DataCollectionJsonSchemaProperty_ConstantValue) MergeDataCollectionJsonSchemaPropertyConstantValue2(v DataCollectionJsonSchemaPropertyConstantValue2) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDataCollectionJsonSchemaPropertyConstantValue3 returns the union data inside the DataCollectionJsonSchemaProperty_ConstantValue as a DataCollectionJsonSchemaPropertyConstantValue3
+func (t DataCollectionJsonSchemaProperty_ConstantValue) AsDataCollectionJsonSchemaPropertyConstantValue3() (DataCollectionJsonSchemaPropertyConstantValue3, error) {
+	var body DataCollectionJsonSchemaPropertyConstantValue3
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDataCollectionJsonSchemaPropertyConstantValue3 overwrites any union data inside the DataCollectionJsonSchemaProperty_ConstantValue as the provided DataCollectionJsonSchemaPropertyConstantValue3
+func (t *DataCollectionJsonSchemaProperty_ConstantValue) FromDataCollectionJsonSchemaPropertyConstantValue3(v DataCollectionJsonSchemaPropertyConstantValue3) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDataCollectionJsonSchemaPropertyConstantValue3 performs a merge with any union data inside the DataCollectionJsonSchemaProperty_ConstantValue, using the provided DataCollectionJsonSchemaPropertyConstantValue3
+func (t *DataCollectionJsonSchemaProperty_ConstantValue) MergeDataCollectionJsonSchemaPropertyConstantValue3(v DataCollectionJsonSchemaPropertyConstantValue3) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DataCollectionJsonSchemaProperty_ConstantValue) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DataCollectionJsonSchemaProperty_ConstantValue) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsDataCollectionJsonSchemaPropertyType0 returns the union data inside the DataCollectionJsonSchemaProperty_Type as a DataCollectionJsonSchemaPropertyType0
+func (t DataCollectionJsonSchemaProperty_Type) AsDataCollectionJsonSchemaPropertyType0() (DataCollectionJsonSchemaPropertyType0, error) {
+	var body DataCollectionJsonSchemaPropertyType0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDataCollectionJsonSchemaPropertyType0 overwrites any union data inside the DataCollectionJsonSchemaProperty_Type as the provided DataCollectionJsonSchemaPropertyType0
+func (t *DataCollectionJsonSchemaProperty_Type) FromDataCollectionJsonSchemaPropertyType0(v DataCollectionJsonSchemaPropertyType0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDataCollectionJsonSchemaPropertyType0 performs a merge with any union data inside the DataCollectionJsonSchemaProperty_Type, using the provided DataCollectionJsonSchemaPropertyType0
+func (t *DataCollectionJsonSchemaProperty_Type) MergeDataCollectionJsonSchemaPropertyType0(v DataCollectionJsonSchemaPropertyType0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDataCollectionJsonSchemaPropertyType1 returns the union data inside the DataCollectionJsonSchemaProperty_Type as a DataCollectionJsonSchemaPropertyType1
+func (t DataCollectionJsonSchemaProperty_Type) AsDataCollectionJsonSchemaPropertyType1() (DataCollectionJsonSchemaPropertyType1, error) {
+	var body DataCollectionJsonSchemaPropertyType1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDataCollectionJsonSchemaPropertyType1 overwrites any union data inside the DataCollectionJsonSchemaProperty_Type as the provided DataCollectionJsonSchemaPropertyType1
+func (t *DataCollectionJsonSchemaProperty_Type) FromDataCollectionJsonSchemaPropertyType1(v DataCollectionJsonSchemaPropertyType1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDataCollectionJsonSchemaPropertyType1 performs a merge with any union data inside the DataCollectionJsonSchemaProperty_Type, using the provided DataCollectionJsonSchemaPropertyType1
+func (t *DataCollectionJsonSchemaProperty_Type) MergeDataCollectionJsonSchemaPropertyType1(v DataCollectionJsonSchemaPropertyType1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DataCollectionJsonSchemaProperty_Type) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DataCollectionJsonSchemaProperty_Type) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -107903,6 +108223,32 @@ func (t *UpdateAuthConnectionJSONBody) MergeUpdateOAuth2JWTRequest(v UpdateOAuth
 	return err
 }
 
+// AsUpdateMTLSAuthRequest returns the union data inside the UpdateAuthConnectionJSONBody as a UpdateMTLSAuthRequest
+func (t UpdateAuthConnectionJSONBody) AsUpdateMTLSAuthRequest() (UpdateMTLSAuthRequest, error) {
+	var body UpdateMTLSAuthRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromUpdateMTLSAuthRequest overwrites any union data inside the UpdateAuthConnectionJSONBody as the provided UpdateMTLSAuthRequest
+func (t *UpdateAuthConnectionJSONBody) FromUpdateMTLSAuthRequest(v UpdateMTLSAuthRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeUpdateMTLSAuthRequest performs a merge with any union data inside the UpdateAuthConnectionJSONBody, using the provided UpdateMTLSAuthRequest
+func (t *UpdateAuthConnectionJSONBody) MergeUpdateMTLSAuthRequest(v UpdateMTLSAuthRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t UpdateAuthConnectionJSONBody) MarshalJSON() ([]byte, error) {
 	b, err := t.union.MarshalJSON()
 	return b, err
@@ -109057,6 +109403,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /v1/convai/agents/{agent_id}/branches/{branch_id}/rebase-preview (the `RebasePreviewRoute` operationId).
 	RebasePreviewRoute(ctx context.Context, agentId string, branchId string, params *RebasePreviewRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevertBranchRouteWithBody Revert A Branch To A Version
+	//
+	// Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert (the `RevertBranchRoute` operationId).
+	RevertBranchRouteWithBody(ctx context.Context, agentId string, branchId string, params *RevertBranchRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevertBranchRoute Revert A Branch To A Version
+	//
+	// Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert (the `RevertBranchRoute` operationId).
+	RevertBranchRoute(ctx context.Context, agentId string, branchId string, params *RevertBranchRouteParams, body RevertBranchRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MergeBranchIntoTargetWithBody Merge A Branch Into A Target Branch
 	//
@@ -112386,7 +112750,7 @@ type ClientInterface interface {
 	//
 	// Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 	//
-	// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+	// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 	//
 	// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
 	//
@@ -112404,7 +112768,7 @@ type ClientInterface interface {
 
 	// DubbingLipsyncGet Get Lipsync Job
 	//
-	// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+	// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
 	//
 	// Corresponds with GET /v1/lipsync/{lipsync_id} (the `DubbingLipsyncGet` operationId).
 	DubbingLipsyncGet(ctx context.Context, lipsyncId string, params *DubbingLipsyncGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -116817,6 +117181,44 @@ func (c *Client) RebaseBranchRoute(ctx context.Context, agentId string, branchId
 // Corresponds with GET /v1/convai/agents/{agent_id}/branches/{branch_id}/rebase-preview (the `RebasePreviewRoute` operationId).
 func (c *Client) RebasePreviewRoute(ctx context.Context, agentId string, branchId string, params *RebasePreviewRouteParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRebasePreviewRouteRequest(c.Server, agentId, branchId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevertBranchRouteWithBody Revert A Branch To A Version
+//
+// Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert (the `RevertBranchRoute` operationId).
+func (c *Client) RevertBranchRouteWithBody(ctx context.Context, agentId string, branchId string, params *RevertBranchRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevertBranchRouteRequestWithBody(c.Server, agentId, branchId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevertBranchRoute Revert A Branch To A Version
+//
+// Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert (the `RevertBranchRoute` operationId).
+func (c *Client) RevertBranchRoute(ctx context.Context, agentId string, branchId string, params *RevertBranchRouteParams, body RevertBranchRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevertBranchRouteRequest(c.Server, agentId, branchId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -124020,7 +124422,7 @@ func (c *Client) GetAudioFullFromSpeechHistoryItem(ctx context.Context, historyI
 //
 // Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 //
-// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 //
 // The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
 //
@@ -124058,7 +124460,7 @@ func (c *Client) DubbingLipsyncDelete(ctx context.Context, lipsyncId string, par
 
 // DubbingLipsyncGet Get Lipsync Job
 //
-// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
 //
 // Corresponds with GET /v1/lipsync/{lipsync_id} (the `DubbingLipsyncGet` operationId).
 func (c *Client) DubbingLipsyncGet(ctx context.Context, lipsyncId string, params *DubbingLipsyncGetParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -134557,6 +134959,75 @@ func NewRebasePreviewRouteRequest(server string, agentId string, branchId string
 	if err != nil {
 		return nil, err
 	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewRevertBranchRouteRequest calls the generic RevertBranchRoute builder with application/json body
+func NewRevertBranchRouteRequest(server string, agentId string, branchId string, params *RevertBranchRouteParams, body RevertBranchRouteJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRevertBranchRouteRequestWithBody(server, agentId, branchId, params, "application/json", bodyReader)
+}
+
+// NewRevertBranchRouteRequestWithBody constructs an http.Request for the RevertBranchRoute method, with any body, and a specified content type
+func NewRevertBranchRouteRequestWithBody(server string, agentId string, branchId string, params *RevertBranchRouteParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agent_id", agentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "branch_id", branchId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/convai/agents/%s/branches/%s/revert", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	if params != nil {
 
@@ -166175,6 +166646,33 @@ func NewConvertChapterEndpointRequest(server string, projectId string, chapterId
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.RegenerateOutdated != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "regenerate_outdated", *params.RegenerateOutdated, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -166468,6 +166966,33 @@ func NewConvertProjectEndpointRequest(server string, projectId string, params *C
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.RegenerateOutdated != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "regenerate_outdated", *params.RegenerateOutdated, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
@@ -174259,6 +174784,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/convai/agents/{agent_id}/branches/{branch_id}/rebase-preview (the `RebasePreviewRoute` operationId).
 	RebasePreviewRouteWithResponse(ctx context.Context, agentId string, branchId string, params *RebasePreviewRouteParams, reqEditors ...RequestEditorFn) (*RebasePreviewRouteResponse, error)
 
+	// RevertBranchRouteWithBodyWithResponse Revert A Branch To A Version
+	//
+	// Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert (the `RevertBranchRoute` operationId).
+	RevertBranchRouteWithBodyWithResponse(ctx context.Context, agentId string, branchId string, params *RevertBranchRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevertBranchRouteResponse, error)
+
+	// RevertBranchRouteWithResponse Revert A Branch To A Version
+	//
+	// Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert (the `RevertBranchRoute` operationId).
+	RevertBranchRouteWithResponse(ctx context.Context, agentId string, branchId string, params *RevertBranchRouteParams, body RevertBranchRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*RevertBranchRouteResponse, error)
+
 	// MergeBranchIntoTargetWithBodyWithResponse Merge A Branch Into A Target Branch
 	//
 	// Merge a branch into a target branch. If both branches changed the same field, the merge returns 409 unless `conflict_resolutions` settles every conflict the merge preview reports, or `force` is set.
@@ -177915,7 +178458,7 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 	//
-	// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+	// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 	//
 	// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
 	//
@@ -177935,7 +178478,7 @@ type ClientWithResponsesInterface interface {
 
 	// DubbingLipsyncGetWithResponse Get Lipsync Job
 	//
-	// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+	// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -183788,6 +184331,54 @@ func (r RebasePreviewRouteResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RebasePreviewRouteResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevertBranchRouteResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RevertBranchRouteResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RevertBranchRouteResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r RevertBranchRouteResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevertBranchRouteResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevertBranchRouteResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevertBranchRouteResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -191922,13 +192513,13 @@ type ListConversationGroupsRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *RealtimeConversationGroupsResponseModel
+	JSON200 *ConversationGroupsResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListConversationGroupsRouteResponse) GetJSON200() *RealtimeConversationGroupsResponseModel {
+func (r ListConversationGroupsRouteResponse) GetJSON200() *ConversationGroupsResponseModel {
 	return r.JSON200
 }
 
@@ -191970,13 +192561,13 @@ type CreateConversationGroupRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *RealtimeConversationGroupResponseModel
+	JSON200 *ConversationGroupResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateConversationGroupRouteResponse) GetJSON200() *RealtimeConversationGroupResponseModel {
+func (r CreateConversationGroupRouteResponse) GetJSON200() *ConversationGroupResponseModel {
 	return r.JSON200
 }
 
@@ -192066,13 +192657,13 @@ type GetConversationGroupRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *RealtimeConversationGroupResponseModel
+	JSON200 *ConversationGroupResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetConversationGroupRouteResponse) GetJSON200() *RealtimeConversationGroupResponseModel {
+func (r GetConversationGroupRouteResponse) GetJSON200() *ConversationGroupResponseModel {
 	return r.JSON200
 }
 
@@ -192114,13 +192705,13 @@ type UpdateConversationGroupRouteResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *RealtimeConversationGroupResponseModel
+	JSON200 *ConversationGroupResponseModel
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateConversationGroupRouteResponse) GetJSON200() *RealtimeConversationGroupResponseModel {
+func (r UpdateConversationGroupRouteResponse) GetJSON200() *ConversationGroupResponseModel {
 	return r.JSON200
 }
 
@@ -211210,6 +211801,36 @@ func (c *ClientWithResponses) RebasePreviewRouteWithResponse(ctx context.Context
 	return ParseRebasePreviewRouteResponse(rsp)
 }
 
+// RevertBranchRouteWithBodyWithResponse Revert A Branch To A Version
+//
+// Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert (the `RevertBranchRoute` operationId).
+func (c *ClientWithResponses) RevertBranchRouteWithBodyWithResponse(ctx context.Context, agentId string, branchId string, params *RevertBranchRouteParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RevertBranchRouteResponse, error) {
+	rsp, err := c.RevertBranchRouteWithBody(ctx, agentId, branchId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevertBranchRouteResponse(rsp)
+}
+
+// RevertBranchRouteWithResponse Revert A Branch To A Version
+//
+// Commit a new version on the branch with the content of an earlier version of the agent. The request fails with 409 if the branch tip is no longer `expected_tip_version_id`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/convai/agents/{agent_id}/branches/{branch_id}/revert (the `RevertBranchRoute` operationId).
+func (c *ClientWithResponses) RevertBranchRouteWithResponse(ctx context.Context, agentId string, branchId string, params *RevertBranchRouteParams, body RevertBranchRouteJSONRequestBody, reqEditors ...RequestEditorFn) (*RevertBranchRouteResponse, error) {
+	rsp, err := c.RevertBranchRoute(ctx, agentId, branchId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevertBranchRouteResponse(rsp)
+}
+
 // MergeBranchIntoTargetWithBodyWithResponse Merge A Branch Into A Target Branch
 //
 // Merge a branch into a target branch. If both branches changed the same field, the merge returns 409 unless `conflict_resolutions` settles every conflict the merge preview reports, or `force` is set.
@@ -217199,7 +217820,7 @@ func (c *ClientWithResponses) GetAudioFullFromSpeechHistoryItemWithResponse(ctx 
 //
 // Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 //
-// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, or `failed`.
+// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 //
 // The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
 //
@@ -217231,7 +217852,7 @@ func (c *ClientWithResponses) DubbingLipsyncDeleteWithResponse(ctx context.Conte
 
 // DubbingLipsyncGetWithResponse Get Lipsync Job
 //
-// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed`, `error` says why.
+// Get a lipsync job's status. Once it is `completed`, `outputs.synced_video` holds a signed download URL for the lipsynced video; if it `failed` or was `rejected`, `error` says why.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -224681,6 +225302,39 @@ func ParseRebasePreviewRouteResponse(rsp *http.Response) (*RebasePreviewRouteRes
 	return response, nil
 }
 
+// ParseRevertBranchRouteResponse parses an HTTP response from a RevertBranchRouteWithResponse call
+func ParseRevertBranchRouteResponse(rsp *http.Response) (*RevertBranchRouteResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevertBranchRouteResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseMergeBranchIntoTargetResponse parses an HTTP response from a MergeBranchIntoTargetWithResponse call
 func ParseMergeBranchIntoTargetResponse(rsp *http.Response) (*MergeBranchIntoTargetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -230345,7 +230999,7 @@ func ParseListConversationGroupsRouteResponse(rsp *http.Response) (*ListConversa
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest RealtimeConversationGroupsResponseModel
+		var dest ConversationGroupsResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -230378,7 +231032,7 @@ func ParseCreateConversationGroupRouteResponse(rsp *http.Response) (*CreateConve
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest RealtimeConversationGroupResponseModel
+		var dest ConversationGroupResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -230444,7 +231098,7 @@ func ParseGetConversationGroupRouteResponse(rsp *http.Response) (*GetConversatio
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest RealtimeConversationGroupResponseModel
+		var dest ConversationGroupResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -230477,7 +231131,7 @@ func ParseUpdateConversationGroupRouteResponse(rsp *http.Response) (*UpdateConve
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest RealtimeConversationGroupResponseModel
+		var dest ConversationGroupResponseModel
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

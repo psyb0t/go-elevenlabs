@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.29.0, 2026-12-18
+
+- Removed `CreateRealtimeConversationGroupRequestModel`, `UpdateRealtimeConversationGroupRequestModel`, `RealtimeConversationGroupResponseModel`, `RealtimeConversationGroupsResponseModel` and `RealtimeConversationGroupSharingSummary` with its `EveryoneRole` enum and constants. Use the new `ConversationGroup*` types instead.
+- Added `CreateConversationGroupRequestModel`, `UpdateConversationGroupRequestModel`, `ConversationGroupResponseModel`, `ConversationGroupsResponseModel` and `ConversationGroupSharingSummary` with its `EveryoneRole` enum.
+- Changed `DataCollectionResultCommonModel.JsonSchema` from `*LiteralJsonSchemaProperty` to `*DataCollectionJsonSchemaProperty`. Added that type with its `Type0`, `Type1` and constant value variants.
+- Added the branch revert endpoint: `RevertBranchRoute`, `RevertBranchRouteWithBody`, the `WithResponse` variants, `RevertBranchRouteParams`, `RevertBranchRouteJSONRequestBody` and the request and response parsers. These methods were also added to `ClientInterface` and `ClientWithResponsesInterface`, so custom implementations of those interfaces must add them.
+- Added `UpdateMTLSAuthRequest` and `UpdateMTLSAuthRequestAuthType`, with `AsUpdateMTLSAuthRequest`, `FromUpdateMTLSAuthRequest` and `MergeUpdateMTLSAuthRequest` on `UpdateAuthConnectionJSONBody`.
+- Added the `RegenerateOutdated` field to `ConvertChapterEndpointParams` and `ConvertProjectEndpointParams`.
+- Added `LipsyncResponseStatusRejected`.
+
 ## v0.28.2, 2026-12-17
 
 - Regenerated the generated code (1 file changed, 1079 insertions(+), 107 deletions(-)).
