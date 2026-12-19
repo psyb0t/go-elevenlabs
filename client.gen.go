@@ -8722,6 +8722,7 @@ func (e EndProcedureToolConfigSystemToolType) Valid() bool {
 // Defines values for EndProcedureToolErrorStatus.
 const (
 	EndProcedureToolErrorStatusInvalidId EndProcedureToolErrorStatus = "invalid_id"
+	EndProcedureToolErrorStatusNotActive EndProcedureToolErrorStatus = "not_active"
 	EndProcedureToolErrorStatusNotFound  EndProcedureToolErrorStatus = "not_found"
 )
 
@@ -8729,6 +8730,8 @@ const (
 func (e EndProcedureToolErrorStatus) Valid() bool {
 	switch e {
 	case EndProcedureToolErrorStatusInvalidId:
+		return true
+	case EndProcedureToolErrorStatusNotActive:
 		return true
 	case EndProcedureToolErrorStatusNotFound:
 		return true
@@ -12583,6 +12586,21 @@ func (e LeaveMessageParamsSmbToolType) Valid() bool {
 	}
 }
 
+// Defines values for LibraryVoiceResponseModelAddBlockedReason.
+const (
+	LibraryVoiceResponseModelAddBlockedReasonCustomRatesDisabledByWorkspace LibraryVoiceResponseModelAddBlockedReason = "custom_rates_disabled_by_workspace"
+)
+
+// Valid indicates whether the value is a known member of the LibraryVoiceResponseModelAddBlockedReason enum.
+func (e LibraryVoiceResponseModelAddBlockedReason) Valid() bool {
+	switch e {
+	case LibraryVoiceResponseModelAddBlockedReasonCustomRatesDisabledByWorkspace:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LibraryVoiceResponseModelCategory.
 const (
 	LibraryVoiceResponseModelCategoryCloned       LibraryVoiceResponseModelCategory = "cloned"
@@ -15271,6 +15289,27 @@ func (e PricingMode) Valid() bool {
 	}
 }
 
+// Defines values for PriorityIntent.
+const (
+	PriorityIntentEmergency PriorityIntent = "emergency"
+	PriorityIntentNormal    PriorityIntent = "normal"
+	PriorityIntentUrgent    PriorityIntent = "urgent"
+)
+
+// Valid indicates whether the value is a known member of the PriorityIntent enum.
+func (e PriorityIntent) Valid() bool {
+	switch e {
+	case PriorityIntentEmergency:
+		return true
+	case PriorityIntentNormal:
+		return true
+	case PriorityIntentUrgent:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PrivateKeyJWTResponseAlgorithm.
 const (
 	PrivateKeyJWTResponseAlgorithmHS256 PrivateKeyJWTResponseAlgorithm = "HS256"
@@ -16261,6 +16300,96 @@ func (e ReceptionAgentInfoResponseCurrency) Valid() bool {
 	}
 }
 
+// Defines values for ReceptionConversationDirection.
+const (
+	ReceptionConversationDirectionInbound  ReceptionConversationDirection = "inbound"
+	ReceptionConversationDirectionOutbound ReceptionConversationDirection = "outbound"
+)
+
+// Valid indicates whether the value is a known member of the ReceptionConversationDirection enum.
+func (e ReceptionConversationDirection) Valid() bool {
+	switch e {
+	case ReceptionConversationDirectionInbound:
+		return true
+	case ReceptionConversationDirectionOutbound:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReceptionConversationStatus.
+const (
+	ReceptionConversationStatusDone       ReceptionConversationStatus = "done"
+	ReceptionConversationStatusFailed     ReceptionConversationStatus = "failed"
+	ReceptionConversationStatusInProgress ReceptionConversationStatus = "in-progress"
+	ReceptionConversationStatusInitiated  ReceptionConversationStatus = "initiated"
+	ReceptionConversationStatusProcessing ReceptionConversationStatus = "processing"
+)
+
+// Valid indicates whether the value is a known member of the ReceptionConversationStatus enum.
+func (e ReceptionConversationStatus) Valid() bool {
+	switch e {
+	case ReceptionConversationStatusDone:
+		return true
+	case ReceptionConversationStatusFailed:
+		return true
+	case ReceptionConversationStatusInProgress:
+		return true
+	case ReceptionConversationStatusInitiated:
+		return true
+	case ReceptionConversationStatusProcessing:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReceptionConversationDetailDirection.
+const (
+	ReceptionConversationDetailDirectionInbound  ReceptionConversationDetailDirection = "inbound"
+	ReceptionConversationDetailDirectionOutbound ReceptionConversationDetailDirection = "outbound"
+)
+
+// Valid indicates whether the value is a known member of the ReceptionConversationDetailDirection enum.
+func (e ReceptionConversationDetailDirection) Valid() bool {
+	switch e {
+	case ReceptionConversationDetailDirectionInbound:
+		return true
+	case ReceptionConversationDetailDirectionOutbound:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReceptionConversationDetailStatus.
+const (
+	ReceptionConversationDetailStatusDone       ReceptionConversationDetailStatus = "done"
+	ReceptionConversationDetailStatusFailed     ReceptionConversationDetailStatus = "failed"
+	ReceptionConversationDetailStatusInProgress ReceptionConversationDetailStatus = "in-progress"
+	ReceptionConversationDetailStatusInitiated  ReceptionConversationDetailStatus = "initiated"
+	ReceptionConversationDetailStatusProcessing ReceptionConversationDetailStatus = "processing"
+)
+
+// Valid indicates whether the value is a known member of the ReceptionConversationDetailStatus enum.
+func (e ReceptionConversationDetailStatus) Valid() bool {
+	switch e {
+	case ReceptionConversationDetailStatusDone:
+		return true
+	case ReceptionConversationDetailStatusFailed:
+		return true
+	case ReceptionConversationDetailStatusInProgress:
+		return true
+	case ReceptionConversationDetailStatusInitiated:
+		return true
+	case ReceptionConversationDetailStatusProcessing:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReceptionCustomerFacingAgentDeactivationReason.
 const (
 	ReceptionCustomerFacingAgentDeactivationReasonTierDowngrade ReceptionCustomerFacingAgentDeactivationReason = "tier_downgrade"
@@ -16306,6 +16435,27 @@ func (e ReceptionGrantReason) Valid() bool {
 	case ReceptionGrantReasonTierChange:
 		return true
 	case ReceptionGrantReasonTrial:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReceptionKnowledgeGapStatus.
+const (
+	ReceptionKnowledgeGapStatusAnswered  ReceptionKnowledgeGapStatus = "answered"
+	ReceptionKnowledgeGapStatusDismissed ReceptionKnowledgeGapStatus = "dismissed"
+	ReceptionKnowledgeGapStatusOpen      ReceptionKnowledgeGapStatus = "open"
+)
+
+// Valid indicates whether the value is a known member of the ReceptionKnowledgeGapStatus enum.
+func (e ReceptionKnowledgeGapStatus) Valid() bool {
+	switch e {
+	case ReceptionKnowledgeGapStatusAnswered:
+		return true
+	case ReceptionKnowledgeGapStatusDismissed:
+		return true
+	case ReceptionKnowledgeGapStatusOpen:
 		return true
 	default:
 		return false
@@ -16402,6 +16552,24 @@ func (e ReceptionServiceKind) Valid() bool {
 	case ReceptionServiceKindGroup:
 		return true
 	case ReceptionServiceKindRental:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReceptionTranscriptRole.
+const (
+	ReceptionTranscriptRoleCaller       ReceptionTranscriptRole = "caller"
+	ReceptionTranscriptRoleReceptionist ReceptionTranscriptRole = "receptionist"
+)
+
+// Valid indicates whether the value is a known member of the ReceptionTranscriptRole enum.
+func (e ReceptionTranscriptRole) Valid() bool {
+	switch e {
+	case ReceptionTranscriptRoleCaller:
+		return true
+	case ReceptionTranscriptRoleReceptionist:
 		return true
 	default:
 		return false
@@ -16618,6 +16786,27 @@ func (e ReceptionUpdateAgentInfoRequestCurrency) Valid() bool {
 	case ReceptionUpdateAgentInfoRequestCurrencyZAR:
 		return true
 	case ReceptionUpdateAgentInfoRequestCurrencyZMW:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ReceptionUsageState.
+const (
+	ReceptionUsageStateOverage         ReceptionUsageState = "overage"
+	ReceptionUsageStateStopped         ReceptionUsageState = "stopped"
+	ReceptionUsageStateWithinAllowance ReceptionUsageState = "within_allowance"
+)
+
+// Valid indicates whether the value is a known member of the ReceptionUsageState enum.
+func (e ReceptionUsageState) Valid() bool {
+	switch e {
+	case ReceptionUsageStateOverage:
+		return true
+	case ReceptionUsageStateStopped:
+		return true
+	case ReceptionUsageStateWithinAllowance:
 		return true
 	default:
 		return false
@@ -29273,6 +29462,7 @@ type AuditClassName string
 
 // AuthConnectionDependencies Dependencies that use an auth connection
 type AuthConnectionDependencies struct {
+	EnvironmentVariables   *[]DependentEnvironmentVariableIdentifier     `json:"environment_variables,omitempty"`
 	IntegrationConnections *[]DependentIntegrationConnectionIdentifier   `json:"integration_connections,omitempty"`
 	McpServers             *[]AuthConnectionDependencies_McpServers_Item `json:"mcp_servers,omitempty"`
 	Tools                  *[]AuthConnectionDependencies_Tools_Item      `json:"tools,omitempty"`
@@ -35241,6 +35431,7 @@ type ConversationHistoryErrorCommonModel struct {
 type ConversationHistoryEvaluationCriteriaResultCommonModel struct {
 	CriteriaId  string                  `json:"criteria_id"`
 	MaxScore    *int                    `json:"max_score,omitempty"`
+	Name        *string                 `json:"name,omitempty"`
 	Rationale   string                  `json:"rationale"`
 	Result      EvaluationSuccessResult `json:"result"`
 	Score       *int                    `json:"score,omitempty"`
@@ -37892,6 +38083,12 @@ type DependentBranchInfo struct {
 	BranchId   string `json:"branch_id"`
 	BranchName string `json:"branch_name"`
 	IsMain     bool   `json:"is_main"`
+}
+
+// DependentEnvironmentVariableIdentifier defines model for DependentEnvironmentVariableIdentifier.
+type DependentEnvironmentVariableIdentifier struct {
+	Id    string `json:"id"`
+	Label string `json:"label"`
 }
 
 // DependentIntegrationConnectionIdentifier Identifier for an integration connection that depends on an auth connection
@@ -42819,6 +43016,9 @@ type LibraryVoiceResponseModel struct {
 	// Accent The accent of the voice.
 	Accent string `json:"accent"`
 
+	// AddBlockedReason Set when a workspace setting stops the requesting workspace from adding this voice. Null does not guarantee that adding it succeeds. custom_rates_disabled_by_workspace: the voice has a custom rate and the workspace has turned off voices with custom rates.
+	AddBlockedReason *LibraryVoiceResponseModelAddBlockedReason `json:"add_blocked_reason,omitempty"`
+
 	// Age The age of the voice.
 	Age string `json:"age"`
 
@@ -42913,6 +43113,9 @@ type LibraryVoiceResponseModel struct {
 	YoutubeUsername *string `json:"youtube_username,omitempty"`
 }
 
+// LibraryVoiceResponseModelAddBlockedReason defines model for LibraryVoiceResponseModel.AddBlockedReason.
+type LibraryVoiceResponseModelAddBlockedReason string
+
 // LibraryVoiceResponseModelCategory The category of the voice.
 type LibraryVoiceResponseModelCategory string
 
@@ -42924,19 +43127,19 @@ type LipsyncOutputs struct {
 
 // LipsyncResponse defines model for LipsyncResponse.
 type LipsyncResponse struct {
-	// CompletedAt When the job completed or failed; null while it is in progress.
+	// CompletedAt When the job completed or failed; `null` while it is in progress.
 	CompletedAt *time.Time `json:"completed_at,omitempty"`
 
 	// CreatedAt When the job was created.
 	CreatedAt time.Time `json:"created_at"`
 
-	// DurationS Duration of the source video, in seconds; null until the video has been processed.
+	// DurationS Duration of the source video, in seconds; `null` until the video has been processed.
 	DurationS *float32 `json:"duration_s,omitempty"`
 
-	// Error Why the job failed; null unless `status` is `failed` or `rejected`.
+	// Error Why the job failed; `null` unless `status` is `failed` or `rejected`.
 	Error *DubbingError `json:"error,omitempty"`
 
-	// ExpiresAt When the job and its output are scheduled for deletion; null while it is in progress.
+	// ExpiresAt When the job and its output are scheduled for deletion; from then on the job can no longer be fetched. `null` while it is in progress.
 	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 
 	// LipsyncId Unique identifier of the lipsync job.
@@ -42945,17 +43148,17 @@ type LipsyncResponse struct {
 	// ModelId Identifier of the lipsync model used for the job.
 	ModelId string `json:"model_id"`
 
-	// Outputs Signed output URLs; null unless `status` is `completed`.
+	// Outputs Signed output URLs; `null` unless `status` is `completed`.
 	Outputs *LipsyncOutputs `json:"outputs,omitempty"`
 
 	// Reference The `reference` passed at creation, echoed verbatim.
 	Reference *string `json:"reference,omitempty"`
 
-	// Status `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
+	// Status `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
 	Status LipsyncResponseStatus `json:"status"`
 }
 
-// LipsyncResponseStatus `processing` while the media is being prepared and lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
+// LipsyncResponseStatus `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
 type LipsyncResponseStatus string
 
 // ListAgentProceduresParams defines model for ListAgentProceduresParams.
@@ -45524,6 +45727,9 @@ type PatchAgentIssueRequestModel struct {
 	// AssigneeUserId If provided, updates who is responsible for resolving this agent issue. Must be a workspace member with at least viewer access to the agent. Pass null to unassign. Omit to leave unchanged.
 	AssigneeUserId *string `json:"assignee_user_id,omitempty"`
 
+	// Labels If provided, replaces the agent issue's labels with this list. Pass an empty list to remove them all. Omit to leave unchanged. Each label is trimmed and must be 1 to 50 characters; duplicates are dropped.
+	Labels *[]string `json:"labels,omitempty"`
+
 	// Priority If provided, updates how urgently the agent issue needs attention. Pass null to clear it. Omit to leave unchanged.
 	Priority *AgentIssuePriority `json:"priority,omitempty"`
 
@@ -46167,6 +46373,9 @@ type Price struct {
 //     receptionist collects intake answers and files a quote request instead
 //     of booking a slot or taking an order.
 type PricingMode string
+
+// PriorityIntent defines model for PriorityIntent.
+type PriorityIntent string
 
 // PrivacyConfigInput defines model for PrivacyConfig-Input.
 type PrivacyConfigInput struct {
@@ -48190,6 +48399,123 @@ type ReceptionConfirmServiceUpdateRequest struct {
 	Variants *[]ReceptionServiceVariant `json:"variants,omitempty"`
 }
 
+// ReceptionConversation defines model for ReceptionConversation.
+type ReceptionConversation struct {
+	// AgentId The receptionist that took the conversation.
+	AgentId          string                        `json:"agent_id"`
+	Analysis         ReceptionConversationAnalysis `json:"analysis"`
+	CallDurationSecs int                           `json:"call_duration_secs"`
+
+	// CallSid The telephony provider's id for the inbound leg, e.g. the Twilio CallSid; null off the phone.
+	CallSid        *string      `json:"call_sid"`
+	Channel        UsageChannel `json:"channel"`
+	ConversationId string       `json:"conversation_id"`
+
+	// Direction Null off the phone.
+	Direction         *ReceptionConversationDirection `json:"direction"`
+	StartTimeUnixSecs int                             `json:"start_time_unix_secs"`
+	Status            ReceptionConversationStatus     `json:"status"`
+
+	// Usage The conversation's usage, in the same shape as the usage API.
+	Usage       ReceptionConversationUsage `json:"usage"`
+	WorkspaceId string                     `json:"workspace_id"`
+}
+
+// ReceptionConversationDirection defines model for ReceptionConversation.Direction.
+type ReceptionConversationDirection string
+
+// ReceptionConversationStatus defines model for ReceptionConversation.Status.
+type ReceptionConversationStatus string
+
+// ReceptionConversationAnalysis defines model for ReceptionConversationAnalysis.
+type ReceptionConversationAnalysis struct {
+	// Intent What the caller wanted, e.g. Book Appointment.
+	Intent *string `json:"intent"`
+
+	// IsSpam As the app's Spam view shows it: the owner's own decision when they made one, else the call analysis', which never counts an emergency or a call that produced a booking, order or quote.
+	IsSpam   bool            `json:"is_spam"`
+	Priority *PriorityIntent `json:"priority"`
+	Summary  *string         `json:"summary"`
+	Title    *string         `json:"title"`
+}
+
+// ReceptionConversationCallerMessage defines model for ReceptionConversationCallerMessage.
+type ReceptionConversationCallerMessage struct {
+	Body          string `json:"body"`
+	CreatedAtUnix int    `json:"created_at_unix"`
+	FromName      string `json:"from_name"`
+	FromPhone     string `json:"from_phone"`
+
+	// Label What kind of message this is, e.g. Job request.
+	Label         string         `json:"label"`
+	MessageId     string         `json:"message_id"`
+	PhoneVerified bool           `json:"phone_verified"`
+	Priority      PriorityIntent `json:"priority"`
+}
+
+// ReceptionConversationDetail defines model for ReceptionConversationDetail.
+type ReceptionConversationDetail struct {
+	// AgentId The receptionist that took the conversation.
+	AgentId          string                        `json:"agent_id"`
+	Analysis         ReceptionConversationAnalysis `json:"analysis"`
+	CallDurationSecs int                           `json:"call_duration_secs"`
+
+	// CallSid The telephony provider's id for the inbound leg, e.g. the Twilio CallSid; null off the phone.
+	CallSid        *string      `json:"call_sid"`
+	Channel        UsageChannel `json:"channel"`
+	ConversationId string       `json:"conversation_id"`
+
+	// Direction Null off the phone.
+	Direction *ReceptionConversationDetailDirection `json:"direction"`
+
+	// KnowledgeGaps Questions the receptionist could not answer on the conversation.
+	KnowledgeGaps []ReceptionConversationKnowledgeGap `json:"knowledge_gaps"`
+
+	// Messages Messages the caller left on the conversation.
+	Messages           []ReceptionConversationCallerMessage `json:"messages"`
+	RecordingAvailable bool                                 `json:"recording_available"`
+	StartTimeUnixSecs  int                                  `json:"start_time_unix_secs"`
+	Status             ReceptionConversationDetailStatus    `json:"status"`
+	Transcript         []ReceptionTranscriptTurn            `json:"transcript"`
+
+	// Usage The conversation's usage, in the same shape as the usage API.
+	Usage       ReceptionConversationUsage `json:"usage"`
+	WorkspaceId string                     `json:"workspace_id"`
+}
+
+// ReceptionConversationDetailDirection defines model for ReceptionConversationDetail.Direction.
+type ReceptionConversationDetailDirection string
+
+// ReceptionConversationDetailStatus defines model for ReceptionConversationDetail.Status.
+type ReceptionConversationDetailStatus string
+
+// ReceptionConversationKnowledgeGap defines model for ReceptionConversationKnowledgeGap.
+type ReceptionConversationKnowledgeGap struct {
+	Answer         string `json:"answer"`
+	CreatedAtUnix  int    `json:"created_at_unix"`
+	KnowledgeGapId string `json:"knowledge_gap_id"`
+
+	// Question What the caller asked that the receptionist could not answer.
+	Question string                      `json:"question"`
+	Status   ReceptionKnowledgeGapStatus `json:"status"`
+}
+
+// ReceptionConversationUsage The conversation's usage, in the same shape as the usage API.
+type ReceptionConversationUsage struct {
+	Channels  []ResellerChannelUsage  `json:"channels"`
+	LlmTokens []ResellerLLMTokenUsage `json:"llm_tokens"`
+
+	// State Where the usage stood against the plan's allowance; null when the conversation drew nothing or ended before this was recorded.
+	State *ReceptionUsageState `json:"state"`
+}
+
+// ReceptionConversationsPage defines model for ReceptionConversationsPage.
+type ReceptionConversationsPage struct {
+	Conversations []ReceptionConversation `json:"conversations"`
+	HasMore       bool                    `json:"has_more"`
+	NextCursor    *string                 `json:"next_cursor"`
+}
+
 // ReceptionCreateAgentRuleRequest Request model for creating a new agent rule.
 type ReceptionCreateAgentRuleRequest struct {
 	// Description What the agent should do, in detail.
@@ -48712,6 +49038,9 @@ type ReceptionIntakeQuestion struct {
 	// Required Enforced on the booking page. On calls the receptionist asks, but still books if the caller won't answer.
 	Required *bool `json:"required,omitempty"`
 }
+
+// ReceptionKnowledgeGapStatus defines model for ReceptionKnowledgeGapStatus.
+type ReceptionKnowledgeGapStatus string
 
 // ReceptionKnowledgeSource A file or web page the receptionists learn from.
 type ReceptionKnowledgeSource struct {
@@ -49515,6 +49844,16 @@ type ReceptionTeamMemberResponse struct {
 	UserId string `json:"user_id"`
 }
 
+// ReceptionTranscriptRole defines model for ReceptionTranscriptRole.
+type ReceptionTranscriptRole string
+
+// ReceptionTranscriptTurn defines model for ReceptionTranscriptTurn.
+type ReceptionTranscriptTurn struct {
+	Message        string                  `json:"message"`
+	Role           ReceptionTranscriptRole `json:"role"`
+	TimeInCallSecs int                     `json:"time_in_call_secs"`
+}
+
 // ReceptionTransferRule A configured phone number that the agent can transfer calls to.
 type ReceptionTransferRule struct {
 	// Condition What the caller does that triggers the transfer, e.g. 'The caller asks to speak to a human or to Alvin'. Describe only the trigger; do not restate the phone number or the word 'transfer'.
@@ -49928,6 +50267,9 @@ type ReceptionUpdateTransferRuleRequest struct {
 	// Examples: www1234
 	PostDialDigits *string `json:"post_dial_digits,omitempty"`
 }
+
+// ReceptionUsageState Where a conversation's usage last stood against its allowance.
+type ReceptionUsageState string
 
 // ReceptionVertical defines model for ReceptionVertical.
 type ReceptionVertical string
@@ -64074,6 +64416,48 @@ type SmbUpdateAssetParams struct {
 	XiWorkspaceId string `json:"xi-workspace-id"`
 }
 
+// ReceptionListConversationsParams defines parameters for ReceptionListConversations.
+type ReceptionListConversationsParams struct {
+	// AgentId Only this receptionist's conversations
+	AgentId *string `form:"agent_id,omitempty" json:"agent_id,omitempty"`
+
+	// Cursor Pagination cursor from previous response
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// PageSize Number of conversations per page
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// CallStartAfterUnix Only conversations that started after this Unix time
+	CallStartAfterUnix *int `form:"call_start_after_unix,omitempty" json:"call_start_after_unix,omitempty"`
+
+	// CallStartBeforeUnix Only conversations that started before this Unix time
+	CallStartBeforeUnix *int `form:"call_start_before_unix,omitempty" json:"call_start_before_unix,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+
+	// XiWorkspaceId The customer workspace a reseller's API key acts on.
+	XiWorkspaceId string `json:"xi-workspace-id"`
+}
+
+// ReceptionGetConversationParams defines parameters for ReceptionGetConversation.
+type ReceptionGetConversationParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+
+	// XiWorkspaceId The customer workspace a reseller's API key acts on.
+	XiWorkspaceId string `json:"xi-workspace-id"`
+}
+
+// ReceptionGetConversationRecordingParams defines parameters for ReceptionGetConversationRecording.
+type ReceptionGetConversationRecordingParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+
+	// XiWorkspaceId The customer workspace a reseller's API key acts on.
+	XiWorkspaceId string `json:"xi-workspace-id"`
+}
+
 // SmbListCustomerFacingAgentsParams defines parameters for SmbListCustomerFacingAgents.
 type SmbListCustomerFacingAgentsParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
@@ -64094,6 +64478,27 @@ type SmbUpdateCustomerFacingAgentParams struct {
 
 // SmbActivateCustomerFacingAgentParams defines parameters for SmbActivateCustomerFacingAgent.
 type SmbActivateCustomerFacingAgentParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+
+	// XiWorkspaceId The customer workspace a reseller's API key acts on.
+	XiWorkspaceId string `json:"xi-workspace-id"`
+}
+
+// ReceptionListReceptionistConversationsParams defines parameters for ReceptionListReceptionistConversations.
+type ReceptionListReceptionistConversationsParams struct {
+	// Cursor Pagination cursor from previous response
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// PageSize Number of conversations per page
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// CallStartAfterUnix Only conversations that started after this Unix time
+	CallStartAfterUnix *int `form:"call_start_after_unix,omitempty" json:"call_start_after_unix,omitempty"`
+
+	// CallStartBeforeUnix Only conversations that started before this Unix time
+	CallStartBeforeUnix *int `form:"call_start_before_unix,omitempty" json:"call_start_before_unix,omitempty"`
+
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 
@@ -110446,7 +110851,7 @@ type ClientInterface interface {
 
 	// UpdateAgentIssueRouteWithBody Update Agent Issue
 	//
-	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -110455,7 +110860,7 @@ type ClientInterface interface {
 
 	// UpdateAgentIssueRoute Update Agent Issue
 	//
-	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -111796,7 +112201,7 @@ type ClientInterface interface {
 
 	// UpdateAgentConversationTicketRouteWithBody Update Agent Issue (Deprecated)
 	//
-	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -111807,7 +112212,7 @@ type ClientInterface interface {
 
 	// UpdateAgentConversationTicketRoute Update Agent Issue (Deprecated)
 	//
-	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -112750,9 +113155,9 @@ type ClientInterface interface {
 	//
 	// Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 	//
-	// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
+	// Returns as soon as the job exists, before the media has been fetched. The job starts `preparing`, is `queued` until a lipsync worker picks it up, then `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 	//
-	// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+	// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -113263,6 +113668,27 @@ type ClientInterface interface {
 	// Corresponds with PUT /v1/reception/assets/{asset_id} (the `SmbUpdateAsset` operationId).
 	SmbUpdateAsset(ctx context.Context, assetId string, params *SmbUpdateAssetParams, body SmbUpdateAssetJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ReceptionListConversations List Conversations
+	//
+	// Page through the workspace's receptionist conversations, newest first.
+	//
+	// Corresponds with GET /v1/reception/conversations (the `ReceptionListConversations` operationId).
+	ReceptionListConversations(ctx context.Context, params *ReceptionListConversationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReceptionGetConversation Get Conversation
+	//
+	// Read one conversation with its transcript, and the messages and knowledge gaps it left.
+	//
+	// Corresponds with GET /v1/reception/conversations/{conversation_id} (the `ReceptionGetConversation` operationId).
+	ReceptionGetConversation(ctx context.Context, conversationId string, params *ReceptionGetConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReceptionGetConversationRecording Get Conversation Recording
+	//
+	// Stream the conversation's recording.
+	//
+	// Corresponds with GET /v1/reception/conversations/{conversation_id}/recording (the `ReceptionGetConversationRecording` operationId).
+	ReceptionGetConversationRecording(ctx context.Context, conversationId string, params *ReceptionGetConversationRecordingParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// SmbListCustomerFacingAgents List Receptionists
 	//
 	// List every customer-facing receptionist for the workspace.
@@ -113294,6 +113720,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /v1/reception/customer-facing-agents/{agent_id}/activate (the `SmbActivateCustomerFacingAgent` operationId).
 	SmbActivateCustomerFacingAgent(ctx context.Context, agentId string, params *SmbActivateCustomerFacingAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReceptionListReceptionistConversations List Receptionist Conversations
+	//
+	// Page through one receptionist's conversations, newest first.
+	//
+	// Corresponds with GET /v1/reception/customer-facing-agents/{agent_id}/conversations (the `ReceptionListReceptionistConversations` operationId).
+	ReceptionListReceptionistConversations(ctx context.Context, agentId string, params *ReceptionListReceptionistConversationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SmbListAgentProcedures List Procedures
 	//
@@ -119484,7 +119917,7 @@ func (c *Client) GetAgentIssueRoute(ctx context.Context, issueId string, params 
 
 // UpdateAgentIssueRouteWithBody Update Agent Issue
 //
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type.
 //
@@ -119503,7 +119936,7 @@ func (c *Client) UpdateAgentIssueRouteWithBody(ctx context.Context, issueId stri
 
 // UpdateAgentIssueRoute Update Agent Issue
 //
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -122466,7 +122899,7 @@ func (c *Client) GetAgentConversationTicketRoute(ctx context.Context, agentqaTic
 
 // UpdateAgentConversationTicketRouteWithBody Update Agent Issue (Deprecated)
 //
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type.
 //
@@ -122486,7 +122919,7 @@ func (c *Client) UpdateAgentConversationTicketRouteWithBody(ctx context.Context,
 
 // UpdateAgentConversationTicketRoute Update Agent Issue (Deprecated)
 //
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -124422,9 +124855,9 @@ func (c *Client) GetAudioFullFromSpeechHistoryItem(ctx context.Context, historyI
 //
 // Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 //
-// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
+// Returns as soon as the job exists, before the media has been fetched. The job starts `preparing`, is `queued` until a lipsync worker picks it up, then `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 //
-// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
 //
 // Takes any type of body and a specified content type.
 //
@@ -125545,6 +125978,57 @@ func (c *Client) SmbUpdateAsset(ctx context.Context, assetId string, params *Smb
 	return c.Client.Do(req)
 }
 
+// ReceptionListConversations List Conversations
+//
+// Page through the workspace's receptionist conversations, newest first.
+//
+// Corresponds with GET /v1/reception/conversations (the `ReceptionListConversations` operationId).
+func (c *Client) ReceptionListConversations(ctx context.Context, params *ReceptionListConversationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceptionListConversationsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReceptionGetConversation Get Conversation
+//
+// Read one conversation with its transcript, and the messages and knowledge gaps it left.
+//
+// Corresponds with GET /v1/reception/conversations/{conversation_id} (the `ReceptionGetConversation` operationId).
+func (c *Client) ReceptionGetConversation(ctx context.Context, conversationId string, params *ReceptionGetConversationParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceptionGetConversationRequest(c.Server, conversationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReceptionGetConversationRecording Get Conversation Recording
+//
+// Stream the conversation's recording.
+//
+// Corresponds with GET /v1/reception/conversations/{conversation_id}/recording (the `ReceptionGetConversationRecording` operationId).
+func (c *Client) ReceptionGetConversationRecording(ctx context.Context, conversationId string, params *ReceptionGetConversationRecordingParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceptionGetConversationRecordingRequest(c.Server, conversationId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // SmbListCustomerFacingAgents List Receptionists
 //
 // List every customer-facing receptionist for the workspace.
@@ -125607,6 +126091,23 @@ func (c *Client) SmbUpdateCustomerFacingAgent(ctx context.Context, agentId strin
 // Corresponds with POST /v1/reception/customer-facing-agents/{agent_id}/activate (the `SmbActivateCustomerFacingAgent` operationId).
 func (c *Client) SmbActivateCustomerFacingAgent(ctx context.Context, agentId string, params *SmbActivateCustomerFacingAgentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSmbActivateCustomerFacingAgentRequest(c.Server, agentId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReceptionListReceptionistConversations List Receptionist Conversations
+//
+// Page through one receptionist's conversations, newest first.
+//
+// Corresponds with GET /v1/reception/customer-facing-agents/{agent_id}/conversations (the `ReceptionListReceptionistConversations` operationId).
+func (c *Client) ReceptionListReceptionistConversations(ctx context.Context, agentId string, params *ReceptionListReceptionistConversationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReceptionListReceptionistConversationsRequest(c.Server, agentId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -158643,6 +159144,248 @@ func NewSmbUpdateAssetRequestWithBody(server string, assetId string, params *Smb
 	return req, nil
 }
 
+// NewReceptionListConversationsRequest constructs an http.Request for the ReceptionListConversations method
+func NewReceptionListConversationsRequest(server string, params *ReceptionListConversationsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/conversations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AgentId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "agent_id", *params.AgentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CallStartAfterUnix != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_start_after_unix", *params.CallStartAfterUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CallStartBeforeUnix != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_start_before_unix", *params.CallStartBeforeUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+		var headerParam1 string
+
+		headerParam1, err = runtime.StyleParamWithOptions("simple", false, "xi-workspace-id", params.XiWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("xi-workspace-id", headerParam1)
+
+	}
+
+	return req, nil
+}
+
+// NewReceptionGetConversationRequest constructs an http.Request for the ReceptionGetConversation method
+func NewReceptionGetConversationRequest(server string, conversationId string, params *ReceptionGetConversationParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversation_id", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/conversations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+		var headerParam1 string
+
+		headerParam1, err = runtime.StyleParamWithOptions("simple", false, "xi-workspace-id", params.XiWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("xi-workspace-id", headerParam1)
+
+	}
+
+	return req, nil
+}
+
+// NewReceptionGetConversationRecordingRequest constructs an http.Request for the ReceptionGetConversationRecording method
+func NewReceptionGetConversationRecordingRequest(server string, conversationId string, params *ReceptionGetConversationRecordingParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "conversation_id", conversationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/conversations/%s/recording", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+		var headerParam1 string
+
+		headerParam1, err = runtime.StyleParamWithOptions("simple", false, "xi-workspace-id", params.XiWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("xi-workspace-id", headerParam1)
+
+	}
+
+	return req, nil
+}
+
 // NewSmbListCustomerFacingAgentsRequest constructs an http.Request for the SmbListCustomerFacingAgents method
 func NewSmbListCustomerFacingAgentsRequest(server string, params *SmbListCustomerFacingAgentsParams) (*http.Request, error) {
 	var err error
@@ -158792,6 +159535,127 @@ func NewSmbActivateCustomerFacingAgentRequest(server string, agentId string, par
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+		var headerParam1 string
+
+		headerParam1, err = runtime.StyleParamWithOptions("simple", false, "xi-workspace-id", params.XiWorkspaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+		if err != nil {
+			return nil, err
+		}
+
+		req.Header.Set("xi-workspace-id", headerParam1)
+
+	}
+
+	return req, nil
+}
+
+// NewReceptionListReceptionistConversationsRequest constructs an http.Request for the ReceptionListReceptionistConversations method
+func NewReceptionListReceptionistConversationsRequest(server string, agentId string, params *ReceptionListReceptionistConversationsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "agent_id", agentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reception/customer-facing-agents/%s/conversations", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CallStartAfterUnix != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_start_after_unix", *params.CallStartAfterUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CallStartBeforeUnix != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "call_start_before_unix", *params.CallStartBeforeUnix, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -175938,7 +176802,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateAgentIssueRouteWithBodyWithResponse Update Agent Issue
 	//
-	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -175947,7 +176811,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateAgentIssueRouteWithResponse Update Agent Issue
 	//
-	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -177430,7 +178294,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateAgentConversationTicketRouteWithBodyWithResponse Update Agent Issue (Deprecated)
 	//
-	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -177441,7 +178305,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateAgentConversationTicketRouteWithResponse Update Agent Issue (Deprecated)
 	//
-	// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+	// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -178458,9 +179322,9 @@ type ClientWithResponsesInterface interface {
 	//
 	// Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 	//
-	// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
+	// Returns as soon as the job exists, before the media has been fetched. The job starts `preparing`, is `queued` until a lipsync worker picks it up, then `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 	//
-	// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+	// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -179011,6 +179875,33 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /v1/reception/assets/{asset_id} (the `SmbUpdateAsset` operationId).
 	SmbUpdateAssetWithResponse(ctx context.Context, assetId string, params *SmbUpdateAssetParams, body SmbUpdateAssetJSONRequestBody, reqEditors ...RequestEditorFn) (*SmbUpdateAssetResponse, error)
 
+	// ReceptionListConversationsWithResponse List Conversations
+	//
+	// Page through the workspace's receptionist conversations, newest first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/conversations (the `ReceptionListConversations` operationId).
+	ReceptionListConversationsWithResponse(ctx context.Context, params *ReceptionListConversationsParams, reqEditors ...RequestEditorFn) (*ReceptionListConversationsResponse, error)
+
+	// ReceptionGetConversationWithResponse Get Conversation
+	//
+	// Read one conversation with its transcript, and the messages and knowledge gaps it left.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/conversations/{conversation_id} (the `ReceptionGetConversation` operationId).
+	ReceptionGetConversationWithResponse(ctx context.Context, conversationId string, params *ReceptionGetConversationParams, reqEditors ...RequestEditorFn) (*ReceptionGetConversationResponse, error)
+
+	// ReceptionGetConversationRecordingWithResponse Get Conversation Recording
+	//
+	// Stream the conversation's recording.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/conversations/{conversation_id}/recording (the `ReceptionGetConversationRecording` operationId).
+	ReceptionGetConversationRecordingWithResponse(ctx context.Context, conversationId string, params *ReceptionGetConversationRecordingParams, reqEditors ...RequestEditorFn) (*ReceptionGetConversationRecordingResponse, error)
+
 	// SmbListCustomerFacingAgentsWithResponse List Receptionists
 	//
 	// List every customer-facing receptionist for the workspace.
@@ -179046,6 +179937,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /v1/reception/customer-facing-agents/{agent_id}/activate (the `SmbActivateCustomerFacingAgent` operationId).
 	SmbActivateCustomerFacingAgentWithResponse(ctx context.Context, agentId string, params *SmbActivateCustomerFacingAgentParams, reqEditors ...RequestEditorFn) (*SmbActivateCustomerFacingAgentResponse, error)
+
+	// ReceptionListReceptionistConversationsWithResponse List Receptionist Conversations
+	//
+	// Page through one receptionist's conversations, newest first.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/reception/customer-facing-agents/{agent_id}/conversations (the `ReceptionListReceptionistConversations` operationId).
+	ReceptionListReceptionistConversationsWithResponse(ctx context.Context, agentId string, params *ReceptionListReceptionistConversationsParams, reqEditors ...RequestEditorFn) (*ReceptionListReceptionistConversationsResponse, error)
 
 	// SmbListAgentProceduresWithResponse List Procedures
 	//
@@ -199878,6 +200778,143 @@ func (r SmbUpdateAssetResponse) ContentType() string {
 	return ""
 }
 
+type ReceptionListConversationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionConversationsPage
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReceptionListConversationsResponse) GetJSON200() *ReceptionConversationsPage {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReceptionListConversationsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ReceptionListConversationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReceptionListConversationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReceptionListConversationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReceptionListConversationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReceptionGetConversationResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionConversationDetail
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReceptionGetConversationResponse) GetJSON200() *ReceptionConversationDetail {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReceptionGetConversationResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ReceptionGetConversationResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReceptionGetConversationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReceptionGetConversationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReceptionGetConversationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReceptionGetConversationRecordingResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReceptionGetConversationRecordingResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ReceptionGetConversationRecordingResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReceptionGetConversationRecordingResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReceptionGetConversationRecordingResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReceptionGetConversationRecordingResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type SmbListCustomerFacingAgentsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -200016,6 +201053,54 @@ func (r SmbActivateCustomerFacingAgentResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r SmbActivateCustomerFacingAgentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReceptionListReceptionistConversationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReceptionConversationsPage
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReceptionListReceptionistConversationsResponse) GetJSON200() *ReceptionConversationsPage {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReceptionListReceptionistConversationsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ReceptionListReceptionistConversationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReceptionListReceptionistConversationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReceptionListReceptionistConversationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReceptionListReceptionistConversationsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -213708,7 +214793,7 @@ func (c *ClientWithResponses) GetAgentIssueRouteWithResponse(ctx context.Context
 
 // UpdateAgentIssueRouteWithBodyWithResponse Update Agent Issue
 //
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -213723,7 +214808,7 @@ func (c *ClientWithResponses) UpdateAgentIssueRouteWithBodyWithResponse(ctx cont
 
 // UpdateAgentIssueRouteWithResponse Update Agent Issue
 //
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -216182,7 +217267,7 @@ func (c *ClientWithResponses) GetAgentConversationTicketRouteWithResponse(ctx co
 
 // UpdateAgentConversationTicketRouteWithBodyWithResponse Update Agent Issue (Deprecated)
 //
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -216199,7 +217284,7 @@ func (c *ClientWithResponses) UpdateAgentConversationTicketRouteWithBodyWithResp
 
 // UpdateAgentConversationTicketRouteWithResponse Update Agent Issue (Deprecated)
 //
-// Update an agent issue's title, comment, status, priority, and/or assignee. Requires viewer access to the issue's agent.
+// Update an agent issue's title, comment, status, priority, labels, and/or assignee. Requires viewer access to the issue's agent.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -217820,9 +218905,9 @@ func (c *ClientWithResponses) GetAudioFullFromSpeechHistoryItemWithResponse(ctx 
 //
 // Create a lipsync job, which re-renders the speakers' lip movements in a video to match an audio track: the video's own audio, or separately supplied audio (`audio_file` or `audio_url`) that replaces it.
 //
-// Returns as soon as the job exists, before the media has been fetched. The job starts `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
+// Returns as soon as the job exists, before the media has been fetched. The job starts `preparing`, is `queued` until a lipsync worker picks it up, then `processing`; fetch it until it is `completed`, when `outputs.synced_video` holds the lipsynced video, `rejected` if the source can't be lipsynced, or `failed`.
 //
-// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs processing at once, or 5 on an enterprise plan.
+// The video can be at most 60 minutes long. The lipsynced video keeps the source's resolution, up to 4K. Videos above 1080p can be at most 15 minutes long. A workspace can have at most 2 jobs in progress at once, or 5 on an enterprise plan.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -218739,6 +219824,51 @@ func (c *ClientWithResponses) SmbUpdateAssetWithResponse(ctx context.Context, as
 	return ParseSmbUpdateAssetResponse(rsp)
 }
 
+// ReceptionListConversationsWithResponse List Conversations
+//
+// Page through the workspace's receptionist conversations, newest first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/conversations (the `ReceptionListConversations` operationId).
+func (c *ClientWithResponses) ReceptionListConversationsWithResponse(ctx context.Context, params *ReceptionListConversationsParams, reqEditors ...RequestEditorFn) (*ReceptionListConversationsResponse, error) {
+	rsp, err := c.ReceptionListConversations(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReceptionListConversationsResponse(rsp)
+}
+
+// ReceptionGetConversationWithResponse Get Conversation
+//
+// Read one conversation with its transcript, and the messages and knowledge gaps it left.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/conversations/{conversation_id} (the `ReceptionGetConversation` operationId).
+func (c *ClientWithResponses) ReceptionGetConversationWithResponse(ctx context.Context, conversationId string, params *ReceptionGetConversationParams, reqEditors ...RequestEditorFn) (*ReceptionGetConversationResponse, error) {
+	rsp, err := c.ReceptionGetConversation(ctx, conversationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReceptionGetConversationResponse(rsp)
+}
+
+// ReceptionGetConversationRecordingWithResponse Get Conversation Recording
+//
+// Stream the conversation's recording.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/conversations/{conversation_id}/recording (the `ReceptionGetConversationRecording` operationId).
+func (c *ClientWithResponses) ReceptionGetConversationRecordingWithResponse(ctx context.Context, conversationId string, params *ReceptionGetConversationRecordingParams, reqEditors ...RequestEditorFn) (*ReceptionGetConversationRecordingResponse, error) {
+	rsp, err := c.ReceptionGetConversationRecording(ctx, conversationId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReceptionGetConversationRecordingResponse(rsp)
+}
+
 // SmbListCustomerFacingAgentsWithResponse List Receptionists
 //
 // List every customer-facing receptionist for the workspace.
@@ -218797,6 +219927,21 @@ func (c *ClientWithResponses) SmbActivateCustomerFacingAgentWithResponse(ctx con
 		return nil, err
 	}
 	return ParseSmbActivateCustomerFacingAgentResponse(rsp)
+}
+
+// ReceptionListReceptionistConversationsWithResponse List Receptionist Conversations
+//
+// Page through one receptionist's conversations, newest first.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/reception/customer-facing-agents/{agent_id}/conversations (the `ReceptionListReceptionistConversations` operationId).
+func (c *ClientWithResponses) ReceptionListReceptionistConversationsWithResponse(ctx context.Context, agentId string, params *ReceptionListReceptionistConversationsParams, reqEditors ...RequestEditorFn) (*ReceptionListReceptionistConversationsResponse, error) {
+	rsp, err := c.ReceptionListReceptionistConversations(ctx, agentId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReceptionListReceptionistConversationsResponse(rsp)
 }
 
 // SmbListAgentProceduresWithResponse List Procedures
@@ -236112,6 +237257,98 @@ func ParseSmbUpdateAssetResponse(rsp *http.Response) (*SmbUpdateAssetResponse, e
 	return response, nil
 }
 
+// ParseReceptionListConversationsResponse parses an HTTP response from a ReceptionListConversationsWithResponse call
+func ParseReceptionListConversationsResponse(rsp *http.Response) (*ReceptionListConversationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReceptionListConversationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionConversationsPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReceptionGetConversationResponse parses an HTTP response from a ReceptionGetConversationWithResponse call
+func ParseReceptionGetConversationResponse(rsp *http.Response) (*ReceptionGetConversationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReceptionGetConversationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionConversationDetail
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReceptionGetConversationRecordingResponse parses an HTTP response from a ReceptionGetConversationRecordingWithResponse call
+func ParseReceptionGetConversationRecordingResponse(rsp *http.Response) (*ReceptionGetConversationRecordingResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReceptionGetConversationRecordingResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseSmbListCustomerFacingAgentsResponse parses an HTTP response from a SmbListCustomerFacingAgentsWithResponse call
 func ParseSmbListCustomerFacingAgentsResponse(rsp *http.Response) (*SmbListCustomerFacingAgentsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -236194,6 +237431,39 @@ func ParseSmbActivateCustomerFacingAgentResponse(rsp *http.Response) (*SmbActiva
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest ReceptionCustomerFacingAgentResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReceptionListReceptionistConversationsResponse parses an HTTP response from a ReceptionListReceptionistConversationsWithResponse call
+func ParseReceptionListReceptionistConversationsResponse(rsp *http.Response) (*ReceptionListReceptionistConversationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReceptionListReceptionistConversationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReceptionConversationsPage
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

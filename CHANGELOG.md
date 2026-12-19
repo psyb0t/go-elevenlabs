@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.30.0, 2026-12-19
+
+- Added the receptionist conversation endpoints on `Client`: `ReceptionListConversations`, `ReceptionListReceptionistConversations`, `ReceptionGetConversation` and `ReceptionGetConversationRecording`. Each has a `WithResponse` variant on `ClientWithResponses`, plus `Params`, `Response`, `New...Request` and `Parse...Response` identifiers.
+- Added these methods to `ClientInterface` and `ClientWithResponsesInterface`, so custom implementations of those interfaces must add them.
+- Added the types `ReceptionConversation`, `ReceptionConversationDetail`, `ReceptionConversationsPage`, `ReceptionConversationAnalysis`, `ReceptionConversationCallerMessage`, `ReceptionConversationKnowledgeGap`, `ReceptionConversationUsage` and `ReceptionTranscriptTurn`, with enums for direction, status, `ReceptionKnowledgeGapStatus`, `ReceptionTranscriptRole` and `ReceptionUsageState`.
+- Added `PriorityIntent` with `PriorityIntentNormal`, `PriorityIntentUrgent` and `PriorityIntentEmergency`.
+- Added `DependentEnvironmentVariableIdentifier` and the `EnvironmentVariables` field on `AuthConnectionDependencies`.
+- Added the `AddBlockedReason` field on `LibraryVoiceResponseModel`, with `LibraryVoiceResponseModelAddBlockedReasonCustomRatesDisabledByWorkspace`.
+- Added the `Name` field on `ConversationHistoryEvaluationCriteriaResultCommonModel` and the `Labels` field on `PatchAgentIssueRequestModel`.
+- Added `EndProcedureToolErrorStatusNotActive`.
+
 ## v0.29.0, 2026-12-18
 
 - Removed `CreateRealtimeConversationGroupRequestModel`, `UpdateRealtimeConversationGroupRequestModel`, `RealtimeConversationGroupResponseModel`, `RealtimeConversationGroupsResponseModel` and `RealtimeConversationGroupSharingSummary` with its `EveryoneRole` enum and constants. Use the new `ConversationGroup*` types instead.
