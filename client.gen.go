@@ -1519,6 +1519,99 @@ func (e AnalysisItemSource) Valid() bool {
 	}
 }
 
+// Defines values for AnalysisLLM.
+const (
+	AnalysisLLMClaudeHaiku55            AnalysisLLM = "claude-haiku-5-5"
+	AnalysisLLMClaudeSonnet45           AnalysisLLM = "claude-sonnet-4-5"
+	AnalysisLLMClaudeSonnet46           AnalysisLLM = "claude-sonnet-4-6"
+	AnalysisLLMClaudeSonnet55           AnalysisLLM = "claude-sonnet-5-5"
+	AnalysisLLMDeepseekV41Flash         AnalysisLLM = "deepseek-v41-flash"
+	AnalysisLLMGemini25Flash            AnalysisLLM = "gemini-2.5-flash"
+	AnalysisLLMGemini25FlashLite        AnalysisLLM = "gemini-2.5-flash-lite"
+	AnalysisLLMGemini31FlashLite        AnalysisLLM = "gemini-3.1-flash-lite"
+	AnalysisLLMGemini31FlashLitePreview AnalysisLLM = "gemini-3.1-flash-lite-preview"
+	AnalysisLLMGemini31ProPreview       AnalysisLLM = "gemini-3.1-pro-preview"
+	AnalysisLLMGemini35Flash            AnalysisLLM = "gemini-3.5-flash"
+	AnalysisLLMGemini36Flash            AnalysisLLM = "gemini-3.6-flash"
+	AnalysisLLMGemini37Flash            AnalysisLLM = "gemini-3.7-flash"
+	AnalysisLLMGemini38Flash            AnalysisLLM = "gemini-3.8-flash"
+	AnalysisLLMGemini3FlashPreview      AnalysisLLM = "gemini-3-flash-preview"
+	AnalysisLLMGemini3ProPreview        AnalysisLLM = "gemini-3-pro-preview"
+	AnalysisLLMGpt5                     AnalysisLLM = "gpt-5"
+	AnalysisLLMGpt51                    AnalysisLLM = "gpt-5.1"
+	AnalysisLLMGpt52                    AnalysisLLM = "gpt-5.2"
+	AnalysisLLMGpt54Mini                AnalysisLLM = "gpt-5.4-mini"
+	AnalysisLLMGpt54Nano                AnalysisLLM = "gpt-5.4-nano"
+	AnalysisLLMGpt56Luna                AnalysisLLM = "gpt-5.6-luna"
+	AnalysisLLMGpt56Terra               AnalysisLLM = "gpt-5.6-terra"
+	AnalysisLLMGpt5Mini                 AnalysisLLM = "gpt-5-mini"
+	AnalysisLLMGpt5Nano                 AnalysisLLM = "gpt-5-nano"
+	AnalysisLLMGpt61Terra               AnalysisLLM = "gpt-6.1-terra"
+	AnalysisLLMGpt6Luna                 AnalysisLLM = "gpt-6-luna"
+)
+
+// Valid indicates whether the value is a known member of the AnalysisLLM enum.
+func (e AnalysisLLM) Valid() bool {
+	switch e {
+	case AnalysisLLMClaudeHaiku55:
+		return true
+	case AnalysisLLMClaudeSonnet45:
+		return true
+	case AnalysisLLMClaudeSonnet46:
+		return true
+	case AnalysisLLMClaudeSonnet55:
+		return true
+	case AnalysisLLMDeepseekV41Flash:
+		return true
+	case AnalysisLLMGemini25Flash:
+		return true
+	case AnalysisLLMGemini25FlashLite:
+		return true
+	case AnalysisLLMGemini31FlashLite:
+		return true
+	case AnalysisLLMGemini31FlashLitePreview:
+		return true
+	case AnalysisLLMGemini31ProPreview:
+		return true
+	case AnalysisLLMGemini35Flash:
+		return true
+	case AnalysisLLMGemini36Flash:
+		return true
+	case AnalysisLLMGemini37Flash:
+		return true
+	case AnalysisLLMGemini38Flash:
+		return true
+	case AnalysisLLMGemini3FlashPreview:
+		return true
+	case AnalysisLLMGemini3ProPreview:
+		return true
+	case AnalysisLLMGpt5:
+		return true
+	case AnalysisLLMGpt51:
+		return true
+	case AnalysisLLMGpt52:
+		return true
+	case AnalysisLLMGpt54Mini:
+		return true
+	case AnalysisLLMGpt54Nano:
+		return true
+	case AnalysisLLMGpt56Luna:
+		return true
+	case AnalysisLLMGpt56Terra:
+		return true
+	case AnalysisLLMGpt5Mini:
+		return true
+	case AnalysisLLMGpt5Nano:
+		return true
+	case AnalysisLLMGpt61Terra:
+		return true
+	case AnalysisLLMGpt6Luna:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AnalysisPropertyType.
 const (
 	AnalysisPropertyTypeBoolean AnalysisPropertyType = "boolean"
@@ -12062,6 +12155,7 @@ const (
 	LLMGemini4Argon                   LLM = "gemini-4-argon"
 	LLMGemini4Hydrogen                LLM = "gemini-4-hydrogen"
 	LLMGemini4Neon                    LLM = "gemini-4-neon"
+	LLMGeminiHelium                   LLM = "gemini-helium"
 	LLMGlm45AirFp8                    LLM = "glm-45-air-fp8"
 	LLMGlm52                          LLM = "glm-52"
 	LLMGpt35Turbo                     LLM = "gpt-3.5-turbo"
@@ -12239,6 +12333,8 @@ func (e LLM) Valid() bool {
 	case LLMGemini4Hydrogen:
 		return true
 	case LLMGemini4Neon:
+		return true
+	case LLMGeminiHelium:
 		return true
 	case LLMGlm45AirFp8:
 		return true
@@ -12961,6 +13057,21 @@ func (e LockReason) Valid() bool {
 	case LockReasonSubscriptionDowngrade:
 		return true
 	case LockReasonTrialEnded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for LyricsNotPermittedWarningType.
+const (
+	LyricsNotPermittedWarningTypeLyricsNotPermitted LyricsNotPermittedWarningType = "lyrics_not_permitted"
+)
+
+// Valid indicates whether the value is a known member of the LyricsNotPermittedWarningType enum.
+func (e LyricsNotPermittedWarningType) Valid() bool {
+	switch e {
+	case LyricsNotPermittedWarningTypeLyricsNotPermitted:
 		return true
 	default:
 		return false
@@ -27882,7 +27993,7 @@ type AgentPlatformSettingsRequestModel struct {
 	AnalysisItems *AgentAnalysisItemsInput `json:"analysis_items,omitempty"`
 
 	// AnalysisLlm Default LLM model for post-call analysis (evaluation and data collection)
-	AnalysisLlm *LLM `json:"analysis_llm,omitempty"`
+	AnalysisLlm *AnalysisLLM `json:"analysis_llm,omitempty"`
 
 	// Archived Whether the agent is archived
 	Archived *bool `json:"archived,omitempty"`
@@ -27948,7 +28059,7 @@ type AgentPlatformSettingsResponseModel struct {
 	AnalysisItems *AgentAnalysisItemsOutput `json:"analysis_items,omitempty"`
 
 	// AnalysisLlm Default LLM model for post-call analysis (evaluation and data collection)
-	AnalysisLlm *LLM `json:"analysis_llm,omitempty"`
+	AnalysisLlm *AnalysisLLM `json:"analysis_llm,omitempty"`
 
 	// Archived Whether the agent is archived
 	Archived *bool `json:"archived,omitempty"`
@@ -28638,6 +28749,9 @@ type AnalysisItemsResponseModel struct {
 	NextCursor    *string                     `json:"next_cursor,omitempty"`
 }
 
+// AnalysisLLM A model for post-call analysis. A model marked as deprecated is being retired: it can no longer be selected, and stays only where it is already in use.
+type AnalysisLLM string
+
 // AnalysisProperty Data collection property with optional per-item LLM override for post-call analysis.
 //
 // TODO: migrate to composition (value_schema: LiteralJsonSchemaProperty + llm) instead of
@@ -28669,7 +28783,7 @@ type AnalysisProperty struct {
 	IsSystemProvided *bool `json:"is_system_provided,omitempty"`
 
 	// Llm LLM model to use for this analysis item. If not set, uses agent's analysis_llm default.
-	Llm *LLM `json:"llm,omitempty"`
+	Llm *AnalysisLLM `json:"llm,omitempty"`
 
 	// Name The name of this data collection item.
 	Name *string              `json:"name,omitempty"`
@@ -34027,6 +34141,9 @@ type CampaignResponse struct {
 	Counts        CampaignSummaryCounts          `json:"counts"`
 	CreatedAtUnix int                            `json:"created_at_unix"`
 
+	// CreatedByUserId The ID of the workspace member who created the campaign.
+	CreatedByUserId string `json:"created_by_user_id"`
+
 	// Environment The environment the agent's environment variables resolve in.
 	Environment *string      `json:"environment"`
 	Mode        OutboundMode `json:"mode"`
@@ -38432,11 +38549,16 @@ type DubbingLanguageResponse struct {
 	VoiceSettings *VoiceSettings `json:"voice_settings,omitempty"`
 
 	// Warnings Non-fatal conditions raised while dubbing this language, empty when there are none. Reflects the latest generation. Conditions raised while preparing the source are reported on the project instead.
-	Warnings *[]VoicesNotPermittedWarning `json:"warnings,omitempty"`
+	Warnings *[]DubbingLanguageResponse_Warnings_Item `json:"warnings,omitempty"`
 }
 
 // DubbingLanguageResponseStatus Lifecycle status: `queued` (waiting on the project to be ready, or on a worker), `processing` while it is being dubbed, `completed` once its output is available, `stale` when the transcript changed after the output was produced, or `failed`.
 type DubbingLanguageResponseStatus string
+
+// DubbingLanguageResponse_Warnings_Item defines model for DubbingLanguageResponse.warnings.Item.
+type DubbingLanguageResponse_Warnings_Item struct {
+	union json.RawMessage
+}
 
 // DubbingMediaMetadata defines model for DubbingMediaMetadata.
 type DubbingMediaMetadata struct {
@@ -38542,7 +38664,7 @@ type DubbingProjectResponse struct {
 	UpdatedAt time.Time `json:"updated_at"`
 
 	// Warnings Non-fatal conditions raised while preparing the source, empty when there are none. Reflects the latest preparation. Conditions raised while dubbing a particular language are reported on that language instead.
-	Warnings *[]VoicesNotPermittedWarning `json:"warnings,omitempty"`
+	Warnings *[]DubbingProjectResponse_Warnings_Item `json:"warnings,omitempty"`
 
 	// WebhookIds IDs of the workspace webhooks notified as this project and its languages reach `ready`, `completed`, or `failed`.
 	WebhookIds *[]string `json:"webhook_ids,omitempty"`
@@ -38550,6 +38672,11 @@ type DubbingProjectResponse struct {
 
 // DubbingProjectResponseStatus Lifecycle status of the project: `queued` before the source is picked up, `preparing` while it is transcribed, `ready` once transcription is done and language targets can start, or `failed`. A project is never reported as `processing` — that value belongs to language targets.
 type DubbingProjectResponseStatus string
+
+// DubbingProjectResponse_Warnings_Item defines model for DubbingProjectResponse.warnings.Item.
+type DubbingProjectResponse_Warnings_Item struct {
+	union json.RawMessage
+}
 
 // DubbingRegenerateResponse The accepted re-dub: what it covers and what it cost.
 type DubbingRegenerateResponse struct {
@@ -43154,11 +43281,11 @@ type LipsyncResponse struct {
 	// Reference The `reference` passed at creation, echoed verbatim.
 	Reference *string `json:"reference,omitempty"`
 
-	// Status `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
+	// Status `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable) or the workspace hasn't enough credits for it, or `failed`.
 	Status LipsyncResponseStatus `json:"status"`
 }
 
-// LipsyncResponseStatus `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable), or `failed`.
+// LipsyncResponseStatus `preparing` while the media is fetched and prepared, `queued` while it waits for a lipsync worker, `processing` while it is lipsynced, `completed` once the lipsynced video is ready, `rejected` when the source can't be lipsynced (too long, no audio, unreadable) or the workspace hasn't enough credits for it, or `failed`.
 type LipsyncResponseStatus string
 
 // ListAgentProceduresParams defines model for ListAgentProceduresParams.
@@ -43448,6 +43575,21 @@ type LivekitStackType string
 
 // LockReason defines model for LockReason.
 type LockReason string
+
+// LyricsNotPermittedWarning defines model for LyricsNotPermittedWarning.
+type LyricsNotPermittedWarning struct {
+	// Message Human-readable description of the warning, for display. The wording may change at any time, so we recommend branching on `type` instead.
+	Message string `json:"message"`
+
+	// SegmentIds Segments whose lyrics matched licensed music. They were left untranslated.
+	SegmentIds []string `json:"segment_ids"`
+
+	// Type Identifies this warning; branch on it to read the other fields.
+	Type LyricsNotPermittedWarningType `json:"type"`
+}
+
+// LyricsNotPermittedWarningType Identifies this warning; branch on it to read the other fields.
+type LyricsNotPermittedWarningType string
 
 // MCPApprovalPolicy Defines the MCP server-level approval policy for tool execution.
 type MCPApprovalPolicy string
@@ -47589,7 +47731,7 @@ type PromptEvaluationCriteria struct {
 	Id string `json:"id"`
 
 	// Llm LLM model to use for this evaluation criteria. If not set, uses agent's analysis_llm default.
-	Llm *LLM `json:"llm,omitempty"`
+	Llm *AnalysisLLM `json:"llm,omitempty"`
 
 	// MaxScore Maximum value of the numeric score scale (minimum is always 0). Only used when scoring_mode is 'numeric_uniform'.
 	MaxScore *int   `json:"max_score,omitempty"`
@@ -56681,7 +56823,7 @@ type UserDataCollectionAnalysisItemInput struct {
 	Kind *UserDataCollectionAnalysisItemInputKind `json:"kind,omitempty"`
 
 	// Llm LLM to use for this item. If unset, the attaching agent's analysis_llm default is used.
-	Llm    *LLM                                       `json:"llm,omitempty"`
+	Llm    *AnalysisLLM                               `json:"llm,omitempty"`
 	Name   string                                     `json:"name"`
 	Source *UserDataCollectionAnalysisItemInputSource `json:"source,omitempty"`
 
@@ -56700,7 +56842,7 @@ type UserDataCollectionAnalysisItemOutput struct {
 	Kind *UserDataCollectionAnalysisItemOutputKind `json:"kind,omitempty"`
 
 	// Llm LLM to use for this item. If unset, the attaching agent's analysis_llm default is used.
-	Llm    *LLM                                        `json:"llm,omitempty"`
+	Llm    *AnalysisLLM                                `json:"llm,omitempty"`
 	Name   string                                      `json:"name"`
 	Source *UserDataCollectionAnalysisItemOutputSource `json:"source,omitempty"`
 
@@ -56721,8 +56863,8 @@ type UserEvaluationAnalysisItem struct {
 	Kind                   *UserEvaluationAnalysisItemKind `json:"kind,omitempty"`
 
 	// Llm LLM to use for this item. If unset, the attaching agent's analysis_llm default is used.
-	Llm  *LLM   `json:"llm,omitempty"`
-	Name string `json:"name"`
+	Llm  *AnalysisLLM `json:"llm,omitempty"`
+	Name string       `json:"name"`
 
 	// Scoring How this criterion is scored (binary or numeric_uniform).
 	Scoring *UserEvaluationAnalysisItem_Scoring `json:"scoring,omitempty"`
@@ -58252,14 +58394,17 @@ type WhatsAppChannelConfig_ModeConfig struct {
 
 // WhatsAppConversationInfo defines model for WhatsAppConversationInfo.
 type WhatsAppConversationInfo struct {
-	AwaitingFirstUserMessage *bool                              `json:"awaiting_first_user_message,omitempty"`
-	CallPermissionRequest    *WhatsAppCallPermissionRequest     `json:"call_permission_request,omitempty"`
-	CallResult               *CallResult                        `json:"call_result,omitempty"`
-	Direction                *WhatsAppConversationInfoDirection `json:"direction,omitempty"`
-	OpeningMessage           *WhatsAppOpeningMessage            `json:"opening_message,omitempty"`
-	Recipient                *WhatsAppRecipient                 `json:"recipient,omitempty"`
-	WhatsappPhoneNumberId    *string                            `json:"whatsapp_phone_number_id,omitempty"`
-	WhatsappUserId           string                             `json:"whatsapp_user_id"`
+	AwaitingFirstUserMessage *bool                          `json:"awaiting_first_user_message,omitempty"`
+	CallPermissionRequest    *WhatsAppCallPermissionRequest `json:"call_permission_request,omitempty"`
+	CallResult               *CallResult                    `json:"call_result,omitempty"`
+
+	// CustomerPhoneNumber The customer's phone number in E.164. Null when WhatsApp identifies them only by a business-scoped user ID (username), or when the conversation is redacted.
+	CustomerPhoneNumber   *string                            `json:"customer_phone_number,omitempty"`
+	Direction             *WhatsAppConversationInfoDirection `json:"direction,omitempty"`
+	OpeningMessage        *WhatsAppOpeningMessage            `json:"opening_message,omitempty"`
+	Recipient             *WhatsAppRecipient                 `json:"recipient,omitempty"`
+	WhatsappPhoneNumberId *string                            `json:"whatsapp_phone_number_id,omitempty"`
+	WhatsappUserId        string                             `json:"whatsapp_user_id"`
 }
 
 // WhatsAppConversationInfoDirection defines model for WhatsAppConversationInfo.Direction.
@@ -76382,6 +76527,208 @@ func (t DataCollectionValueSchema_Type) MarshalJSON() ([]byte, error) {
 }
 
 func (t *DataCollectionValueSchema_Type) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsVoicesNotPermittedWarning returns the union data inside the DubbingLanguageResponse_Warnings_Item as a VoicesNotPermittedWarning
+func (t DubbingLanguageResponse_Warnings_Item) AsVoicesNotPermittedWarning() (VoicesNotPermittedWarning, error) {
+	var body VoicesNotPermittedWarning
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoicesNotPermittedWarning overwrites any union data inside the DubbingLanguageResponse_Warnings_Item as the provided VoicesNotPermittedWarning
+func (t *DubbingLanguageResponse_Warnings_Item) FromVoicesNotPermittedWarning(v VoicesNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"voices_not_permitted"}`))
+	t.union = b
+	return err
+}
+
+// MergeVoicesNotPermittedWarning performs a merge with any union data inside the DubbingLanguageResponse_Warnings_Item, using the provided VoicesNotPermittedWarning
+func (t *DubbingLanguageResponse_Warnings_Item) MergeVoicesNotPermittedWarning(v VoicesNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"voices_not_permitted"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLyricsNotPermittedWarning returns the union data inside the DubbingLanguageResponse_Warnings_Item as a LyricsNotPermittedWarning
+func (t DubbingLanguageResponse_Warnings_Item) AsLyricsNotPermittedWarning() (LyricsNotPermittedWarning, error) {
+	var body LyricsNotPermittedWarning
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLyricsNotPermittedWarning overwrites any union data inside the DubbingLanguageResponse_Warnings_Item as the provided LyricsNotPermittedWarning
+func (t *DubbingLanguageResponse_Warnings_Item) FromLyricsNotPermittedWarning(v LyricsNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"lyrics_not_permitted"}`))
+	t.union = b
+	return err
+}
+
+// MergeLyricsNotPermittedWarning performs a merge with any union data inside the DubbingLanguageResponse_Warnings_Item, using the provided LyricsNotPermittedWarning
+func (t *DubbingLanguageResponse_Warnings_Item) MergeLyricsNotPermittedWarning(v LyricsNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"lyrics_not_permitted"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DubbingLanguageResponse_Warnings_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t DubbingLanguageResponse_Warnings_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "lyrics_not_permitted":
+		return t.AsLyricsNotPermittedWarning()
+	case "voices_not_permitted":
+		return t.AsVoicesNotPermittedWarning()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t DubbingLanguageResponse_Warnings_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DubbingLanguageResponse_Warnings_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsVoicesNotPermittedWarning returns the union data inside the DubbingProjectResponse_Warnings_Item as a VoicesNotPermittedWarning
+func (t DubbingProjectResponse_Warnings_Item) AsVoicesNotPermittedWarning() (VoicesNotPermittedWarning, error) {
+	var body VoicesNotPermittedWarning
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoicesNotPermittedWarning overwrites any union data inside the DubbingProjectResponse_Warnings_Item as the provided VoicesNotPermittedWarning
+func (t *DubbingProjectResponse_Warnings_Item) FromVoicesNotPermittedWarning(v VoicesNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"voices_not_permitted"}`))
+	t.union = b
+	return err
+}
+
+// MergeVoicesNotPermittedWarning performs a merge with any union data inside the DubbingProjectResponse_Warnings_Item, using the provided VoicesNotPermittedWarning
+func (t *DubbingProjectResponse_Warnings_Item) MergeVoicesNotPermittedWarning(v VoicesNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"voices_not_permitted"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLyricsNotPermittedWarning returns the union data inside the DubbingProjectResponse_Warnings_Item as a LyricsNotPermittedWarning
+func (t DubbingProjectResponse_Warnings_Item) AsLyricsNotPermittedWarning() (LyricsNotPermittedWarning, error) {
+	var body LyricsNotPermittedWarning
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLyricsNotPermittedWarning overwrites any union data inside the DubbingProjectResponse_Warnings_Item as the provided LyricsNotPermittedWarning
+func (t *DubbingProjectResponse_Warnings_Item) FromLyricsNotPermittedWarning(v LyricsNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"lyrics_not_permitted"}`))
+	t.union = b
+	return err
+}
+
+// MergeLyricsNotPermittedWarning performs a merge with any union data inside the DubbingProjectResponse_Warnings_Item, using the provided LyricsNotPermittedWarning
+func (t *DubbingProjectResponse_Warnings_Item) MergeLyricsNotPermittedWarning(v LyricsNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"lyrics_not_permitted"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DubbingProjectResponse_Warnings_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t DubbingProjectResponse_Warnings_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "lyrics_not_permitted":
+		return t.AsLyricsNotPermittedWarning()
+	case "voices_not_permitted":
+		return t.AsVoicesNotPermittedWarning()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t DubbingProjectResponse_Warnings_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DubbingProjectResponse_Warnings_Item) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }

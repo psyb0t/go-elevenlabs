@@ -2,6 +2,17 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.31.0, 2026-12-22
+
+- Breaking: `AgentPlatformSettingsRequestModel.AnalysisLlm`, `AgentPlatformSettingsResponseModel.AnalysisLlm`, `AnalysisProperty.Llm`, `PromptEvaluationCriteria.Llm`, `UserDataCollectionAnalysisItemInput.Llm`, `UserDataCollectionAnalysisItemOutput.Llm` and `UserEvaluationAnalysisItem.Llm` are now `*AnalysisLLM` instead of `*LLM`.
+- Added `AnalysisLLM` with its `Valid` method and 26 model constants, such as `AnalysisLLMClaudeSonnet55`, `AnalysisLLMGemini38Flash` and `AnalysisLLMGpt61Terra`.
+- Breaking: `DubbingProjectResponse.Warnings` is now `*[]DubbingProjectResponse_Warnings_Item` instead of `*[]VoicesNotPermittedWarning`. Added that union type with `AsVoicesNotPermittedWarning`, `AsLyricsNotPermittedWarning`, the matching `From` and `Merge` methods, `Discriminator`, `ValueByDiscriminator`, `MarshalJSON` and `UnmarshalJSON`.
+- Breaking: removed the `Message`, `SpeakerIds` and `Type` fields from `VoicesNotPermittedWarning`.
+- Added `DubbingLanguageResponse_Warnings_Item`, a union of `VoicesNotPermittedWarning` and `LyricsNotPermittedWarning`, with the same methods.
+- Added `LyricsNotPermittedWarning`, `LyricsNotPermittedWarningType` and `LyricsNotPermittedWarningTypeLyricsNotPermitted`.
+- Added `LLMGeminiHelium`.
+- Added the `CreatedByUserId` field on `CampaignResponse` and the `CustomerPhoneNumber` field on `WhatsAppConversationInfo`.
+
 ## v0.30.0, 2026-12-19
 
 - Added the receptionist conversation endpoints on `Client`: `ReceptionListConversations`, `ReceptionListReceptionistConversations`, `ReceptionGetConversation` and `ReceptionGetConversationRecording`. Each has a `WithResponse` variant on `ClientWithResponses`, plus `Params`, `Response`, `New...Request` and `Parse...Response` identifiers.
