@@ -2,6 +2,18 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.32.0, 2026-12-23
+
+- Breaking: `ClientInterface` and `ClientWithResponsesInterface` gain methods for the new scoped routes, so custom implementations and mocks of these interfaces must add them.
+- Added scoped agent routes on `Client` and `ClientWithResponses`: `GetAgentScopedRoute`, `PatchAgentScopedRoute`, `CreateAgentDraftScopedRoute`, `MergePreviewScopedRoute`, `RebasePreviewScopedRoute` and `GetAgentLlmExpectedCostCalculationScoped`, each with the matching `WithBody`, `WithResponse`, `New...Request` and `Parse...Response` helpers where the route takes a body or returns a response.
+- Added scoped read routes: `GetConversationHistoryRouteScoped`, `ResolveConversationReferenceRouteScoped`, `GetTestInvocationRouteScoped` and `ListTestInvocationsRouteScoped`, with their params and response types.
+- Added request types `BodyPatchAgentScopedRoute`, `BodyCreateAgentDraftScopedRoute`, `PatchAgentScopedRouteJSONRequestBody`, `CreateAgentDraftScopedRouteJSONRequestBody` and `GetAgentLlmExpectedCostCalculationScopedJSONRequestBody`.
+- Added the `Permitted*` response models returned by the scoped routes, such as `PermittedAgentConfigAPIModel`, `PermittedAgentPlatformSettingsResponseModel`, `PermittedAgentWorkflowResponseModel`, `PermittedConversationConfig`, `PermittedConversationHistoryMetadataCommonModel` and `PermittedConversationInitiationClientDataRequest`.
+- Added `JsonValue`.
+- Added the `Weight` field on `ConversationHistoryEvaluationCriteriaResultCommonModel` and the `WaitForAck` field on `InboundSIPTrunkConfigRequestModel` and `GetPhoneNumberInboundSIPTrunkConfigResponseModel`.
+- Added the `DubbingProjectResponseStatusRejected` and `LLMGpt63Astra` constants.
+- Regenerated `client.gen.go` from the updated spec, which also reorders much of the generated file.
+
 ## v0.31.0, 2026-12-22
 
 - Breaking: `AgentPlatformSettingsRequestModel.AnalysisLlm`, `AgentPlatformSettingsResponseModel.AnalysisLlm`, `AnalysisProperty.Llm`, `PromptEvaluationCriteria.Llm`, `UserDataCollectionAnalysisItemInput.Llm`, `UserDataCollectionAnalysisItemOutput.Llm` and `UserEvaluationAnalysisItem.Llm` are now `*AnalysisLLM` instead of `*LLM`.
