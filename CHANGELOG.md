@@ -2,6 +2,21 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.33.0, 2026-12-24
+
+- Breaking: `ReceptionCreateTransferRuleRequest.PhoneNumber`, `ReceptionTransferRule.PhoneNumber` and `ReceptionUpdateTransferRuleRequest.PhoneNumber` are now `*PhoneNumberNullable` instead of `string`.
+- Breaking: `ClientInterface` and `ClientWithResponsesInterface` gain methods for the new routes, so custom implementations and mocks must add them.
+- Added ticket custom field routes on `Client` and `ClientWithResponses`: `ListTicketCustomFieldDefinitions`, `CreateTicketCustomFieldDefinition` and `UpdateTicketCustomFieldDefinition`, with `WithBody`, `WithResponse`, `New...Request` and `Parse...Response` helpers.
+- Added ticket custom field types such as `TicketCustomFieldDefinitionResponse`, `TicketCustomFieldType`, `CreateTextTicketCustomFieldRequest`, `CreateSelectTicketCustomFieldRequest`, `UpdateTicketCustomFieldRequest` and `TicketCustomFieldChangedEventResponse`.
+- Added the `CustomFields` field on `CreateTicketRequest`, `UpdateTicketRequest`, `GetTicketResponse` and `TicketListItemResponse`.
+- Added the dubbing language update route: `DubbingLanguageUpdate`, `DubbingLanguageUpdateWithBody` and the `WithResponse` variants, with `DubbingLanguageUpdateParams` and `DubbingLanguageUpdateResponse`.
+- Added the `Lipsync` field on `DubbingLanguageResponse` and on the dubbing create and regenerate body types, with `DubbingLanguageLipsync` and its status constants.
+- Added `DisableVoiceCloning` on `DubbingProjectResponse`, `BodyCreateDubbingProjectV1DubbingProjectPost` and `VoiceSettings`, plus `VoiceSettings.Speakers`, `SpeakerVoiceConfig` and `SpeakerVoiceChange`.
+- Added the `Disabled` and `DisabledReason` fields on dubbing transcript segment types.
+- Added `TransferMethod`, `SipUri` and `Extension` fields on the reception transfer rule request and response types, with `ReceptionTransferMethod`.
+- Added the `DictationEnabled` field on `WidgetConfigInput`, `WidgetConfigOutput` and `WidgetConfigResponseModel`.
+- Added `AuditActivityNameEmailSignInCodeSet`, `AuditActivityNameEmailSignInCredentialsRevocation` and `AuditActivityNameEmailSignInLinkGeneration`.
+
 ## v0.32.0, 2026-12-23
 
 - Breaking: `ClientInterface` and `ClientWithResponsesInterface` gain methods for the new scoped routes, so custom implementations and mocks of these interfaces must add them.

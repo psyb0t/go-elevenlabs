@@ -2119,6 +2119,9 @@ const (
 	AuditActivityNameElevenAIMeetingPublished                       AuditActivityName = "ElevenAI Meeting Published"
 	AuditActivityNameElevenAIMeetingShareLinkRotated                AuditActivityName = "ElevenAI Meeting Share Link Rotated"
 	AuditActivityNameElevenAIMeetingUnpublished                     AuditActivityName = "ElevenAI Meeting Unpublished"
+	AuditActivityNameEmailSignInCodeSet                             AuditActivityName = "Email Sign-In Code Set"
+	AuditActivityNameEmailSignInCredentialsRevocation               AuditActivityName = "Email Sign-In Credentials Revocation"
+	AuditActivityNameEmailSignInLinkGeneration                      AuditActivityName = "Email Sign-In Link Generation"
 	AuditActivityNameEncryptionKeyDeleted                           AuditActivityName = "Encryption Key Deleted"
 	AuditActivityNameEncryptionKeyPaused                            AuditActivityName = "Encryption Key Paused"
 	AuditActivityNameEncryptionKeyRegistered                        AuditActivityName = "Encryption Key Registered"
@@ -2312,6 +2315,12 @@ func (e AuditActivityName) Valid() bool {
 	case AuditActivityNameElevenAIMeetingShareLinkRotated:
 		return true
 	case AuditActivityNameElevenAIMeetingUnpublished:
+		return true
+	case AuditActivityNameEmailSignInCodeSet:
+		return true
+	case AuditActivityNameEmailSignInCredentialsRevocation:
+		return true
+	case AuditActivityNameEmailSignInLinkGeneration:
 		return true
 	case AuditActivityNameEncryptionKeyDeleted:
 		return true
@@ -7216,6 +7225,21 @@ func (e CreateSecretEnvironmentVariableRequestType) Valid() bool {
 	}
 }
 
+// Defines values for CreateSelectTicketCustomFieldRequestType.
+const (
+	CreateSelectTicketCustomFieldRequestTypeSingleSelect CreateSelectTicketCustomFieldRequestType = "single_select"
+)
+
+// Valid indicates whether the value is a known member of the CreateSelectTicketCustomFieldRequestType enum.
+func (e CreateSelectTicketCustomFieldRequestType) Valid() bool {
+	switch e {
+	case CreateSelectTicketCustomFieldRequestTypeSingleSelect:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CreateServiceParamsSmbToolType.
 const (
 	CreateServiceParamsSmbToolTypeCreateService CreateServiceParamsSmbToolType = "create_service"
@@ -7303,6 +7327,21 @@ func (e CreateTeamInviteRequestRole) Valid() bool {
 	case CreateTeamInviteRequestRoleWorkspaceAdmin:
 		return true
 	case CreateTeamInviteRequestRoleWorkspaceMember:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CreateTextTicketCustomFieldRequestType.
+const (
+	CreateTextTicketCustomFieldRequestTypeText CreateTextTicketCustomFieldRequestType = "text"
+)
+
+// Valid indicates whether the value is a known member of the CreateTextTicketCustomFieldRequestType enum.
+func (e CreateTextTicketCustomFieldRequestType) Valid() bool {
+	switch e {
+	case CreateTextTicketCustomFieldRequestTypeText:
 		return true
 	default:
 		return false
@@ -8377,6 +8416,33 @@ func (e DubOrderItemRequestKind) Valid() bool {
 	}
 }
 
+// Defines values for DubbingLanguageLipsyncStatus.
+const (
+	DubbingLanguageLipsyncStatusCompleted  DubbingLanguageLipsyncStatus = "completed"
+	DubbingLanguageLipsyncStatusFailed     DubbingLanguageLipsyncStatus = "failed"
+	DubbingLanguageLipsyncStatusPending    DubbingLanguageLipsyncStatus = "pending"
+	DubbingLanguageLipsyncStatusProcessing DubbingLanguageLipsyncStatus = "processing"
+	DubbingLanguageLipsyncStatusRejected   DubbingLanguageLipsyncStatus = "rejected"
+)
+
+// Valid indicates whether the value is a known member of the DubbingLanguageLipsyncStatus enum.
+func (e DubbingLanguageLipsyncStatus) Valid() bool {
+	switch e {
+	case DubbingLanguageLipsyncStatusCompleted:
+		return true
+	case DubbingLanguageLipsyncStatusFailed:
+		return true
+	case DubbingLanguageLipsyncStatusPending:
+		return true
+	case DubbingLanguageLipsyncStatusProcessing:
+		return true
+	case DubbingLanguageLipsyncStatusRejected:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DubbingLanguageResponseStatus.
 const (
 	DubbingLanguageResponseStatusCompleted  DubbingLanguageResponseStatus = "completed"
@@ -8398,6 +8464,33 @@ func (e DubbingLanguageResponseStatus) Valid() bool {
 	case DubbingLanguageResponseStatusQueued:
 		return true
 	case DubbingLanguageResponseStatusStale:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for DubbingLanguageUpdateResponseStatus.
+const (
+	DubbingLanguageUpdateResponseStatusCompleted  DubbingLanguageUpdateResponseStatus = "completed"
+	DubbingLanguageUpdateResponseStatusFailed     DubbingLanguageUpdateResponseStatus = "failed"
+	DubbingLanguageUpdateResponseStatusProcessing DubbingLanguageUpdateResponseStatus = "processing"
+	DubbingLanguageUpdateResponseStatusQueued     DubbingLanguageUpdateResponseStatus = "queued"
+	DubbingLanguageUpdateResponseStatusStale      DubbingLanguageUpdateResponseStatus = "stale"
+)
+
+// Valid indicates whether the value is a known member of the DubbingLanguageUpdateResponseStatus enum.
+func (e DubbingLanguageUpdateResponseStatus) Valid() bool {
+	switch e {
+	case DubbingLanguageUpdateResponseStatusCompleted:
+		return true
+	case DubbingLanguageUpdateResponseStatusFailed:
+		return true
+	case DubbingLanguageUpdateResponseStatusProcessing:
+		return true
+	case DubbingLanguageUpdateResponseStatusQueued:
+		return true
+	case DubbingLanguageUpdateResponseStatusStale:
 		return true
 	default:
 		return false
@@ -17308,6 +17401,24 @@ func (e ReceptionTranscriptRole) Valid() bool {
 	}
 }
 
+// Defines values for ReceptionTransferMethod.
+const (
+	ReceptionTransferMethodSipRefer ReceptionTransferMethod = "sip_refer"
+	ReceptionTransferMethodStandard ReceptionTransferMethod = "standard"
+)
+
+// Valid indicates whether the value is a known member of the ReceptionTransferMethod enum.
+func (e ReceptionTransferMethod) Valid() bool {
+	switch e {
+	case ReceptionTransferMethodSipRefer:
+		return true
+	case ReceptionTransferMethodStandard:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ReceptionTurnEagerness.
 const (
 	ReceptionTurnEagernessEager   ReceptionTurnEagerness = "eager"
@@ -19279,6 +19390,99 @@ func (e SpeakerSeparationResponseModelStatus) Valid() bool {
 	}
 }
 
+// Defines values for SpeakerVoiceChangePreviousVoice.
+const (
+	SpeakerVoiceChangePreviousVoiceClone   SpeakerVoiceChangePreviousVoice = "clone"
+	SpeakerVoiceChangePreviousVoiceLibrary SpeakerVoiceChangePreviousVoice = "library"
+)
+
+// Valid indicates whether the value is a known member of the SpeakerVoiceChangePreviousVoice enum.
+func (e SpeakerVoiceChangePreviousVoice) Valid() bool {
+	switch e {
+	case SpeakerVoiceChangePreviousVoiceClone:
+		return true
+	case SpeakerVoiceChangePreviousVoiceLibrary:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SpeakerVoiceChangeReason.
+const (
+	SpeakerVoiceChangeReasonVoiceCloningDisabled SpeakerVoiceChangeReason = "voice_cloning_disabled"
+	SpeakerVoiceChangeReasonVoiceLibraryIdSet    SpeakerVoiceChangeReason = "voice_library_id_set"
+)
+
+// Valid indicates whether the value is a known member of the SpeakerVoiceChangeReason enum.
+func (e SpeakerVoiceChangeReason) Valid() bool {
+	switch e {
+	case SpeakerVoiceChangeReasonVoiceCloningDisabled:
+		return true
+	case SpeakerVoiceChangeReasonVoiceLibraryIdSet:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SpeakerVoiceChangeVoice.
+const (
+	SpeakerVoiceChangeVoiceClone   SpeakerVoiceChangeVoice = "clone"
+	SpeakerVoiceChangeVoiceLibrary SpeakerVoiceChangeVoice = "library"
+)
+
+// Valid indicates whether the value is a known member of the SpeakerVoiceChangeVoice enum.
+func (e SpeakerVoiceChangeVoice) Valid() bool {
+	switch e {
+	case SpeakerVoiceChangeVoiceClone:
+		return true
+	case SpeakerVoiceChangeVoiceLibrary:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SpeakerVoiceConfigGender.
+const (
+	SpeakerVoiceConfigGenderFemale  SpeakerVoiceConfigGender = "female"
+	SpeakerVoiceConfigGenderMale    SpeakerVoiceConfigGender = "male"
+	SpeakerVoiceConfigGenderNeutral SpeakerVoiceConfigGender = "neutral"
+)
+
+// Valid indicates whether the value is a known member of the SpeakerVoiceConfigGender enum.
+func (e SpeakerVoiceConfigGender) Valid() bool {
+	switch e {
+	case SpeakerVoiceConfigGenderFemale:
+		return true
+	case SpeakerVoiceConfigGenderMale:
+		return true
+	case SpeakerVoiceConfigGenderNeutral:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for SpeakerVoiceConfigVoice.
+const (
+	SpeakerVoiceConfigVoiceClone   SpeakerVoiceConfigVoice = "clone"
+	SpeakerVoiceConfigVoiceLibrary SpeakerVoiceConfigVoice = "library"
+)
+
+// Valid indicates whether the value is a known member of the SpeakerVoiceConfigVoice enum.
+func (e SpeakerVoiceConfigVoice) Valid() bool {
+	switch e {
+	case SpeakerVoiceConfigVoiceClone:
+		return true
+	case SpeakerVoiceConfigVoiceLibrary:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SpeechEnginePublicJwkAlg.
 const (
 	SpeechEnginePublicJwkAlgMLDSA44 SpeechEnginePublicJwkAlg = "ML-DSA-44"
@@ -20896,6 +21100,39 @@ const (
 func (e TicketCreatedEventResponseType) Valid() bool {
 	switch e {
 	case TicketCreatedEventResponseTypeTicketCreated:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TicketCustomFieldChangedEventResponseType.
+const (
+	TicketCustomFieldChangedEventResponseTypeCustomFieldChanged TicketCustomFieldChangedEventResponseType = "custom_field_changed"
+)
+
+// Valid indicates whether the value is a known member of the TicketCustomFieldChangedEventResponseType enum.
+func (e TicketCustomFieldChangedEventResponseType) Valid() bool {
+	switch e {
+	case TicketCustomFieldChangedEventResponseTypeCustomFieldChanged:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TicketCustomFieldType.
+const (
+	TicketCustomFieldTypeSingleSelect TicketCustomFieldType = "single_select"
+	TicketCustomFieldTypeText         TicketCustomFieldType = "text"
+)
+
+// Valid indicates whether the value is a known member of the TicketCustomFieldType enum.
+func (e TicketCustomFieldType) Valid() bool {
+	switch e {
+	case TicketCustomFieldTypeSingleSelect:
+		return true
+	case TicketCustomFieldTypeText:
 		return true
 	default:
 		return false
@@ -30977,6 +31214,9 @@ type BodyCreateAgentV1ConvaiAgentsCreatePost struct {
 
 // BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost defines model for Body_Create_Dubbing_Language_Target_v1_dubbing_project__project_id__language_post.
 type BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost struct {
+	// Lipsync Lipsync this language's first dub once it lands, billed per minute of video. Needs the project's stored video.
+	Lipsync *bool `json:"lipsync,omitempty"`
+
 	// TargetLanguage BCP-47 language tag to dub the project into (for example, `fr` or `es-MX`). Must be one of the [languages the project's dubbing model supports](https://elevenlabs.io/docs/help-center/product/dubbing/which-languages-are-supported-in-dubbing), and a region-qualified tag must be one of the supported dialects.
 	TargetLanguage string `json:"target_language"`
 
@@ -30989,11 +31229,17 @@ type BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost struct
 
 // BodyCreateDubbingProjectV1DubbingProjectPost defines model for Body_Create_Dubbing_Project_v1_dubbing_project_post.
 type BodyCreateDubbingProjectV1DubbingProjectPost struct {
+	// DisableVoiceCloning Languages of this project default to dubbing every speaker with a library voice instead of a clone of their own. Only a default; each language can override it in `voice_settings`.
+	DisableVoiceCloning *bool `json:"disable_voice_cloning,omitempty"`
+
 	// File The source media file to dub: an audio or video file of at most 3 GiB. Provide this or `source_url`, not both.
 	File *openapi_types.File `json:"file,omitempty"`
 
 	// Keyterms Key terms to bias transcription and translation toward (for example, product or brand names). At most 1,000 terms; each term at most 50 characters and 5 words; the characters `<>{}[]\` are not allowed. Terms are trimmed and deduplicated. Repeat the field once per term, or pass a single JSON array.
 	Keyterms *[]string `json:"keyterms,omitempty"`
+
+	// Lipsync Lipsync every language's first dub once it lands, including languages added later, billed per minute of video. Needs a video source; each language reports its lipsync, with the synced video's download URL, in `lipsync`.
+	Lipsync *bool `json:"lipsync,omitempty"`
 
 	// ModelId Dubbing model (`dubbing_v1`, `dubbing_v2` or `dubbing_v2.5`) every language target of this project is dubbed with. Defaults to `dubbing_v2.5`. Fixed at create time — the source is prepared for this model, so neither the project nor an individual target can change it later.
 	ModelId *BodyCreateDubbingProjectV1DubbingProjectPost_ModelId `json:"model_id,omitempty"`
@@ -32294,6 +32540,9 @@ type BodyRebaseABranchOntoMainV1ConvaiAgentsAgentIdBranchesBranchIdRebasePost st
 
 // BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost defines model for Body_Regenerate_Dubbing_Target_v1_dubbing_project__project_id__language__language_id__transcript_regenerate_post.
 type BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost struct {
+	// Lipsync Lipsync the re-dub's output once it lands. Billed per minute of video in full: the free-regeneration allowance covers only the dub. Refused while this language's last lipsync is still being made.
+	Lipsync *bool `json:"lipsync,omitempty"`
+
 	// SegmentIds Segments to re-dub even though they have not been edited, for a fresh take. Billed like edited segments. Edited segments are re-dubbed either way.
 	SegmentIds *[]string `json:"segment_ids,omitempty"`
 }
@@ -32944,6 +33193,11 @@ type BodyUnshareWorkspaceResourceV1WorkspaceResourcesResourceIdUnsharePost struc
 
 	// WorkspaceApiKeyId The ID of the target workspace (service account) API key. This is not the API key string itself that you pass in the header for authentication — it is the key's ID, which workspace admins can find under Developers → Service Accounts.
 	WorkspaceApiKeyId *string `json:"workspace_api_key_id,omitempty"`
+}
+
+// BodyUpdateDubbingLanguageTargetV1DubbingProjectProjectIdLanguageLanguageIdPatch defines model for Body_Update_Dubbing_Language_Target_v1_dubbing_project__project_id__language__language_id__patch.
+type BodyUpdateDubbingLanguageTargetV1DubbingProjectProjectIdLanguageLanguageIdPatch struct {
+	VoiceSettings SpeakerVoicesUpdate `json:"voice_settings"`
 }
 
 // BodyUpdatePVCVoiceSampleV1VoicesPvcVoiceIdSamplesSampleIdPost defines model for Body_Update_PVC_voice_sample_v1_voices_pvc__voice_id__samples__sample_id__post.
@@ -37860,6 +38114,16 @@ type CreateSecretEnvironmentVariableRequest struct {
 // CreateSecretEnvironmentVariableRequestType defines model for CreateSecretEnvironmentVariableRequest.Type.
 type CreateSecretEnvironmentVariableRequestType string
 
+// CreateSelectTicketCustomFieldRequest defines model for CreateSelectTicketCustomFieldRequest.
+type CreateSelectTicketCustomFieldRequest struct {
+	Label   string                                   `json:"label"`
+	Options []string                                 `json:"options"`
+	Type    CreateSelectTicketCustomFieldRequestType `json:"type"`
+}
+
+// CreateSelectTicketCustomFieldRequestType defines model for CreateSelectTicketCustomFieldRequest.Type.
+type CreateSelectTicketCustomFieldRequestType string
+
 // CreateServiceParams Create a new service (classic, rental, or group) in the system.
 type CreateServiceParams struct {
 	SmbToolType *CreateServiceParamsSmbToolType `json:"smb_tool_type,omitempty"`
@@ -38011,6 +38275,15 @@ type CreateTeamInviteRequest struct {
 // CreateTeamInviteRequestRole The role the invitee joins with: 'workspace_admin' or 'workspace_member'.
 type CreateTeamInviteRequestRole string
 
+// CreateTextTicketCustomFieldRequest defines model for CreateTextTicketCustomFieldRequest.
+type CreateTextTicketCustomFieldRequest struct {
+	Label string                                 `json:"label"`
+	Type  CreateTextTicketCustomFieldRequestType `json:"type"`
+}
+
+// CreateTextTicketCustomFieldRequestType defines model for CreateTextTicketCustomFieldRequest.Type.
+type CreateTextTicketCustomFieldRequestType string
+
 // CreateTicketMessageRequest defines model for CreateTicketMessageRequest.
 type CreateTicketMessageRequest struct {
 	Author     CreateTicketMessageRequest_Author `json:"author"`
@@ -38036,6 +38309,7 @@ type CreateTicketRequest struct {
 		union json.RawMessage
 	} `json:"assignee,omitempty"`
 	Author             CreateTicketRequest_Author `json:"author"`
+	CustomFields       *map[string]string         `json:"custom_fields,omitempty"`
 	DeadlineAtUnixSecs *int                       `json:"deadline_at_unix_secs,omitempty"`
 	Description        *string                    `json:"description,omitempty"`
 	Priority           *TicketPriority            `json:"priority,omitempty"`
@@ -39209,6 +39483,24 @@ type DubbingError struct {
 	Retryable bool `json:"retryable"`
 }
 
+// DubbingLanguageLipsync The lipsync of a language's output, made from the project's stored video.
+type DubbingLanguageLipsync struct {
+	// Error Why it failed; null unless `status` is `failed` or `rejected`.
+	Error *DubbingError `json:"error,omitempty"`
+
+	// Stale Whether it was made from an older output than the language's current one, after a re-dub that wasn't lipsynced.
+	Stale bool `json:"stale"`
+
+	// Status `pending` while the project's video is still being stored, `processing` while it is made, then `completed` or `failed`. `rejected` when the video can't be lipsynced, such as one longer than the maximum duration or without audio, or the workspace hasn't enough credits for it.
+	Status DubbingLanguageLipsyncStatus `json:"status"`
+
+	// SyncedVideo Signed download URL for the lipsynced video once `completed`, valid for at least one hour after it is issued.
+	SyncedVideo *string `json:"synced_video,omitempty"`
+}
+
+// DubbingLanguageLipsyncStatus `pending` while the project's video is still being stored, `processing` while it is made, then `completed` or `failed`. `rejected` when the video can't be lipsynced, such as one longer than the maximum duration or without audio, or the workspace hasn't enough credits for it.
+type DubbingLanguageLipsyncStatus string
+
 // DubbingLanguageListResponse defines model for DubbingLanguageListResponse.
 type DubbingLanguageListResponse struct {
 	// Languages The page of language targets for the project.
@@ -39237,6 +39529,9 @@ type DubbingLanguageResponse struct {
 
 	// LanguageId Unique identifier of the language target.
 	LanguageId string `json:"language_id"`
+
+	// Lipsync The lipsync of this language's latest output that asked for one; null if none did.
+	Lipsync *DubbingLanguageLipsync `json:"lipsync,omitempty"`
 
 	// ModelId Dubbing model this target is dubbed with, inherited from the project and not selectable per language.
 	ModelId *string `json:"model_id,omitempty"`
@@ -39274,6 +39569,62 @@ type DubbingLanguageResponseStatus string
 
 // DubbingLanguageResponse_Warnings_Item defines model for DubbingLanguageResponse.warnings.Item.
 type DubbingLanguageResponse_Warnings_Item struct {
+	union json.RawMessage
+}
+
+// DubbingLanguageUpdateResponse defines model for DubbingLanguageUpdateResponse.
+type DubbingLanguageUpdateResponse struct {
+	// CreatedAt When the language target was created.
+	CreatedAt time.Time `json:"created_at"`
+
+	// Error Why this language failed; null unless `status` is `failed`, and also null for the few languages that failed before failure reporting was introduced. A code of `project_failed` means the parent project failed, so read the project for the underlying cause.
+	Error *DubbingError `json:"error,omitempty"`
+
+	// LanguageId Unique identifier of the language target.
+	LanguageId string `json:"language_id"`
+
+	// Lipsync The lipsync of this language's latest output that asked for one; null if none did.
+	Lipsync *DubbingLanguageLipsync `json:"lipsync,omitempty"`
+
+	// ModelId Dubbing model this target is dubbed with, inherited from the project and not selectable per language.
+	ModelId *string `json:"model_id,omitempty"`
+
+	// OutputRevision The `revision` the current dubbed output was generated from; equal to `revision` when up to date, and lower when `stale`. This is null until a generation has completed.
+	OutputRevision *int `json:"output_revision,omitempty"`
+
+	// Outputs Signed output URLs; null until the target has produced an output (present once `completed`, and kept while `stale` — compare `output_revision` against `revision` to tell whether the output is up to date).
+	Outputs *DubbingLanguageOutputs `json:"outputs,omitempty"`
+
+	// ProjectId Identifier of the parent dubbing project.
+	ProjectId string `json:"project_id"`
+
+	// Revision Monotonic counter incremented whenever this target's transcript changes (a source edit affecting it, or an edit to its translation).
+	Revision int `json:"revision"`
+
+	// Status Lifecycle status: `queued` (waiting on the project to be ready, or on a worker), `processing` while it is being dubbed, `completed` once its output is available, `stale` when the transcript changed after the output was produced, or `failed`.
+	Status DubbingLanguageUpdateResponseStatus `json:"status"`
+
+	// TargetLanguage BCP-47 language tag this target is dubbed into.
+	TargetLanguage string `json:"target_language"`
+
+	// UpdatedAt When the language target was last updated.
+	UpdatedAt time.Time `json:"updated_at"`
+
+	// VoiceChanges Speakers whose `voice` this update changed without being asked to: moved to `library` because a `voice_library_id` was set, or because voice cloning was disabled.
+	VoiceChanges *[]SpeakerVoiceChange `json:"voice_changes,omitempty"`
+
+	// VoiceSettings Voice settings applied to every speaker in this language. Null on V1 models when none were set, where the strength is chosen per language pair.
+	VoiceSettings *VoiceSettings `json:"voice_settings,omitempty"`
+
+	// Warnings Non-fatal conditions raised while dubbing this language, empty when there are none. Reflects the latest generation. Conditions raised while preparing the source are reported on the project instead.
+	Warnings *[]DubbingLanguageUpdateResponse_Warnings_Item `json:"warnings,omitempty"`
+}
+
+// DubbingLanguageUpdateResponseStatus Lifecycle status: `queued` (waiting on the project to be ready, or on a worker), `processing` while it is being dubbed, `completed` once its output is available, `stale` when the transcript changed after the output was produced, or `failed`.
+type DubbingLanguageUpdateResponseStatus string
+
+// DubbingLanguageUpdateResponse_Warnings_Item defines model for DubbingLanguageUpdateResponse.warnings.Item.
+type DubbingLanguageUpdateResponse_Warnings_Item struct {
 	union json.RawMessage
 }
 
@@ -39349,6 +39700,9 @@ type DubbingProjectListResponse struct {
 type DubbingProjectResponse struct {
 	// CreatedAt When the project was created.
 	CreatedAt time.Time `json:"created_at"`
+
+	// DisableVoiceCloning Whether languages added to this project default to dubbing every speaker with a library voice instead of a clone of their own.
+	DisableVoiceCloning *bool `json:"disable_voice_cloning,omitempty"`
 
 	// Error Why the project failed; null unless `status` is `failed`. Also null for the few projects that failed before failure reporting was introduced.
 	Error *DubbingError `json:"error,omitempty"`
@@ -39432,6 +39786,9 @@ type DubbingResource struct {
 
 // DubbingSegmentCreateRequest A new source segment; its ID and word-level alignment are assigned by the server.
 type DubbingSegmentCreateRequest struct {
+	// Disabled Exclude the segment from dubbing, keeping the source audio over its span.
+	Disabled *bool `json:"disabled,omitempty"`
+
 	// EndS End time of the segment, in seconds.
 	EndS float32 `json:"end_s"`
 
@@ -39447,6 +39804,9 @@ type DubbingSegmentCreateRequest struct {
 
 // DubbingSegmentUpdateRequest A partial update to a source segment; omitted fields are left unchanged.
 type DubbingSegmentUpdateRequest struct {
+	// Disabled Exclude the segment from dubbing (`true`) or include it again (`false`). Keeps the segment's translations. A segment with `disabled_reason` `licensed_lyrics` cannot be included again.
+	Disabled *bool `json:"disabled,omitempty"`
+
 	// EndS New end time, in seconds.
 	EndS *float32 `json:"end_s,omitempty"`
 
@@ -39529,6 +39889,12 @@ type DubbingTargetTranscriptResponse struct {
 
 // DubbingTargetTranscriptSegment One segment of a target transcript: a source segment plus its translation.
 type DubbingTargetTranscriptSegment struct {
+	// Disabled Whether the source segment is excluded from dubbing, keeping the source audio over its span. Edited on the source transcript.
+	Disabled *bool `json:"disabled,omitempty"`
+
+	// DisabledReason Why the pipeline is holding the segment disabled, or null if it is not. `licensed_lyrics`: the segment matched licensed music and cannot be enabled. New reasons may be added, so treat an unrecognized value as a hold.
+	DisabledReason *string `json:"disabled_reason,omitempty"`
+
 	// EndS End time of the segment, in seconds.
 	EndS float32 `json:"end_s"`
 
@@ -39575,6 +39941,12 @@ type DubbingTranscriptRevisionResponse struct {
 
 // DubbingTranscriptSegment One segment of a source transcript.
 type DubbingTranscriptSegment struct {
+	// Disabled Whether the segment is excluded from dubbing, keeping the source audio over its span. Set by an editor, or by the pipeline when it can't dub the segment.
+	Disabled *bool `json:"disabled,omitempty"`
+
+	// DisabledReason Why the pipeline is holding the segment disabled, or null if it is not. `licensed_lyrics`: the segment matched licensed music and cannot be enabled. New reasons may be added, so treat an unrecognized value as a hold.
+	DisabledReason *string `json:"disabled_reason,omitempty"`
+
 	// EndS End time of the segment, in seconds.
 	EndS float32 `json:"end_s"`
 
@@ -40313,7 +40685,7 @@ type ExtendedSubscriptionResponseModel struct {
 	// HasOpenInvoices Whether the user has open invoices.
 	HasOpenInvoices bool `json:"has_open_invoices"`
 
-	// HasUsedCreatorCouponOnAccount True if any workspace owned by this user's auth account has redeemed the creator first-month discount coupon.
+	// HasUsedCreatorCouponOnAccount True if this workspace, or any workspace owned by this user's auth account, has redeemed a coupon that rules out the Creator first-month discount: that discount itself or a student one.
 	HasUsedCreatorCouponOnAccount *bool `json:"has_used_creator_coupon_on_account,omitempty"`
 
 	// HasUsedStarterCouponOnAccount True if any workspace owned by this user's auth account has redeemed the starter first-month discount coupon.
@@ -42452,6 +42824,7 @@ type GetTicketResponse struct {
 		union json.RawMessage
 	} `json:"assignee"`
 	CreatedAtUnixSecs  int                             `json:"created_at_unix_secs"`
+	CustomFields       map[string]string               `json:"custom_fields"`
 	DeadlineAtUnixSecs *int                            `json:"deadline_at_unix_secs"`
 	Description        *string                         `json:"description"`
 	Events             []GetTicketResponse_Events_Item `json:"events"`
@@ -46548,6 +46921,13 @@ type PaginatedResultAgentMergeProposalResponse struct {
 	HasMore    *bool                        `json:"has_more,omitempty"`
 	NextCursor *string                      `json:"next_cursor"`
 	Results    []AgentMergeProposalResponse `json:"results"`
+}
+
+// PaginatedResultTicketCustomFieldDefinitionResponse defines model for PaginatedResult_TicketCustomFieldDefinitionResponse_.
+type PaginatedResultTicketCustomFieldDefinitionResponse struct {
+	HasMore    *bool                                 `json:"has_more,omitempty"`
+	NextCursor *string                               `json:"next_cursor"`
+	Results    []TicketCustomFieldDefinitionResponse `json:"results"`
 }
 
 // PaginatedResultTicketListItemResponse defines model for PaginatedResult_TicketListItemResponse_.
@@ -51435,6 +51815,9 @@ type PhoneNumberDynamicVariableTransferDestination struct {
 // PhoneNumberDynamicVariableTransferDestinationType defines model for PhoneNumberDynamicVariableTransferDestination.Type.
 type PhoneNumberDynamicVariableTransferDestinationType string
 
+// PhoneNumberNullable defines model for PhoneNumberNullable.
+type PhoneNumberNullable = string
+
 // PhoneNumberOptional defines model for PhoneNumberOptional.
 type PhoneNumberOptional = string
 
@@ -54284,16 +54667,29 @@ type ReceptionCreateTransferRuleRequest struct {
 	// Condition What the caller does that triggers the transfer, e.g. 'The caller asks to speak to a human or to Alvin'. Describe only the trigger; do not restate the phone number or the word 'transfer'.
 	Condition StrippedStr `json:"condition"`
 
+	// Extension Extension on the reseller's PBX to transfer to over SIP REFER, sent as sip:<extension>@<the reseller's PBX domain>.
+	//
+	// Examples: 1234
+	Extension *string `json:"extension,omitempty"`
+
 	// Label Name of the transfer destination, e.g. 'Alvin' or 'Billing team'.
 	Label StrippedStr `json:"label"`
 
-	// PhoneNumber Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad.
-	PhoneNumber PhoneNumber `json:"phone_number"`
+	// PhoneNumber Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad. Required for a standard transfer.
+	PhoneNumber *PhoneNumberNullable `json:"phone_number,omitempty"`
 
 	// PostDialDigits DTMF digits automatically played after the transfer destination picks up (e.g. '1' to answer a 'press 1 to accept' screen, or 'www1234' to key an extension after a pause). Valid characters are 0-9, *, #, w (0.5s pause) and W (1s pause). Twilio transfers only.
 	//
 	// Examples: www1234
 	PostDialDigits *string `json:"post_dial_digits,omitempty"`
+
+	// SipUri SIP address to transfer to over SIP REFER.
+	//
+	// Examples: sip:1234@pbx.example.com
+	SipUri *string `json:"sip_uri,omitempty"`
+
+	// TransferMethod 'standard' dials phone_number. 'sip_refer' asks the caller's PBX to take the call to phone_number, sip_uri or extension; it needs a SIP trunk from a reseller that enabled SIP REFER.
+	TransferMethod *ReceptionTransferMethod `json:"transfer_method,omitempty"`
 }
 
 // ReceptionCustomerFacingAgentDeactivationReason Why a receptionist is currently inactive (live calls disabled).
@@ -55330,6 +55726,9 @@ type ReceptionTranscriptTurn struct {
 	TimeInCallSecs int                     `json:"time_in_call_secs"`
 }
 
+// ReceptionTransferMethod How the receptionist hands a call over.
+type ReceptionTransferMethod string
+
 // ReceptionTransferRule A configured phone number that the agent can transfer calls to.
 type ReceptionTransferRule struct {
 	// Condition What the caller does that triggers the transfer, e.g. 'The caller asks to speak to a human or to Alvin'. Describe only the trigger; do not restate the phone number or the word 'transfer'.
@@ -55340,6 +55739,11 @@ type ReceptionTransferRule struct {
 	// Examples: 1767225600
 	CreatedAtUnix *UnixTimestamp `json:"created_at_unix,omitempty"`
 
+	// Extension Extension on the reseller's PBX to transfer to over SIP REFER, sent as sip:<extension>@<the reseller's PBX domain>.
+	//
+	// Examples: 1234
+	Extension *string `json:"extension,omitempty"`
+
 	// Id ID of the transfer rule.
 	//
 	// Examples: transferrule_4801jx8k3m5n7p9q2r4s6t8v0w2y
@@ -55348,13 +55752,21 @@ type ReceptionTransferRule struct {
 	// Label Name of the transfer destination, e.g. 'Alvin' or 'Billing team'.
 	Label StrippedStr `json:"label"`
 
-	// PhoneNumber Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad.
-	PhoneNumber PhoneNumber `json:"phone_number"`
+	// PhoneNumber Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad. Required for a standard transfer.
+	PhoneNumber *PhoneNumberNullable `json:"phone_number,omitempty"`
 
 	// PostDialDigits DTMF digits automatically played after the transfer destination picks up (e.g. '1' to answer a 'press 1 to accept' screen, or 'www1234' to key an extension after a pause). Valid characters are 0-9, *, #, w (0.5s pause) and W (1s pause). Twilio transfers only.
 	//
 	// Examples: www1234
 	PostDialDigits *string `json:"post_dial_digits,omitempty"`
+
+	// SipUri SIP address to transfer to over SIP REFER.
+	//
+	// Examples: sip:1234@pbx.example.com
+	SipUri *string `json:"sip_uri,omitempty"`
+
+	// TransferMethod 'standard' dials phone_number. 'sip_refer' asks the caller's PBX to take the call to phone_number, sip_uri or extension; it needs a SIP trunk from a reseller that enabled SIP REFER.
+	TransferMethod *ReceptionTransferMethod `json:"transfer_method,omitempty"`
 
 	// UpdatedAtUnix When the transfer rule was last edited, as a Unix timestamp in seconds; unset until its first edit.
 	//
@@ -55732,16 +56144,29 @@ type ReceptionUpdateTransferRuleRequest struct {
 	// Condition What the caller does that triggers the transfer, e.g. 'The caller asks to speak to a human or to Alvin'. Describe only the trigger; do not restate the phone number or the word 'transfer'.
 	Condition StrippedStr `json:"condition"`
 
+	// Extension Extension on the reseller's PBX to transfer to over SIP REFER, sent as sip:<extension>@<the reseller's PBX domain>.
+	//
+	// Examples: 1234
+	Extension *string `json:"extension,omitempty"`
+
 	// Label Name of the transfer destination, e.g. 'Alvin' or 'Billing team'.
 	Label StrippedStr `json:"label"`
 
-	// PhoneNumber Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad.
-	PhoneNumber PhoneNumber `json:"phone_number"`
+	// PhoneNumber Number to transfer to. Without a country code it is dialed locally in the business's country, so include the country code for a number abroad. Required for a standard transfer.
+	PhoneNumber *PhoneNumberNullable `json:"phone_number,omitempty"`
 
 	// PostDialDigits DTMF digits automatically played after the transfer destination picks up (e.g. '1' to answer a 'press 1 to accept' screen, or 'www1234' to key an extension after a pause). Valid characters are 0-9, *, #, w (0.5s pause) and W (1s pause). Twilio transfers only.
 	//
 	// Examples: www1234
 	PostDialDigits *string `json:"post_dial_digits,omitempty"`
+
+	// SipUri SIP address to transfer to over SIP REFER.
+	//
+	// Examples: sip:1234@pbx.example.com
+	SipUri *string `json:"sip_uri,omitempty"`
+
+	// TransferMethod 'standard' dials phone_number. 'sip_refer' asks the caller's PBX to take the call to phone_number, sip_uri or extension; it needs a SIP trunk from a reseller that enabled SIP REFER.
+	TransferMethod *ReceptionTransferMethod `json:"transfer_method,omitempty"`
 }
 
 // ReceptionUsageState Where a conversation's usage last stood against its allowance.
@@ -57747,6 +58172,61 @@ type SpeakerTrack struct {
 // SpeakerUpdatedResponse defines model for SpeakerUpdatedResponse.
 type SpeakerUpdatedResponse struct {
 	Version int `json:"version"`
+}
+
+// SpeakerVoiceChange A speaker whose voice changed without the request choosing the new “voice“.
+type SpeakerVoiceChange struct {
+	// PreviousVoice The speaker's `voice` before the update.
+	PreviousVoice SpeakerVoiceChangePreviousVoice `json:"previous_voice"`
+
+	// Reason `voice_library_id_set` when the update set the speaker's `voice_library_id`, `voice_cloning_disabled` when it disabled voice cloning for the language.
+	Reason SpeakerVoiceChangeReason `json:"reason"`
+
+	// SpeakerId The source transcript's `speaker_id`.
+	SpeakerId string `json:"speaker_id"`
+
+	// Voice The speaker's `voice` after the update.
+	Voice SpeakerVoiceChangeVoice `json:"voice"`
+}
+
+// SpeakerVoiceChangePreviousVoice The speaker's `voice` before the update.
+type SpeakerVoiceChangePreviousVoice string
+
+// SpeakerVoiceChangeReason `voice_library_id_set` when the update set the speaker's `voice_library_id`, `voice_cloning_disabled` when it disabled voice cloning for the language.
+type SpeakerVoiceChangeReason string
+
+// SpeakerVoiceChangeVoice The speaker's `voice` after the update.
+type SpeakerVoiceChangeVoice string
+
+// SpeakerVoiceConfig One speaker's voice in one language. Stored with “voice“ always resolved; a request may
+// omit it (see “speaker_voices.update_speaker_voices“).
+type SpeakerVoiceConfig struct {
+	// CloningStrength How strongly the dubbed voice follows the speaker, 0 to 10. Overrides the language's `cloning_strength` for this speaker.
+	CloningStrength *int `json:"cloning_strength,omitempty"`
+
+	// Gender Hint used to choose a library voice and to guide translation.
+	Gender *SpeakerVoiceConfigGender `json:"gender,omitempty"`
+
+	// Voice `clone` dubs the speaker with a clone of their own voice; `library` with a Voice Library voice: `voice_library_id` when set, otherwise the closest match. Defaults to `library` when `voice_library_id` is set or voice cloning is disabled for the language, and to `clone` otherwise.
+	Voice *SpeakerVoiceConfigVoice `json:"voice,omitempty"`
+
+	// VoiceLibraryId ID of the Voice Library voice to dub the speaker with.
+	VoiceLibraryId *string `json:"voice_library_id,omitempty"`
+}
+
+// SpeakerVoiceConfigGender defines model for SpeakerVoiceConfig.Gender.
+type SpeakerVoiceConfigGender string
+
+// SpeakerVoiceConfigVoice defines model for SpeakerVoiceConfig.Voice.
+type SpeakerVoiceConfigVoice string
+
+// SpeakerVoicesUpdate defines model for SpeakerVoicesUpdate.
+type SpeakerVoicesUpdate struct {
+	// DisableVoiceCloning Dub every speaker with a library voice instead of a clone of their own. Turning it on moves every speaker to a library voice; turning it off leaves them there. Omit to leave unchanged.
+	DisableVoiceCloning *bool `json:"disable_voice_cloning,omitempty"`
+
+	// Speakers Per-speaker changes, keyed by the source transcript's `speaker_id`. The fields given replace that speaker's; null resets the speaker to the language default.
+	Speakers *map[string]*SpeakerVoiceConfig `json:"speakers,omitempty"`
 }
 
 // SpeechEngineAuthConfig defines model for SpeechEngineAuthConfig.
@@ -59911,6 +60391,53 @@ type TicketCreatedEventResponse_Author struct {
 // TicketCreatedEventResponseType defines model for TicketCreatedEventResponse.Type.
 type TicketCreatedEventResponseType string
 
+// TicketCustomFieldChangedEventResponse defines model for TicketCustomFieldChangedEventResponse.
+type TicketCustomFieldChangedEventResponse struct {
+	After             *string                                      `json:"after"`
+	Author            TicketCustomFieldChangedEventResponse_Author `json:"author"`
+	Before            *string                                      `json:"before"`
+	CreatedAtUnixSecs int                                          `json:"created_at_unix_secs"`
+	FieldId           string                                       `json:"field_id"`
+	Id                string                                       `json:"id"`
+	Type              TicketCustomFieldChangedEventResponseType    `json:"type"`
+	Visibility        TicketEventVisibility                        `json:"visibility"`
+}
+
+// TicketCustomFieldChangedEventResponse_Author defines model for TicketCustomFieldChangedEventResponse.Author.
+type TicketCustomFieldChangedEventResponse_Author struct {
+	union json.RawMessage
+}
+
+// TicketCustomFieldChangedEventResponseType defines model for TicketCustomFieldChangedEventResponse.Type.
+type TicketCustomFieldChangedEventResponseType string
+
+// TicketCustomFieldDefinitionResponse defines model for TicketCustomFieldDefinitionResponse.
+type TicketCustomFieldDefinitionResponse struct {
+	ArchivedAtUnixSecs *int                              `json:"archived_at_unix_secs"`
+	Id                 string                            `json:"id"`
+	Label              string                            `json:"label"`
+	Options            []TicketCustomFieldOptionResponse `json:"options"`
+	Revision           int                               `json:"revision"`
+	Type               TicketCustomFieldType             `json:"type"`
+}
+
+// TicketCustomFieldOptionEdit defines model for TicketCustomFieldOptionEdit.
+type TicketCustomFieldOptionEdit struct {
+	Archived *bool   `json:"archived,omitempty"`
+	Id       *string `json:"id,omitempty"`
+	Label    *string `json:"label,omitempty"`
+}
+
+// TicketCustomFieldOptionResponse defines model for TicketCustomFieldOptionResponse.
+type TicketCustomFieldOptionResponse struct {
+	ArchivedAtUnixSecs *int   `json:"archived_at_unix_secs"`
+	Id                 string `json:"id"`
+	Label              string `json:"label"`
+}
+
+// TicketCustomFieldType defines model for TicketCustomFieldType.
+type TicketCustomFieldType string
+
 // TicketDeadlineChangedEventResponse defines model for TicketDeadlineChangedEventResponse.
 type TicketDeadlineChangedEventResponse struct {
 	After             *int                                      `json:"after"`
@@ -60034,6 +60561,7 @@ type TicketListItemResponse struct {
 		union json.RawMessage
 	} `json:"assignee"`
 	CreatedAtUnixSecs  int                      `json:"created_at_unix_secs"`
+	CustomFields       map[string]string        `json:"custom_fields"`
 	DeadlineAtUnixSecs *int                     `json:"deadline_at_unix_secs"`
 	Id                 string                   `json:"id"`
 	Priority           *TicketPriority          `json:"priority"`
@@ -61971,14 +62499,25 @@ type UpdateTestSuiteInvocationRequestModel struct {
 	Name *string `json:"name"`
 }
 
+// UpdateTicketCustomFieldRequest defines model for UpdateTicketCustomFieldRequest.
+type UpdateTicketCustomFieldRequest struct {
+	Archived *bool                          `json:"archived,omitempty"`
+	Label    *string                        `json:"label,omitempty"`
+	Options  *[]TicketCustomFieldOptionEdit `json:"options,omitempty"`
+	Revision int                            `json:"revision"`
+}
+
 // UpdateTicketRequest defines model for UpdateTicketRequest.
 type UpdateTicketRequest struct {
 	Archived *UpdateTicketRequestArchived `json:"archived,omitempty"`
 	Assignee *struct {
 		union json.RawMessage
 	} `json:"assignee,omitempty"`
-	DeadlineAtUnixSecs *int            `json:"deadline_at_unix_secs,omitempty"`
-	Priority           *TicketPriority `json:"priority,omitempty"`
+
+	// CustomFields Values keyed by field ID. Use null to clear a value. Omitted field IDs keep their current values.
+	CustomFields       *map[string]*string `json:"custom_fields,omitempty"`
+	DeadlineAtUnixSecs *int                `json:"deadline_at_unix_secs,omitempty"`
+	Priority           *TicketPriority     `json:"priority,omitempty"`
 	SecondaryAssignee  *struct {
 		union json.RawMessage
 	} `json:"secondary_assignee,omitempty"`
@@ -63092,6 +63631,12 @@ type VoiceSegment struct {
 type VoiceSettings struct {
 	// CloningStrength How strongly the dubbed speakers clone the source voices, 0 to 10.
 	CloningStrength *int `json:"cloning_strength,omitempty"`
+
+	// DisableVoiceCloning Dub every speaker with a library voice instead of a clone of their own. Omit to use the project's `disable_voice_cloning`.
+	DisableVoiceCloning *bool `json:"disable_voice_cloning,omitempty"`
+
+	// Speakers Per-speaker voice settings, keyed by the source transcript's `speaker_id`. Speakers left out are cloned unless voice cloning is disabled. Requires the project to be `ready`, since speaker IDs come from its transcript.
+	Speakers *map[string]SpeakerVoiceConfig `json:"speakers,omitempty"`
 }
 
 // VoiceSettingsResponseModel defines model for VoiceSettingsResponseModel.
@@ -63973,6 +64518,9 @@ type WidgetConfigInput struct {
 	// DefaultExpanded Whether the widget should be expanded by default
 	DefaultExpanded *bool `json:"default_expanded,omitempty"`
 
+	// DictationEnabled Whether the user can dictate text messages with the microphone. Dictation is billed as realtime speech to text to the agent's workspace
+	DictationEnabled *bool `json:"dictation_enabled,omitempty"`
+
 	// DisableBanner Whether to disable the banner
 	DisableBanner *bool `json:"disable_banner,omitempty"`
 
@@ -64146,6 +64694,9 @@ type WidgetConfigOutput struct {
 	// DefaultExpanded Whether the widget should be expanded by default
 	DefaultExpanded *bool `json:"default_expanded,omitempty"`
 
+	// DictationEnabled Whether the user can dictate text messages with the microphone. Dictation is billed as realtime speech to text to the agent's workspace
+	DictationEnabled *bool `json:"dictation_enabled,omitempty"`
+
 	// DisableBanner Whether to disable the banner
 	DisableBanner *bool `json:"disable_banner,omitempty"`
 
@@ -64315,6 +64866,9 @@ type WidgetConfigResponseModel struct {
 
 	// DefaultExpanded Whether the widget should be expanded by default
 	DefaultExpanded *bool `json:"default_expanded,omitempty"`
+
+	// DictationEnabled Whether the user can dictate text messages with the microphone. Dictation is billed as realtime speech to text to the agent's workspace
+	DictationEnabled *bool `json:"dictation_enabled,omitempty"`
 
 	// DisableBanner Whether to disable the banner
 	DisableBanner *bool `json:"disable_banner,omitempty"`
@@ -69244,6 +69798,12 @@ type DubbingLanguageGetParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// DubbingLanguageUpdateParams defines parameters for DubbingLanguageUpdate.
+type DubbingLanguageUpdateParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // DubbingTargetTranscriptGetParams defines parameters for DubbingTargetTranscriptGet.
 type DubbingTargetTranscriptGetParams struct {
 	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
@@ -71409,6 +71969,37 @@ type UpdateTicketTagParams struct {
 	XiApiKey *string `json:"xi-api-key,omitempty"`
 }
 
+// ListTicketCustomFieldDefinitionsParams defines parameters for ListTicketCustomFieldDefinitions.
+type ListTicketCustomFieldDefinitionsParams struct {
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+
+	// Ids Only return ticket custom fields with these IDs.
+	Ids *[]string `form:"ids,omitempty" json:"ids,omitempty"`
+
+	// Cursor Used for fetching next page. Cursor is returned in the response.
+	Cursor *string `form:"cursor,omitempty" json:"cursor,omitempty"`
+
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// CreateTicketCustomFieldDefinitionJSONBody defines parameters for CreateTicketCustomFieldDefinition.
+type CreateTicketCustomFieldDefinitionJSONBody struct {
+	union json.RawMessage
+}
+
+// CreateTicketCustomFieldDefinitionParams defines parameters for CreateTicketCustomFieldDefinition.
+type CreateTicketCustomFieldDefinitionParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
+// UpdateTicketCustomFieldDefinitionParams defines parameters for UpdateTicketCustomFieldDefinition.
+type UpdateTicketCustomFieldDefinitionParams struct {
+	// XiApiKey Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.
+	XiApiKey *string `json:"xi-api-key,omitempty"`
+}
+
 // ListTicketsParams defines parameters for ListTickets.
 type ListTicketsParams struct {
 	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
@@ -72660,6 +73251,9 @@ type DubbingProjectCreateMultipartRequestBody = BodyCreateDubbingProjectV1Dubbin
 // DubbingLanguageCreateJSONRequestBody defines body for DubbingLanguageCreate for application/json ContentType.
 type DubbingLanguageCreateJSONRequestBody = BodyCreateDubbingLanguageTargetV1DubbingProjectProjectIdLanguagePost
 
+// DubbingLanguageUpdateJSONRequestBody defines body for DubbingLanguageUpdate for application/json ContentType.
+type DubbingLanguageUpdateJSONRequestBody = BodyUpdateDubbingLanguageTargetV1DubbingProjectProjectIdLanguageLanguageIdPatch
+
 // DubbingTargetTranscriptRegenerateJSONRequestBody defines body for DubbingTargetTranscriptRegenerate for application/json ContentType.
 type DubbingTargetTranscriptRegenerateJSONRequestBody = BodyRegenerateDubbingTargetV1DubbingProjectProjectIdLanguageLanguageIdTranscriptRegeneratePost
 
@@ -73000,6 +73594,12 @@ type CreateTicketTagJSONRequestBody = CreateTicketTagRequest
 
 // UpdateTicketTagJSONRequestBody defines body for UpdateTicketTag for application/json ContentType.
 type UpdateTicketTagJSONRequestBody = UpdateTicketTagRequest
+
+// CreateTicketCustomFieldDefinitionJSONRequestBody defines body for CreateTicketCustomFieldDefinition for application/json ContentType.
+type CreateTicketCustomFieldDefinitionJSONRequestBody CreateTicketCustomFieldDefinitionJSONBody
+
+// UpdateTicketCustomFieldDefinitionJSONRequestBody defines body for UpdateTicketCustomFieldDefinition for application/json ContentType.
+type UpdateTicketCustomFieldDefinitionJSONRequestBody = UpdateTicketCustomFieldRequest
 
 // CreateTicketJSONRequestBody defines body for CreateTicket for application/json ContentType.
 type CreateTicketJSONRequestBody = CreateTicketRequest
@@ -82194,6 +82794,107 @@ func (t *DubbingLanguageResponse_Warnings_Item) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsVoicesNotPermittedWarning returns the union data inside the DubbingLanguageUpdateResponse_Warnings_Item as a VoicesNotPermittedWarning
+func (t DubbingLanguageUpdateResponse_Warnings_Item) AsVoicesNotPermittedWarning() (VoicesNotPermittedWarning, error) {
+	var body VoicesNotPermittedWarning
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoicesNotPermittedWarning overwrites any union data inside the DubbingLanguageUpdateResponse_Warnings_Item as the provided VoicesNotPermittedWarning
+func (t *DubbingLanguageUpdateResponse_Warnings_Item) FromVoicesNotPermittedWarning(v VoicesNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"voices_not_permitted"}`))
+	t.union = b
+	return err
+}
+
+// MergeVoicesNotPermittedWarning performs a merge with any union data inside the DubbingLanguageUpdateResponse_Warnings_Item, using the provided VoicesNotPermittedWarning
+func (t *DubbingLanguageUpdateResponse_Warnings_Item) MergeVoicesNotPermittedWarning(v VoicesNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"voices_not_permitted"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsLyricsNotPermittedWarning returns the union data inside the DubbingLanguageUpdateResponse_Warnings_Item as a LyricsNotPermittedWarning
+func (t DubbingLanguageUpdateResponse_Warnings_Item) AsLyricsNotPermittedWarning() (LyricsNotPermittedWarning, error) {
+	var body LyricsNotPermittedWarning
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromLyricsNotPermittedWarning overwrites any union data inside the DubbingLanguageUpdateResponse_Warnings_Item as the provided LyricsNotPermittedWarning
+func (t *DubbingLanguageUpdateResponse_Warnings_Item) FromLyricsNotPermittedWarning(v LyricsNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"lyrics_not_permitted"}`))
+	t.union = b
+	return err
+}
+
+// MergeLyricsNotPermittedWarning performs a merge with any union data inside the DubbingLanguageUpdateResponse_Warnings_Item, using the provided LyricsNotPermittedWarning
+func (t *DubbingLanguageUpdateResponse_Warnings_Item) MergeLyricsNotPermittedWarning(v LyricsNotPermittedWarning) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"lyrics_not_permitted"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DubbingLanguageUpdateResponse_Warnings_Item) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t DubbingLanguageUpdateResponse_Warnings_Item) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "lyrics_not_permitted":
+		return t.AsLyricsNotPermittedWarning()
+	case "voices_not_permitted":
+		return t.AsVoicesNotPermittedWarning()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t DubbingLanguageUpdateResponse_Warnings_Item) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DubbingLanguageUpdateResponse_Warnings_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsVoicesNotPermittedWarning returns the union data inside the DubbingProjectResponse_Warnings_Item as a VoicesNotPermittedWarning
 func (t DubbingProjectResponse_Warnings_Item) AsVoicesNotPermittedWarning() (VoicesNotPermittedWarning, error) {
 	var body VoicesNotPermittedWarning
@@ -85572,6 +86273,40 @@ func (t *GetTicketResponse_Events_Item) MergeTicketTagIdsChangedEventResponse(v 
 	return err
 }
 
+// AsTicketCustomFieldChangedEventResponse returns the union data inside the GetTicketResponse_Events_Item as a TicketCustomFieldChangedEventResponse
+func (t GetTicketResponse_Events_Item) AsTicketCustomFieldChangedEventResponse() (TicketCustomFieldChangedEventResponse, error) {
+	var body TicketCustomFieldChangedEventResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketCustomFieldChangedEventResponse overwrites any union data inside the GetTicketResponse_Events_Item as the provided TicketCustomFieldChangedEventResponse
+func (t *GetTicketResponse_Events_Item) FromTicketCustomFieldChangedEventResponse(v TicketCustomFieldChangedEventResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"custom_field_changed"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketCustomFieldChangedEventResponse performs a merge with any union data inside the GetTicketResponse_Events_Item, using the provided TicketCustomFieldChangedEventResponse
+func (t *GetTicketResponse_Events_Item) MergeTicketCustomFieldChangedEventResponse(v TicketCustomFieldChangedEventResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"custom_field_changed"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
 func (t GetTicketResponse_Events_Item) Discriminator() (string, error) {
 	var discriminator struct {
 		Discriminator string `json:"type"`
@@ -85588,6 +86323,8 @@ func (t GetTicketResponse_Events_Item) ValueByDiscriminator() (interface{}, erro
 	switch discriminator {
 	case "assignee_changed":
 		return t.AsTicketAssigneeChangedEventResponse()
+	case "custom_field_changed":
+		return t.AsTicketCustomFieldChangedEventResponse()
 	case "deadline_changed":
 		return t.AsTicketDeadlineChangedEventResponse()
 	case "message":
@@ -128118,6 +128855,179 @@ func (t *TicketCreatedEventResponse_Author) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsTicketEventRequesterAuthorResponse returns the union data inside the TicketCustomFieldChangedEventResponse_Author as a TicketEventRequesterAuthorResponse
+func (t TicketCustomFieldChangedEventResponse_Author) AsTicketEventRequesterAuthorResponse() (TicketEventRequesterAuthorResponse, error) {
+	var body TicketEventRequesterAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventRequesterAuthorResponse overwrites any union data inside the TicketCustomFieldChangedEventResponse_Author as the provided TicketEventRequesterAuthorResponse
+func (t *TicketCustomFieldChangedEventResponse_Author) FromTicketEventRequesterAuthorResponse(v TicketEventRequesterAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventRequesterAuthorResponse performs a merge with any union data inside the TicketCustomFieldChangedEventResponse_Author, using the provided TicketEventRequesterAuthorResponse
+func (t *TicketCustomFieldChangedEventResponse_Author) MergeTicketEventRequesterAuthorResponse(v TicketEventRequesterAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"requester"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventThirdPartyAuthorResponse returns the union data inside the TicketCustomFieldChangedEventResponse_Author as a TicketEventThirdPartyAuthorResponse
+func (t TicketCustomFieldChangedEventResponse_Author) AsTicketEventThirdPartyAuthorResponse() (TicketEventThirdPartyAuthorResponse, error) {
+	var body TicketEventThirdPartyAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventThirdPartyAuthorResponse overwrites any union data inside the TicketCustomFieldChangedEventResponse_Author as the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketCustomFieldChangedEventResponse_Author) FromTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventThirdPartyAuthorResponse performs a merge with any union data inside the TicketCustomFieldChangedEventResponse_Author, using the provided TicketEventThirdPartyAuthorResponse
+func (t *TicketCustomFieldChangedEventResponse_Author) MergeTicketEventThirdPartyAuthorResponse(v TicketEventThirdPartyAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"third_party"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventAIAgentAuthorResponse returns the union data inside the TicketCustomFieldChangedEventResponse_Author as a TicketEventAIAgentAuthorResponse
+func (t TicketCustomFieldChangedEventResponse_Author) AsTicketEventAIAgentAuthorResponse() (TicketEventAIAgentAuthorResponse, error) {
+	var body TicketEventAIAgentAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventAIAgentAuthorResponse overwrites any union data inside the TicketCustomFieldChangedEventResponse_Author as the provided TicketEventAIAgentAuthorResponse
+func (t *TicketCustomFieldChangedEventResponse_Author) FromTicketEventAIAgentAuthorResponse(v TicketEventAIAgentAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ai_agent"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventAIAgentAuthorResponse performs a merge with any union data inside the TicketCustomFieldChangedEventResponse_Author, using the provided TicketEventAIAgentAuthorResponse
+func (t *TicketCustomFieldChangedEventResponse_Author) MergeTicketEventAIAgentAuthorResponse(v TicketEventAIAgentAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"ai_agent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsTicketEventHumanAgentAuthorResponse returns the union data inside the TicketCustomFieldChangedEventResponse_Author as a TicketEventHumanAgentAuthorResponse
+func (t TicketCustomFieldChangedEventResponse_Author) AsTicketEventHumanAgentAuthorResponse() (TicketEventHumanAgentAuthorResponse, error) {
+	var body TicketEventHumanAgentAuthorResponse
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTicketEventHumanAgentAuthorResponse overwrites any union data inside the TicketCustomFieldChangedEventResponse_Author as the provided TicketEventHumanAgentAuthorResponse
+func (t *TicketCustomFieldChangedEventResponse_Author) FromTicketEventHumanAgentAuthorResponse(v TicketEventHumanAgentAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"human_agent"}`))
+	t.union = b
+	return err
+}
+
+// MergeTicketEventHumanAgentAuthorResponse performs a merge with any union data inside the TicketCustomFieldChangedEventResponse_Author, using the provided TicketEventHumanAgentAuthorResponse
+func (t *TicketCustomFieldChangedEventResponse_Author) MergeTicketEventHumanAgentAuthorResponse(v TicketEventHumanAgentAuthorResponse) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"human_agent"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t TicketCustomFieldChangedEventResponse_Author) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t TicketCustomFieldChangedEventResponse_Author) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "ai_agent":
+		return t.AsTicketEventAIAgentAuthorResponse()
+	case "human_agent":
+		return t.AsTicketEventHumanAgentAuthorResponse()
+	case "requester":
+		return t.AsTicketEventRequesterAuthorResponse()
+	case "third_party":
+		return t.AsTicketEventThirdPartyAuthorResponse()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t TicketCustomFieldChangedEventResponse_Author) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *TicketCustomFieldChangedEventResponse_Author) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsTicketEventRequesterAuthorResponse returns the union data inside the TicketDeadlineChangedEventResponse_Author as a TicketEventRequesterAuthorResponse
 func (t TicketDeadlineChangedEventResponse_Author) AsTicketEventRequesterAuthorResponse() (TicketEventRequesterAuthorResponse, error) {
 	var body TicketEventRequesterAuthorResponse
@@ -137903,6 +138813,68 @@ func (t *GetTranscriptById200JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsCreateTextTicketCustomFieldRequest returns the union data inside the CreateTicketCustomFieldDefinitionJSONBody as a CreateTextTicketCustomFieldRequest
+func (t CreateTicketCustomFieldDefinitionJSONBody) AsCreateTextTicketCustomFieldRequest() (CreateTextTicketCustomFieldRequest, error) {
+	var body CreateTextTicketCustomFieldRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateTextTicketCustomFieldRequest overwrites any union data inside the CreateTicketCustomFieldDefinitionJSONBody as the provided CreateTextTicketCustomFieldRequest
+func (t *CreateTicketCustomFieldDefinitionJSONBody) FromCreateTextTicketCustomFieldRequest(v CreateTextTicketCustomFieldRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateTextTicketCustomFieldRequest performs a merge with any union data inside the CreateTicketCustomFieldDefinitionJSONBody, using the provided CreateTextTicketCustomFieldRequest
+func (t *CreateTicketCustomFieldDefinitionJSONBody) MergeCreateTextTicketCustomFieldRequest(v CreateTextTicketCustomFieldRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsCreateSelectTicketCustomFieldRequest returns the union data inside the CreateTicketCustomFieldDefinitionJSONBody as a CreateSelectTicketCustomFieldRequest
+func (t CreateTicketCustomFieldDefinitionJSONBody) AsCreateSelectTicketCustomFieldRequest() (CreateSelectTicketCustomFieldRequest, error) {
+	var body CreateSelectTicketCustomFieldRequest
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromCreateSelectTicketCustomFieldRequest overwrites any union data inside the CreateTicketCustomFieldDefinitionJSONBody as the provided CreateSelectTicketCustomFieldRequest
+func (t *CreateTicketCustomFieldDefinitionJSONBody) FromCreateSelectTicketCustomFieldRequest(v CreateSelectTicketCustomFieldRequest) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeCreateSelectTicketCustomFieldRequest performs a merge with any union data inside the CreateTicketCustomFieldDefinitionJSONBody, using the provided CreateSelectTicketCustomFieldRequest
+func (t *CreateTicketCustomFieldDefinitionJSONBody) MergeCreateSelectTicketCustomFieldRequest(v CreateSelectTicketCustomFieldRequest) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t CreateTicketCustomFieldDefinitionJSONBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *CreateTicketCustomFieldDefinitionJSONBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsCreateOAuth2ClientCredsRequest returns the union data inside the CreateAuthConnectionJSONBody as a CreateOAuth2ClientCredsRequest
 func (t CreateAuthConnectionJSONBody) AsCreateOAuth2ClientCredsRequest() (CreateOAuth2ClientCredsRequest, error) {
 	var body CreateOAuth2ClientCredsRequest
@@ -142740,6 +143712,24 @@ type ClientInterface interface {
 	// Corresponds with GET /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageGet` operationId).
 	DubbingLanguageGet(ctx context.Context, projectId string, languageId string, params *DubbingLanguageGetParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DubbingLanguageUpdateWithBody Update Dubbing Language Target
+	//
+	// Enterprise only. Change which voices a language dubs its speakers with. A language not yet dubbed uses them for its first dub. On a dubbed language, the segments of every speaker whose voice changed are marked for a fresh take, so the language turns `stale` and the next regenerate re-dubs them, charged like an edit.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageUpdate` operationId).
+	DubbingLanguageUpdateWithBody(ctx context.Context, projectId string, languageId string, params *DubbingLanguageUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DubbingLanguageUpdate Update Dubbing Language Target
+	//
+	// Enterprise only. Change which voices a language dubs its speakers with. A language not yet dubbed uses them for its first dub. On a dubbed language, the segments of every speaker whose voice changed are marked for a fresh take, so the language turns `stale` and the next regenerate re-dubs them, charged like an edit.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageUpdate` operationId).
+	DubbingLanguageUpdate(ctx context.Context, projectId string, languageId string, params *DubbingLanguageUpdateParams, body DubbingLanguageUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DubbingTargetTranscriptGet Get Dubbing Target Transcript
 	//
 	// A language target's transcript: source segments with their translations. Available once the target has produced an output. Returns a conflict while the target is still on its first dub, since it has no translations to return yet.
@@ -144055,7 +145045,7 @@ type ClientInterface interface {
 
 	// SmbUpdateTransferRuleWithBody Update Transfer Rule
 	//
-	// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits` clears it.
+	// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits`, `sip_uri` or `extension` clears it.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -144064,7 +145054,7 @@ type ClientInterface interface {
 
 	// SmbUpdateTransferRule Update Transfer Rule
 	//
-	// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits` clears it.
+	// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits`, `sip_uri` or `extension` clears it.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -145515,6 +146505,49 @@ type ClientInterface interface {
 	//
 	// Corresponds with PATCH /v1/support/tags/{tag_id} (the `UpdateTicketTag` operationId).
 	UpdateTicketTag(ctx context.Context, tagId string, params *UpdateTicketTagParams, body UpdateTicketTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListTicketCustomFieldDefinitions List Ticket Custom Field Definitions
+	//
+	// List ticket custom field definitions for the workspace, newest first. Requires support read permission.
+	//
+	// Corresponds with GET /v1/support/ticket-custom-field-definitions (the `ListTicketCustomFieldDefinitions` operationId).
+	ListTicketCustomFieldDefinitions(ctx context.Context, params *ListTicketCustomFieldDefinitionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateTicketCustomFieldDefinitionWithBody Create Ticket Custom Field Definition
+	//
+	// Create a ticket custom field definition for the workspace. Requires workspace admin access and support write permission.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /v1/support/ticket-custom-field-definitions (the `CreateTicketCustomFieldDefinition` operationId).
+	CreateTicketCustomFieldDefinitionWithBody(ctx context.Context, params *CreateTicketCustomFieldDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateTicketCustomFieldDefinition Create Ticket Custom Field Definition
+	//
+	// Create a ticket custom field definition for the workspace. Requires workspace admin access and support write permission.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /v1/support/ticket-custom-field-definitions (the `CreateTicketCustomFieldDefinition` operationId).
+	CreateTicketCustomFieldDefinition(ctx context.Context, params *CreateTicketCustomFieldDefinitionParams, body CreateTicketCustomFieldDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateTicketCustomFieldDefinitionWithBody Update Ticket Custom Field Definition
+	//
+	// Update a ticket custom field definition using optimistic concurrency on `revision`. Option edits merge by ID and preserve omitted options. Requires workspace admin access and support write permission.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /v1/support/ticket-custom-field-definitions/{field_id} (the `UpdateTicketCustomFieldDefinition` operationId).
+	UpdateTicketCustomFieldDefinitionWithBody(ctx context.Context, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateTicketCustomFieldDefinition Update Ticket Custom Field Definition
+	//
+	// Update a ticket custom field definition using optimistic concurrency on `revision`. Option edits merge by ID and preserve omitted options. Requires workspace admin access and support write permission.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /v1/support/ticket-custom-field-definitions/{field_id} (the `UpdateTicketCustomFieldDefinition` operationId).
+	UpdateTicketCustomFieldDefinition(ctx context.Context, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, body UpdateTicketCustomFieldDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListTickets List Tickets
 	//
@@ -154021,6 +155054,44 @@ func (c *Client) DubbingLanguageGet(ctx context.Context, projectId string, langu
 	return c.Client.Do(req)
 }
 
+// DubbingLanguageUpdateWithBody Update Dubbing Language Target
+//
+// Enterprise only. Change which voices a language dubs its speakers with. A language not yet dubbed uses them for its first dub. On a dubbed language, the segments of every speaker whose voice changed are marked for a fresh take, so the language turns `stale` and the next regenerate re-dubs them, charged like an edit.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageUpdate` operationId).
+func (c *Client) DubbingLanguageUpdateWithBody(ctx context.Context, projectId string, languageId string, params *DubbingLanguageUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDubbingLanguageUpdateRequestWithBody(c.Server, projectId, languageId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DubbingLanguageUpdate Update Dubbing Language Target
+//
+// Enterprise only. Change which voices a language dubs its speakers with. A language not yet dubbed uses them for its first dub. On a dubbed language, the segments of every speaker whose voice changed are marked for a fresh take, so the language turns `stale` and the next regenerate re-dubs them, charged like an edit.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageUpdate` operationId).
+func (c *Client) DubbingLanguageUpdate(ctx context.Context, projectId string, languageId string, params *DubbingLanguageUpdateParams, body DubbingLanguageUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDubbingLanguageUpdateRequest(c.Server, projectId, languageId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DubbingTargetTranscriptGet Get Dubbing Target Transcript
 //
 // A language target's transcript: source segments with their translations. Available once the target has produced an output. Returns a conflict while the target is still on its first dub, since it has no translations to return yet.
@@ -156818,7 +157889,7 @@ func (c *Client) SmbDeleteTransferRule(ctx context.Context, agentId string, rule
 
 // SmbUpdateTransferRuleWithBody Update Transfer Rule
 //
-// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits` clears it.
+// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits`, `sip_uri` or `extension` clears it.
 //
 // Takes any type of body and a specified content type.
 //
@@ -156837,7 +157908,7 @@ func (c *Client) SmbUpdateTransferRuleWithBody(ctx context.Context, agentId stri
 
 // SmbUpdateTransferRule Update Transfer Rule
 //
-// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits` clears it.
+// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits`, `sip_uri` or `extension` clears it.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -160059,6 +161130,99 @@ func (c *Client) UpdateTicketTagWithBody(ctx context.Context, tagId string, para
 // Corresponds with PATCH /v1/support/tags/{tag_id} (the `UpdateTicketTag` operationId).
 func (c *Client) UpdateTicketTag(ctx context.Context, tagId string, params *UpdateTicketTagParams, body UpdateTicketTagJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateTicketTagRequest(c.Server, tagId, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListTicketCustomFieldDefinitions List Ticket Custom Field Definitions
+//
+// List ticket custom field definitions for the workspace, newest first. Requires support read permission.
+//
+// Corresponds with GET /v1/support/ticket-custom-field-definitions (the `ListTicketCustomFieldDefinitions` operationId).
+func (c *Client) ListTicketCustomFieldDefinitions(ctx context.Context, params *ListTicketCustomFieldDefinitionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListTicketCustomFieldDefinitionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateTicketCustomFieldDefinitionWithBody Create Ticket Custom Field Definition
+//
+// Create a ticket custom field definition for the workspace. Requires workspace admin access and support write permission.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /v1/support/ticket-custom-field-definitions (the `CreateTicketCustomFieldDefinition` operationId).
+func (c *Client) CreateTicketCustomFieldDefinitionWithBody(ctx context.Context, params *CreateTicketCustomFieldDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateTicketCustomFieldDefinitionRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateTicketCustomFieldDefinition Create Ticket Custom Field Definition
+//
+// Create a ticket custom field definition for the workspace. Requires workspace admin access and support write permission.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /v1/support/ticket-custom-field-definitions (the `CreateTicketCustomFieldDefinition` operationId).
+func (c *Client) CreateTicketCustomFieldDefinition(ctx context.Context, params *CreateTicketCustomFieldDefinitionParams, body CreateTicketCustomFieldDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateTicketCustomFieldDefinitionRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateTicketCustomFieldDefinitionWithBody Update Ticket Custom Field Definition
+//
+// Update a ticket custom field definition using optimistic concurrency on `revision`. Option edits merge by ID and preserve omitted options. Requires workspace admin access and support write permission.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /v1/support/ticket-custom-field-definitions/{field_id} (the `UpdateTicketCustomFieldDefinition` operationId).
+func (c *Client) UpdateTicketCustomFieldDefinitionWithBody(ctx context.Context, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateTicketCustomFieldDefinitionRequestWithBody(c.Server, fieldId, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateTicketCustomFieldDefinition Update Ticket Custom Field Definition
+//
+// Update a ticket custom field definition using optimistic concurrency on `revision`. Option edits merge by ID and preserve omitted options. Requires workspace admin access and support write permission.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /v1/support/ticket-custom-field-definitions/{field_id} (the `UpdateTicketCustomFieldDefinition` operationId).
+func (c *Client) UpdateTicketCustomFieldDefinition(ctx context.Context, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, body UpdateTicketCustomFieldDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateTicketCustomFieldDefinitionRequest(c.Server, fieldId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -184546,6 +185710,75 @@ func NewDubbingLanguageGetRequest(server string, projectId string, languageId st
 	return req, nil
 }
 
+// NewDubbingLanguageUpdateRequest calls the generic DubbingLanguageUpdate builder with application/json body
+func NewDubbingLanguageUpdateRequest(server string, projectId string, languageId string, params *DubbingLanguageUpdateParams, body DubbingLanguageUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDubbingLanguageUpdateRequestWithBody(server, projectId, languageId, params, "application/json", bodyReader)
+}
+
+// NewDubbingLanguageUpdateRequestWithBody constructs an http.Request for the DubbingLanguageUpdate method, with any body, and a specified content type
+func NewDubbingLanguageUpdateRequestWithBody(server string, projectId string, languageId string, params *DubbingLanguageUpdateParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "language_id", languageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dubbing/project/%s/language/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewDubbingTargetTranscriptGetRequest constructs an http.Request for the DubbingTargetTranscriptGet method
 func NewDubbingTargetTranscriptGetRequest(server string, projectId string, languageId string, params *DubbingTargetTranscriptGetParams) (*http.Request, error) {
 	var err error
@@ -200213,6 +201446,216 @@ func NewUpdateTicketTagRequestWithBody(server string, tagId string, params *Upda
 	return req, nil
 }
 
+// NewListTicketCustomFieldDefinitionsRequest constructs an http.Request for the ListTicketCustomFieldDefinitions method
+func NewListTicketCustomFieldDefinitionsRequest(server string, params *ListTicketCustomFieldDefinitionsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/support/ticket-custom-field-definitions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Ids != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ids", *params.Ids, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Cursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "cursor", *params.Cursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewCreateTicketCustomFieldDefinitionRequest calls the generic CreateTicketCustomFieldDefinition builder with application/json body
+func NewCreateTicketCustomFieldDefinitionRequest(server string, params *CreateTicketCustomFieldDefinitionParams, body CreateTicketCustomFieldDefinitionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateTicketCustomFieldDefinitionRequestWithBody(server, params, "application/json", bodyReader)
+}
+
+// NewCreateTicketCustomFieldDefinitionRequestWithBody constructs an http.Request for the CreateTicketCustomFieldDefinition method, with any body, and a specified content type
+func NewCreateTicketCustomFieldDefinitionRequestWithBody(server string, params *CreateTicketCustomFieldDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/support/ticket-custom-field-definitions")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
+// NewUpdateTicketCustomFieldDefinitionRequest calls the generic UpdateTicketCustomFieldDefinition builder with application/json body
+func NewUpdateTicketCustomFieldDefinitionRequest(server string, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, body UpdateTicketCustomFieldDefinitionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateTicketCustomFieldDefinitionRequestWithBody(server, fieldId, params, "application/json", bodyReader)
+}
+
+// NewUpdateTicketCustomFieldDefinitionRequestWithBody constructs an http.Request for the UpdateTicketCustomFieldDefinition method, with any body, and a specified content type
+func NewUpdateTicketCustomFieldDefinitionRequestWithBody(server string, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "field_id", fieldId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/support/ticket-custom-field-definitions/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.XiApiKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "xi-api-key", *params.XiApiKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("xi-api-key", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 // NewListTicketsRequest constructs an http.Request for the ListTickets method
 func NewListTicketsRequest(server string, params *ListTicketsParams) (*http.Request, error) {
 	var err error
@@ -210128,6 +211571,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageGet` operationId).
 	DubbingLanguageGetWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingLanguageGetParams, reqEditors ...RequestEditorFn) (*DubbingLanguageGetResponse, error)
 
+	// DubbingLanguageUpdateWithBodyWithResponse Update Dubbing Language Target
+	//
+	// Enterprise only. Change which voices a language dubs its speakers with. A language not yet dubbed uses them for its first dub. On a dubbed language, the segments of every speaker whose voice changed are marked for a fresh take, so the language turns `stale` and the next regenerate re-dubs them, charged like an edit.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageUpdate` operationId).
+	DubbingLanguageUpdateWithBodyWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingLanguageUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DubbingLanguageUpdateResponse2, error)
+
+	// DubbingLanguageUpdateWithResponse Update Dubbing Language Target
+	//
+	// Enterprise only. Change which voices a language dubs its speakers with. A language not yet dubbed uses them for its first dub. On a dubbed language, the segments of every speaker whose voice changed are marked for a fresh take, so the language turns `stale` and the next regenerate re-dubs them, charged like an edit.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageUpdate` operationId).
+	DubbingLanguageUpdateWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingLanguageUpdateParams, body DubbingLanguageUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DubbingLanguageUpdateResponse2, error)
+
 	// DubbingTargetTranscriptGetWithResponse Get Dubbing Target Transcript
 	//
 	// A language target's transcript: source segments with their translations. Available once the target has produced an output. Returns a conflict while the target is still on its first dub, since it has no translations to return yet.
@@ -211553,7 +213014,7 @@ type ClientWithResponsesInterface interface {
 
 	// SmbUpdateTransferRuleWithBodyWithResponse Update Transfer Rule
 	//
-	// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits` clears it.
+	// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits`, `sip_uri` or `extension` clears it.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -211562,7 +213023,7 @@ type ClientWithResponsesInterface interface {
 
 	// SmbUpdateTransferRuleWithResponse Update Transfer Rule
 	//
-	// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits` clears it.
+	// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits`, `sip_uri` or `extension` clears it.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -213161,6 +214622,51 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PATCH /v1/support/tags/{tag_id} (the `UpdateTicketTag` operationId).
 	UpdateTicketTagWithResponse(ctx context.Context, tagId string, params *UpdateTicketTagParams, body UpdateTicketTagJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTicketTagResponse, error)
+
+	// ListTicketCustomFieldDefinitionsWithResponse List Ticket Custom Field Definitions
+	//
+	// List ticket custom field definitions for the workspace, newest first. Requires support read permission.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /v1/support/ticket-custom-field-definitions (the `ListTicketCustomFieldDefinitions` operationId).
+	ListTicketCustomFieldDefinitionsWithResponse(ctx context.Context, params *ListTicketCustomFieldDefinitionsParams, reqEditors ...RequestEditorFn) (*ListTicketCustomFieldDefinitionsResponse, error)
+
+	// CreateTicketCustomFieldDefinitionWithBodyWithResponse Create Ticket Custom Field Definition
+	//
+	// Create a ticket custom field definition for the workspace. Requires workspace admin access and support write permission.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/support/ticket-custom-field-definitions (the `CreateTicketCustomFieldDefinition` operationId).
+	CreateTicketCustomFieldDefinitionWithBodyWithResponse(ctx context.Context, params *CreateTicketCustomFieldDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateTicketCustomFieldDefinitionResponse, error)
+
+	// CreateTicketCustomFieldDefinitionWithResponse Create Ticket Custom Field Definition
+	//
+	// Create a ticket custom field definition for the workspace. Requires workspace admin access and support write permission.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /v1/support/ticket-custom-field-definitions (the `CreateTicketCustomFieldDefinition` operationId).
+	CreateTicketCustomFieldDefinitionWithResponse(ctx context.Context, params *CreateTicketCustomFieldDefinitionParams, body CreateTicketCustomFieldDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTicketCustomFieldDefinitionResponse, error)
+
+	// UpdateTicketCustomFieldDefinitionWithBodyWithResponse Update Ticket Custom Field Definition
+	//
+	// Update a ticket custom field definition using optimistic concurrency on `revision`. Option edits merge by ID and preserve omitted options. Requires workspace admin access and support write permission.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/support/ticket-custom-field-definitions/{field_id} (the `UpdateTicketCustomFieldDefinition` operationId).
+	UpdateTicketCustomFieldDefinitionWithBodyWithResponse(ctx context.Context, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTicketCustomFieldDefinitionResponse, error)
+
+	// UpdateTicketCustomFieldDefinitionWithResponse Update Ticket Custom Field Definition
+	//
+	// Update a ticket custom field definition using optimistic concurrency on `revision`. Option edits merge by ID and preserve omitted options. Requires workspace admin access and support write permission.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /v1/support/ticket-custom-field-definitions/{field_id} (the `UpdateTicketCustomFieldDefinition` operationId).
+	UpdateTicketCustomFieldDefinitionWithResponse(ctx context.Context, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, body UpdateTicketCustomFieldDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTicketCustomFieldDefinitionResponse, error)
 
 	// ListTicketsWithResponse List Tickets
 	//
@@ -228390,6 +229896,54 @@ func (r DubbingLanguageGetResponse) ContentType() string {
 	return ""
 }
 
+type DubbingLanguageUpdateResponse2 struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DubbingLanguageUpdateResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DubbingLanguageUpdateResponse2) GetJSON200() *DubbingLanguageUpdateResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DubbingLanguageUpdateResponse2) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DubbingLanguageUpdateResponse2) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DubbingLanguageUpdateResponse2) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DubbingLanguageUpdateResponse2) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DubbingLanguageUpdateResponse2) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DubbingTargetTranscriptGetResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -239654,6 +241208,150 @@ func (r UpdateTicketTagResponse) ContentType() string {
 	return ""
 }
 
+type ListTicketCustomFieldDefinitionsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedResultTicketCustomFieldDefinitionResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListTicketCustomFieldDefinitionsResponse) GetJSON200() *PaginatedResultTicketCustomFieldDefinitionResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListTicketCustomFieldDefinitionsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListTicketCustomFieldDefinitionsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListTicketCustomFieldDefinitionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListTicketCustomFieldDefinitionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListTicketCustomFieldDefinitionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateTicketCustomFieldDefinitionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *TicketCustomFieldDefinitionResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateTicketCustomFieldDefinitionResponse) GetJSON201() *TicketCustomFieldDefinitionResponse {
+	return r.JSON201
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateTicketCustomFieldDefinitionResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateTicketCustomFieldDefinitionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateTicketCustomFieldDefinitionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateTicketCustomFieldDefinitionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateTicketCustomFieldDefinitionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateTicketCustomFieldDefinitionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TicketCustomFieldDefinitionResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateTicketCustomFieldDefinitionResponse) GetJSON200() *TicketCustomFieldDefinitionResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateTicketCustomFieldDefinitionResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateTicketCustomFieldDefinitionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateTicketCustomFieldDefinitionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateTicketCustomFieldDefinitionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateTicketCustomFieldDefinitionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListTicketsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -249988,6 +251686,36 @@ func (c *ClientWithResponses) DubbingLanguageGetWithResponse(ctx context.Context
 	return ParseDubbingLanguageGetResponse(rsp)
 }
 
+// DubbingLanguageUpdateWithBodyWithResponse Update Dubbing Language Target
+//
+// Enterprise only. Change which voices a language dubs its speakers with. A language not yet dubbed uses them for its first dub. On a dubbed language, the segments of every speaker whose voice changed are marked for a fresh take, so the language turns `stale` and the next regenerate re-dubs them, charged like an edit.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageUpdate` operationId).
+func (c *ClientWithResponses) DubbingLanguageUpdateWithBodyWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingLanguageUpdateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DubbingLanguageUpdateResponse2, error) {
+	rsp, err := c.DubbingLanguageUpdateWithBody(ctx, projectId, languageId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDubbingLanguageUpdateResponse2(rsp)
+}
+
+// DubbingLanguageUpdateWithResponse Update Dubbing Language Target
+//
+// Enterprise only. Change which voices a language dubs its speakers with. A language not yet dubbed uses them for its first dub. On a dubbed language, the segments of every speaker whose voice changed are marked for a fresh take, so the language turns `stale` and the next regenerate re-dubs them, charged like an edit.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/dubbing/project/{project_id}/language/{language_id} (the `DubbingLanguageUpdate` operationId).
+func (c *ClientWithResponses) DubbingLanguageUpdateWithResponse(ctx context.Context, projectId string, languageId string, params *DubbingLanguageUpdateParams, body DubbingLanguageUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DubbingLanguageUpdateResponse2, error) {
+	rsp, err := c.DubbingLanguageUpdate(ctx, projectId, languageId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDubbingLanguageUpdateResponse2(rsp)
+}
+
 // DubbingTargetTranscriptGetWithResponse Get Dubbing Target Transcript
 //
 // A language target's transcript: source segments with their translations. Available once the target has produced an output. Returns a conflict while the target is still on its first dub, since it has no translations to return yet.
@@ -252309,7 +254037,7 @@ func (c *ClientWithResponses) SmbDeleteTransferRuleWithResponse(ctx context.Cont
 
 // SmbUpdateTransferRuleWithBodyWithResponse Update Transfer Rule
 //
-// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits` clears it.
+// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits`, `sip_uri` or `extension` clears it.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -252324,7 +254052,7 @@ func (c *ClientWithResponses) SmbUpdateTransferRuleWithBodyWithResponse(ctx cont
 
 // SmbUpdateTransferRuleWithResponse Update Transfer Rule
 //
-// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits` clears it.
+// Replace an existing transfer rule on the named receptionist. Send every field: an omitted `post_dial_digits`, `sip_uri` or `extension` clears it.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -254990,6 +256718,81 @@ func (c *ClientWithResponses) UpdateTicketTagWithResponse(ctx context.Context, t
 		return nil, err
 	}
 	return ParseUpdateTicketTagResponse(rsp)
+}
+
+// ListTicketCustomFieldDefinitionsWithResponse List Ticket Custom Field Definitions
+//
+// List ticket custom field definitions for the workspace, newest first. Requires support read permission.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /v1/support/ticket-custom-field-definitions (the `ListTicketCustomFieldDefinitions` operationId).
+func (c *ClientWithResponses) ListTicketCustomFieldDefinitionsWithResponse(ctx context.Context, params *ListTicketCustomFieldDefinitionsParams, reqEditors ...RequestEditorFn) (*ListTicketCustomFieldDefinitionsResponse, error) {
+	rsp, err := c.ListTicketCustomFieldDefinitions(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListTicketCustomFieldDefinitionsResponse(rsp)
+}
+
+// CreateTicketCustomFieldDefinitionWithBodyWithResponse Create Ticket Custom Field Definition
+//
+// Create a ticket custom field definition for the workspace. Requires workspace admin access and support write permission.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/support/ticket-custom-field-definitions (the `CreateTicketCustomFieldDefinition` operationId).
+func (c *ClientWithResponses) CreateTicketCustomFieldDefinitionWithBodyWithResponse(ctx context.Context, params *CreateTicketCustomFieldDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateTicketCustomFieldDefinitionResponse, error) {
+	rsp, err := c.CreateTicketCustomFieldDefinitionWithBody(ctx, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateTicketCustomFieldDefinitionResponse(rsp)
+}
+
+// CreateTicketCustomFieldDefinitionWithResponse Create Ticket Custom Field Definition
+//
+// Create a ticket custom field definition for the workspace. Requires workspace admin access and support write permission.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /v1/support/ticket-custom-field-definitions (the `CreateTicketCustomFieldDefinition` operationId).
+func (c *ClientWithResponses) CreateTicketCustomFieldDefinitionWithResponse(ctx context.Context, params *CreateTicketCustomFieldDefinitionParams, body CreateTicketCustomFieldDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateTicketCustomFieldDefinitionResponse, error) {
+	rsp, err := c.CreateTicketCustomFieldDefinition(ctx, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateTicketCustomFieldDefinitionResponse(rsp)
+}
+
+// UpdateTicketCustomFieldDefinitionWithBodyWithResponse Update Ticket Custom Field Definition
+//
+// Update a ticket custom field definition using optimistic concurrency on `revision`. Option edits merge by ID and preserve omitted options. Requires workspace admin access and support write permission.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/support/ticket-custom-field-definitions/{field_id} (the `UpdateTicketCustomFieldDefinition` operationId).
+func (c *ClientWithResponses) UpdateTicketCustomFieldDefinitionWithBodyWithResponse(ctx context.Context, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateTicketCustomFieldDefinitionResponse, error) {
+	rsp, err := c.UpdateTicketCustomFieldDefinitionWithBody(ctx, fieldId, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateTicketCustomFieldDefinitionResponse(rsp)
+}
+
+// UpdateTicketCustomFieldDefinitionWithResponse Update Ticket Custom Field Definition
+//
+// Update a ticket custom field definition using optimistic concurrency on `revision`. Option edits merge by ID and preserve omitted options. Requires workspace admin access and support write permission.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /v1/support/ticket-custom-field-definitions/{field_id} (the `UpdateTicketCustomFieldDefinition` operationId).
+func (c *ClientWithResponses) UpdateTicketCustomFieldDefinitionWithResponse(ctx context.Context, fieldId string, params *UpdateTicketCustomFieldDefinitionParams, body UpdateTicketCustomFieldDefinitionJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateTicketCustomFieldDefinitionResponse, error) {
+	rsp, err := c.UpdateTicketCustomFieldDefinition(ctx, fieldId, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateTicketCustomFieldDefinitionResponse(rsp)
 }
 
 // ListTicketsWithResponse List Tickets
@@ -266693,6 +268496,39 @@ func ParseDubbingLanguageGetResponse(rsp *http.Response) (*DubbingLanguageGetRes
 	return response, nil
 }
 
+// ParseDubbingLanguageUpdateResponse2 parses an HTTP response from a DubbingLanguageUpdateWithResponse call
+func ParseDubbingLanguageUpdateResponse2(rsp *http.Response) (*DubbingLanguageUpdateResponse2, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DubbingLanguageUpdateResponse2{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DubbingLanguageUpdateResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDubbingTargetTranscriptGetResponse parses an HTTP response from a DubbingTargetTranscriptGetWithResponse call
 func ParseDubbingTargetTranscriptGetResponse(rsp *http.Response) (*DubbingTargetTranscriptGetResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -274484,6 +276320,108 @@ func ParseUpdateTicketTagResponse(rsp *http.Response) (*UpdateTicketTagResponse,
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest TicketTagResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 409:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListTicketCustomFieldDefinitionsResponse parses an HTTP response from a ListTicketCustomFieldDefinitionsWithResponse call
+func ParseListTicketCustomFieldDefinitionsResponse(rsp *http.Response) (*ListTicketCustomFieldDefinitionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListTicketCustomFieldDefinitionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedResultTicketCustomFieldDefinitionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateTicketCustomFieldDefinitionResponse parses an HTTP response from a CreateTicketCustomFieldDefinitionWithResponse call
+func ParseCreateTicketCustomFieldDefinitionResponse(rsp *http.Response) (*CreateTicketCustomFieldDefinitionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateTicketCustomFieldDefinitionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TicketCustomFieldDefinitionResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateTicketCustomFieldDefinitionResponse parses an HTTP response from a UpdateTicketCustomFieldDefinitionWithResponse call
+func ParseUpdateTicketCustomFieldDefinitionResponse(rsp *http.Response) (*UpdateTicketCustomFieldDefinitionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateTicketCustomFieldDefinitionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TicketCustomFieldDefinitionResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
