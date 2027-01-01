@@ -47371,7 +47371,7 @@ type PermittedAgentPlatformSettingsResponseModel struct {
 	Guardrails *PermittedAgentPlatformSettingsResponseModel_Guardrails `json:"guardrails,omitempty"`
 
 	// Overrides Additional overrides for the agent during conversation initiation
-	Overrides *PermittedAgentPlatformSettingsResponseModel_Overrides `json:"overrides,omitempty"`
+	Overrides *PermittedConversationInitiationClientDataConfig `json:"overrides,omitempty"`
 
 	// Privacy Privacy settings for the agent
 	Privacy *PermittedPrivacyConfig `json:"privacy,omitempty"`
@@ -47450,11 +47450,6 @@ type PermittedAgentPlatformSettingsResponseModel_Evaluation struct {
 
 // PermittedAgentPlatformSettingsResponseModel_Guardrails Guardrails configuration for the agent
 type PermittedAgentPlatformSettingsResponseModel_Guardrails struct {
-	union json.RawMessage
-}
-
-// PermittedAgentPlatformSettingsResponseModel_Overrides Additional overrides for the agent during conversation initiation
-type PermittedAgentPlatformSettingsResponseModel_Overrides struct {
 	union json.RawMessage
 }
 
@@ -47846,6 +47841,61 @@ type PermittedConversationConfigClientOverride_Turn struct {
 	union json.RawMessage
 }
 
+// PermittedConversationConfigClientOverrideConfig defines model for PermittedConversationConfigClientOverrideConfig.
+type PermittedConversationConfigClientOverrideConfig struct {
+	// Agent Configures overrides for nested fields.
+	Agent *PermittedConversationConfigClientOverrideConfig_Agent `json:"agent,omitempty"`
+
+	// Asr Configures overrides for nested fields.
+	Asr *PermittedConversationConfigClientOverrideConfig_Asr `json:"asr,omitempty"`
+
+	// Conversation Configures overrides for nested fields.
+	Conversation *PermittedConversationConfigOverrideConfig `json:"conversation,omitempty"`
+
+	// Tts Configures overrides for nested fields.
+	Tts *PermittedConversationConfigClientOverrideConfig_Tts `json:"tts,omitempty"`
+
+	// Turn Configures overrides for nested fields.
+	Turn *PermittedConversationConfigClientOverrideConfig_Turn `json:"turn,omitempty"`
+}
+
+// PermittedConversationConfigClientOverrideConfig_Agent Configures overrides for nested fields.
+type PermittedConversationConfigClientOverrideConfig_Agent struct {
+	union json.RawMessage
+}
+
+// PermittedConversationConfigClientOverrideConfig_Asr Configures overrides for nested fields.
+type PermittedConversationConfigClientOverrideConfig_Asr struct {
+	union json.RawMessage
+}
+
+// PermittedConversationConfigClientOverrideConfig_Tts Configures overrides for nested fields.
+type PermittedConversationConfigClientOverrideConfig_Tts struct {
+	union json.RawMessage
+}
+
+// PermittedConversationConfigClientOverrideConfig_Turn Configures overrides for nested fields.
+type PermittedConversationConfigClientOverrideConfig_Turn struct {
+	union json.RawMessage
+}
+
+// PermittedConversationConfigOverrideConfig defines model for PermittedConversationConfigOverrideConfig.
+type PermittedConversationConfigOverrideConfig struct {
+	// MaxDurationSeconds Whether to allow overriding the max_duration_seconds field.
+	MaxDurationSeconds *PermittedConversationConfigOverrideConfig_MaxDurationSeconds `json:"max_duration_seconds,omitempty"`
+
+	// TextOnly Whether to allow overriding the text_only field.
+	TextOnly *bool `json:"text_only,omitempty"`
+}
+
+// PermittedConversationConfigOverrideConfigMaxDurationSeconds0 defines model for PermittedConversationConfigOverrideConfig.MaxDurationSeconds.0.
+type PermittedConversationConfigOverrideConfigMaxDurationSeconds0 = bool
+
+// PermittedConversationConfigOverrideConfig_MaxDurationSeconds Whether to allow overriding the max_duration_seconds field.
+type PermittedConversationConfigOverrideConfig_MaxDurationSeconds struct {
+	union json.RawMessage
+}
+
 // PermittedConversationHistoryMetadataCommonModel defines model for PermittedConversationHistoryMetadataCommonModel.
 type PermittedConversationHistoryMetadataCommonModel struct {
 	AcceptedTimeUnixSecs *int                                                      `json:"accepted_time_unix_secs,omitempty"`
@@ -48008,6 +48058,56 @@ type PermittedConversationHistoryTranscriptResponseModelRole string
 
 // PermittedConversationHistoryTranscriptResponseModel_ToolResults_Item defines model for PermittedConversationHistoryTranscriptResponseModel.tool_results.Item.
 type PermittedConversationHistoryTranscriptResponseModel_ToolResults_Item struct {
+	union json.RawMessage
+}
+
+// PermittedConversationInitiationClientDataConfig defines model for PermittedConversationInitiationClientDataConfig.
+type PermittedConversationInitiationClientDataConfig struct {
+	// ConversationConfigOverride Overrides for the conversation configuration
+	ConversationConfigOverride *PermittedConversationConfigClientOverrideConfig `json:"conversation_config_override,omitempty"`
+
+	// CustomLlmExtraBody Whether to include custom LLM extra body
+	CustomLlmExtraBody *PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody `json:"custom_llm_extra_body,omitempty"`
+
+	// EnableConversationInitiationClientDataFromWebhook Whether to enable conversation initiation client data from webhooks
+	EnableConversationInitiationClientDataFromWebhook *PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook `json:"enable_conversation_initiation_client_data_from_webhook,omitempty"`
+
+	// EnableProcedureIdsFromClient Whether clients may pass procedure_ids and start_procedure_ids in initiation client data. procedure_ids selects which of the agent's procedures are available. start_procedure_ids starts free-form procedures when the conversation starts. If false, sending either field fails conversation start.
+	EnableProcedureIdsFromClient *PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient `json:"enable_procedure_ids_from_client,omitempty"`
+
+	// EnableStartingWorkflowNodeIdFromClient Whether clients may pass starting_workflow_node_id in initiation client data; if false, sending it fails conversation start.
+	EnableStartingWorkflowNodeIdFromClient *PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient `json:"enable_starting_workflow_node_id_from_client,omitempty"`
+}
+
+// PermittedConversationInitiationClientDataConfigCustomLlmExtraBody0 defines model for PermittedConversationInitiationClientDataConfig.CustomLlmExtraBody.0.
+type PermittedConversationInitiationClientDataConfigCustomLlmExtraBody0 = bool
+
+// PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody Whether to include custom LLM extra body
+type PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody struct {
+	union json.RawMessage
+}
+
+// PermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0 defines model for PermittedConversationInitiationClientDataConfig.EnableConversationInitiationClientDataFromWebhook.0.
+type PermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0 = bool
+
+// PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook Whether to enable conversation initiation client data from webhooks
+type PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook struct {
+	union json.RawMessage
+}
+
+// PermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0 defines model for PermittedConversationInitiationClientDataConfig.EnableProcedureIdsFromClient.0.
+type PermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0 = bool
+
+// PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient Whether clients may pass procedure_ids and start_procedure_ids in initiation client data. procedure_ids selects which of the agent's procedures are available. start_procedure_ids starts free-form procedures when the conversation starts. If false, sending either field fails conversation start.
+type PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient struct {
+	union json.RawMessage
+}
+
+// PermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0 defines model for PermittedConversationInitiationClientDataConfig.EnableStartingWorkflowNodeIdFromClient.0.
+type PermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0 = bool
+
+// PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient Whether clients may pass starting_workflow_node_id in initiation client data; if false, sending it fails conversation start.
+type PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient struct {
 	union json.RawMessage
 }
 
@@ -94548,68 +94648,6 @@ func (t *PermittedAgentPlatformSettingsResponseModel_Guardrails) UnmarshalJSON(b
 	return err
 }
 
-// AsConversationInitiationClientDataConfigOutput returns the union data inside the PermittedAgentPlatformSettingsResponseModel_Overrides as a ConversationInitiationClientDataConfigOutput
-func (t PermittedAgentPlatformSettingsResponseModel_Overrides) AsConversationInitiationClientDataConfigOutput() (ConversationInitiationClientDataConfigOutput, error) {
-	var body ConversationInitiationClientDataConfigOutput
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromConversationInitiationClientDataConfigOutput overwrites any union data inside the PermittedAgentPlatformSettingsResponseModel_Overrides as the provided ConversationInitiationClientDataConfigOutput
-func (t *PermittedAgentPlatformSettingsResponseModel_Overrides) FromConversationInitiationClientDataConfigOutput(v ConversationInitiationClientDataConfigOutput) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeConversationInitiationClientDataConfigOutput performs a merge with any union data inside the PermittedAgentPlatformSettingsResponseModel_Overrides, using the provided ConversationInitiationClientDataConfigOutput
-func (t *PermittedAgentPlatformSettingsResponseModel_Overrides) MergeConversationInitiationClientDataConfigOutput(v ConversationInitiationClientDataConfigOutput) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsWithheld returns the union data inside the PermittedAgentPlatformSettingsResponseModel_Overrides as a Withheld
-func (t PermittedAgentPlatformSettingsResponseModel_Overrides) AsWithheld() (Withheld, error) {
-	var body Withheld
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromWithheld overwrites any union data inside the PermittedAgentPlatformSettingsResponseModel_Overrides as the provided Withheld
-func (t *PermittedAgentPlatformSettingsResponseModel_Overrides) FromWithheld(v Withheld) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeWithheld performs a merge with any union data inside the PermittedAgentPlatformSettingsResponseModel_Overrides, using the provided Withheld
-func (t *PermittedAgentPlatformSettingsResponseModel_Overrides) MergeWithheld(v Withheld) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-func (t PermittedAgentPlatformSettingsResponseModel_Overrides) MarshalJSON() ([]byte, error) {
-	b, err := t.union.MarshalJSON()
-	return b, err
-}
-
-func (t *PermittedAgentPlatformSettingsResponseModel_Overrides) UnmarshalJSON(b []byte) error {
-	err := t.union.UnmarshalJSON(b)
-	return err
-}
-
 // AsAgentQueueingConfig returns the union data inside the PermittedAgentPlatformSettingsResponseModel_QueueingConfig as a AgentQueueingConfig
 func (t PermittedAgentPlatformSettingsResponseModel_QueueingConfig) AsAgentQueueingConfig() (AgentQueueingConfig, error) {
 	var body AgentQueueingConfig
@@ -96389,6 +96427,316 @@ func (t *PermittedConversationConfigClientOverride_Turn) UnmarshalJSON(b []byte)
 	return err
 }
 
+// AsAgentConfigOverrideConfig returns the union data inside the PermittedConversationConfigClientOverrideConfig_Agent as a AgentConfigOverrideConfig
+func (t PermittedConversationConfigClientOverrideConfig_Agent) AsAgentConfigOverrideConfig() (AgentConfigOverrideConfig, error) {
+	var body AgentConfigOverrideConfig
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromAgentConfigOverrideConfig overwrites any union data inside the PermittedConversationConfigClientOverrideConfig_Agent as the provided AgentConfigOverrideConfig
+func (t *PermittedConversationConfigClientOverrideConfig_Agent) FromAgentConfigOverrideConfig(v AgentConfigOverrideConfig) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeAgentConfigOverrideConfig performs a merge with any union data inside the PermittedConversationConfigClientOverrideConfig_Agent, using the provided AgentConfigOverrideConfig
+func (t *PermittedConversationConfigClientOverrideConfig_Agent) MergeAgentConfigOverrideConfig(v AgentConfigOverrideConfig) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWithheld returns the union data inside the PermittedConversationConfigClientOverrideConfig_Agent as a Withheld
+func (t PermittedConversationConfigClientOverrideConfig_Agent) AsWithheld() (Withheld, error) {
+	var body Withheld
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWithheld overwrites any union data inside the PermittedConversationConfigClientOverrideConfig_Agent as the provided Withheld
+func (t *PermittedConversationConfigClientOverrideConfig_Agent) FromWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWithheld performs a merge with any union data inside the PermittedConversationConfigClientOverrideConfig_Agent, using the provided Withheld
+func (t *PermittedConversationConfigClientOverrideConfig_Agent) MergeWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermittedConversationConfigClientOverrideConfig_Agent) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermittedConversationConfigClientOverrideConfig_Agent) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsASRConversationalConfigOverrideConfig returns the union data inside the PermittedConversationConfigClientOverrideConfig_Asr as a ASRConversationalConfigOverrideConfig
+func (t PermittedConversationConfigClientOverrideConfig_Asr) AsASRConversationalConfigOverrideConfig() (ASRConversationalConfigOverrideConfig, error) {
+	var body ASRConversationalConfigOverrideConfig
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromASRConversationalConfigOverrideConfig overwrites any union data inside the PermittedConversationConfigClientOverrideConfig_Asr as the provided ASRConversationalConfigOverrideConfig
+func (t *PermittedConversationConfigClientOverrideConfig_Asr) FromASRConversationalConfigOverrideConfig(v ASRConversationalConfigOverrideConfig) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeASRConversationalConfigOverrideConfig performs a merge with any union data inside the PermittedConversationConfigClientOverrideConfig_Asr, using the provided ASRConversationalConfigOverrideConfig
+func (t *PermittedConversationConfigClientOverrideConfig_Asr) MergeASRConversationalConfigOverrideConfig(v ASRConversationalConfigOverrideConfig) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWithheld returns the union data inside the PermittedConversationConfigClientOverrideConfig_Asr as a Withheld
+func (t PermittedConversationConfigClientOverrideConfig_Asr) AsWithheld() (Withheld, error) {
+	var body Withheld
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWithheld overwrites any union data inside the PermittedConversationConfigClientOverrideConfig_Asr as the provided Withheld
+func (t *PermittedConversationConfigClientOverrideConfig_Asr) FromWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWithheld performs a merge with any union data inside the PermittedConversationConfigClientOverrideConfig_Asr, using the provided Withheld
+func (t *PermittedConversationConfigClientOverrideConfig_Asr) MergeWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermittedConversationConfigClientOverrideConfig_Asr) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermittedConversationConfigClientOverrideConfig_Asr) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTTSConversationalConfigOverrideConfig returns the union data inside the PermittedConversationConfigClientOverrideConfig_Tts as a TTSConversationalConfigOverrideConfig
+func (t PermittedConversationConfigClientOverrideConfig_Tts) AsTTSConversationalConfigOverrideConfig() (TTSConversationalConfigOverrideConfig, error) {
+	var body TTSConversationalConfigOverrideConfig
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTTSConversationalConfigOverrideConfig overwrites any union data inside the PermittedConversationConfigClientOverrideConfig_Tts as the provided TTSConversationalConfigOverrideConfig
+func (t *PermittedConversationConfigClientOverrideConfig_Tts) FromTTSConversationalConfigOverrideConfig(v TTSConversationalConfigOverrideConfig) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTTSConversationalConfigOverrideConfig performs a merge with any union data inside the PermittedConversationConfigClientOverrideConfig_Tts, using the provided TTSConversationalConfigOverrideConfig
+func (t *PermittedConversationConfigClientOverrideConfig_Tts) MergeTTSConversationalConfigOverrideConfig(v TTSConversationalConfigOverrideConfig) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWithheld returns the union data inside the PermittedConversationConfigClientOverrideConfig_Tts as a Withheld
+func (t PermittedConversationConfigClientOverrideConfig_Tts) AsWithheld() (Withheld, error) {
+	var body Withheld
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWithheld overwrites any union data inside the PermittedConversationConfigClientOverrideConfig_Tts as the provided Withheld
+func (t *PermittedConversationConfigClientOverrideConfig_Tts) FromWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWithheld performs a merge with any union data inside the PermittedConversationConfigClientOverrideConfig_Tts, using the provided Withheld
+func (t *PermittedConversationConfigClientOverrideConfig_Tts) MergeWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermittedConversationConfigClientOverrideConfig_Tts) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermittedConversationConfigClientOverrideConfig_Tts) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsTurnConfigOverrideConfig returns the union data inside the PermittedConversationConfigClientOverrideConfig_Turn as a TurnConfigOverrideConfig
+func (t PermittedConversationConfigClientOverrideConfig_Turn) AsTurnConfigOverrideConfig() (TurnConfigOverrideConfig, error) {
+	var body TurnConfigOverrideConfig
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromTurnConfigOverrideConfig overwrites any union data inside the PermittedConversationConfigClientOverrideConfig_Turn as the provided TurnConfigOverrideConfig
+func (t *PermittedConversationConfigClientOverrideConfig_Turn) FromTurnConfigOverrideConfig(v TurnConfigOverrideConfig) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeTurnConfigOverrideConfig performs a merge with any union data inside the PermittedConversationConfigClientOverrideConfig_Turn, using the provided TurnConfigOverrideConfig
+func (t *PermittedConversationConfigClientOverrideConfig_Turn) MergeTurnConfigOverrideConfig(v TurnConfigOverrideConfig) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWithheld returns the union data inside the PermittedConversationConfigClientOverrideConfig_Turn as a Withheld
+func (t PermittedConversationConfigClientOverrideConfig_Turn) AsWithheld() (Withheld, error) {
+	var body Withheld
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWithheld overwrites any union data inside the PermittedConversationConfigClientOverrideConfig_Turn as the provided Withheld
+func (t *PermittedConversationConfigClientOverrideConfig_Turn) FromWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWithheld performs a merge with any union data inside the PermittedConversationConfigClientOverrideConfig_Turn, using the provided Withheld
+func (t *PermittedConversationConfigClientOverrideConfig_Turn) MergeWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermittedConversationConfigClientOverrideConfig_Turn) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermittedConversationConfigClientOverrideConfig_Turn) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermittedConversationConfigOverrideConfigMaxDurationSeconds0 returns the union data inside the PermittedConversationConfigOverrideConfig_MaxDurationSeconds as a PermittedConversationConfigOverrideConfigMaxDurationSeconds0
+func (t PermittedConversationConfigOverrideConfig_MaxDurationSeconds) AsPermittedConversationConfigOverrideConfigMaxDurationSeconds0() (PermittedConversationConfigOverrideConfigMaxDurationSeconds0, error) {
+	var body PermittedConversationConfigOverrideConfigMaxDurationSeconds0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermittedConversationConfigOverrideConfigMaxDurationSeconds0 overwrites any union data inside the PermittedConversationConfigOverrideConfig_MaxDurationSeconds as the provided PermittedConversationConfigOverrideConfigMaxDurationSeconds0
+func (t *PermittedConversationConfigOverrideConfig_MaxDurationSeconds) FromPermittedConversationConfigOverrideConfigMaxDurationSeconds0(v PermittedConversationConfigOverrideConfigMaxDurationSeconds0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermittedConversationConfigOverrideConfigMaxDurationSeconds0 performs a merge with any union data inside the PermittedConversationConfigOverrideConfig_MaxDurationSeconds, using the provided PermittedConversationConfigOverrideConfigMaxDurationSeconds0
+func (t *PermittedConversationConfigOverrideConfig_MaxDurationSeconds) MergePermittedConversationConfigOverrideConfigMaxDurationSeconds0(v PermittedConversationConfigOverrideConfigMaxDurationSeconds0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWithheld returns the union data inside the PermittedConversationConfigOverrideConfig_MaxDurationSeconds as a Withheld
+func (t PermittedConversationConfigOverrideConfig_MaxDurationSeconds) AsWithheld() (Withheld, error) {
+	var body Withheld
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWithheld overwrites any union data inside the PermittedConversationConfigOverrideConfig_MaxDurationSeconds as the provided Withheld
+func (t *PermittedConversationConfigOverrideConfig_MaxDurationSeconds) FromWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWithheld performs a merge with any union data inside the PermittedConversationConfigOverrideConfig_MaxDurationSeconds, using the provided Withheld
+func (t *PermittedConversationConfigOverrideConfig_MaxDurationSeconds) MergeWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermittedConversationConfigOverrideConfig_MaxDurationSeconds) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermittedConversationConfigOverrideConfig_MaxDurationSeconds) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsConversationChargingCommonModel returns the union data inside the PermittedConversationHistoryMetadataCommonModel_Charging as a ConversationChargingCommonModel
 func (t PermittedConversationHistoryMetadataCommonModel_Charging) AsConversationChargingCommonModel() (ConversationChargingCommonModel, error) {
 	var body ConversationChargingCommonModel
@@ -96985,6 +97333,254 @@ func (t PermittedConversationHistoryTranscriptResponseModel_ToolResults_Item) Ma
 }
 
 func (t *PermittedConversationHistoryTranscriptResponseModel_ToolResults_Item) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermittedConversationInitiationClientDataConfigCustomLlmExtraBody0 returns the union data inside the PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody as a PermittedConversationInitiationClientDataConfigCustomLlmExtraBody0
+func (t PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody) AsPermittedConversationInitiationClientDataConfigCustomLlmExtraBody0() (PermittedConversationInitiationClientDataConfigCustomLlmExtraBody0, error) {
+	var body PermittedConversationInitiationClientDataConfigCustomLlmExtraBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermittedConversationInitiationClientDataConfigCustomLlmExtraBody0 overwrites any union data inside the PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody as the provided PermittedConversationInitiationClientDataConfigCustomLlmExtraBody0
+func (t *PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody) FromPermittedConversationInitiationClientDataConfigCustomLlmExtraBody0(v PermittedConversationInitiationClientDataConfigCustomLlmExtraBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermittedConversationInitiationClientDataConfigCustomLlmExtraBody0 performs a merge with any union data inside the PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody, using the provided PermittedConversationInitiationClientDataConfigCustomLlmExtraBody0
+func (t *PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody) MergePermittedConversationInitiationClientDataConfigCustomLlmExtraBody0(v PermittedConversationInitiationClientDataConfigCustomLlmExtraBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWithheld returns the union data inside the PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody as a Withheld
+func (t PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody) AsWithheld() (Withheld, error) {
+	var body Withheld
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWithheld overwrites any union data inside the PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody as the provided Withheld
+func (t *PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody) FromWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWithheld performs a merge with any union data inside the PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody, using the provided Withheld
+func (t *PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody) MergeWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermittedConversationInitiationClientDataConfig_CustomLlmExtraBody) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0 returns the union data inside the PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook as a PermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0
+func (t PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook) AsPermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0() (PermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0, error) {
+	var body PermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0 overwrites any union data inside the PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook as the provided PermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0
+func (t *PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook) FromPermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0(v PermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0 performs a merge with any union data inside the PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook, using the provided PermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0
+func (t *PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook) MergePermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0(v PermittedConversationInitiationClientDataConfigEnableConversationInitiationClientDataFromWebhook0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWithheld returns the union data inside the PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook as a Withheld
+func (t PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook) AsWithheld() (Withheld, error) {
+	var body Withheld
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWithheld overwrites any union data inside the PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook as the provided Withheld
+func (t *PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook) FromWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWithheld performs a merge with any union data inside the PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook, using the provided Withheld
+func (t *PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook) MergeWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermittedConversationInitiationClientDataConfig_EnableConversationInitiationClientDataFromWebhook) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0 returns the union data inside the PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient as a PermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0
+func (t PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient) AsPermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0() (PermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0, error) {
+	var body PermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0 overwrites any union data inside the PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient as the provided PermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0
+func (t *PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient) FromPermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0(v PermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0 performs a merge with any union data inside the PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient, using the provided PermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0
+func (t *PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient) MergePermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0(v PermittedConversationInitiationClientDataConfigEnableProcedureIdsFromClient0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWithheld returns the union data inside the PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient as a Withheld
+func (t PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient) AsWithheld() (Withheld, error) {
+	var body Withheld
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWithheld overwrites any union data inside the PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient as the provided Withheld
+func (t *PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient) FromWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWithheld performs a merge with any union data inside the PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient, using the provided Withheld
+func (t *PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient) MergeWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermittedConversationInitiationClientDataConfig_EnableProcedureIdsFromClient) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0 returns the union data inside the PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient as a PermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0
+func (t PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient) AsPermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0() (PermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0, error) {
+	var body PermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0 overwrites any union data inside the PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient as the provided PermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0
+func (t *PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient) FromPermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0(v PermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0 performs a merge with any union data inside the PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient, using the provided PermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0
+func (t *PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient) MergePermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0(v PermittedConversationInitiationClientDataConfigEnableStartingWorkflowNodeIdFromClient0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsWithheld returns the union data inside the PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient as a Withheld
+func (t PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient) AsWithheld() (Withheld, error) {
+	var body Withheld
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromWithheld overwrites any union data inside the PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient as the provided Withheld
+func (t *PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient) FromWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeWithheld performs a merge with any union data inside the PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient, using the provided Withheld
+func (t *PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient) MergeWithheld(v Withheld) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PermittedConversationInitiationClientDataConfig_EnableStartingWorkflowNodeIdFromClient) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }

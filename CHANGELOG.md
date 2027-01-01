@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.34.0, 2027-01-01
+
+- Breaking: the `Overrides` field on `PermittedAgentPlatformSettingsResponseModel` is now `*PermittedConversationInitiationClientDataConfig` instead of `*PermittedAgentPlatformSettingsResponseModel_Overrides`.
+- Breaking: removed the `PermittedAgentPlatformSettingsResponseModel_Overrides` union type and its methods `AsConversationInitiationClientDataConfigOutput`, `AsWithheld`, `FromConversationInitiationClientDataConfigOutput`, `FromWithheld`, `MergeConversationInitiationClientDataConfigOutput`, `MergeWithheld`, `MarshalJSON` and `UnmarshalJSON`.
+- Added `PermittedConversationInitiationClientDataConfig` with the fields `ConversationConfigOverride`, `CustomLlmExtraBody`, `EnableConversationInitiationClientDataFromWebhook`, `EnableProcedureIdsFromClient` and `EnableStartingWorkflowNodeIdFromClient`.
+- Added `PermittedConversationConfigClientOverrideConfig` with the `Agent`, `Asr`, `Tts` and `Turn` variants, and `PermittedConversationConfigOverrideConfig` with a `MaxDurationSeconds` variant.
+- Regenerated `client.gen.go` from the updated spec.
+
 ## v0.33.0, 2026-12-24
 
 - Breaking: `ReceptionCreateTransferRuleRequest.PhoneNumber`, `ReceptionTransferRule.PhoneNumber` and `ReceptionUpdateTransferRuleRequest.PhoneNumber` are now `*PhoneNumberNullable` instead of `string`.
